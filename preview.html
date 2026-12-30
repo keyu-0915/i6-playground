@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>驻车游园会 · 车机视口预览</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2306090e'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23f5f0e6'/%3E%3Cellipse cx='32' cy='32' rx='23' ry='9' fill='none' stroke='%23f5f0e6' stroke-width='2' transform='rotate(-28 32 32)'/%3E%3Ccircle cx='49' cy='20' r='2.6' fill='%238bf0c5'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#06080c; --panel:#0d1118; --ink:#f5f0e6; --muted:#7f8897; --line:rgba(255,255,255,.12);
+    --accent:#8bf0c5;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{
+    display:flex; flex-direction:column; overflow:hidden;
+    background:radial-gradient(90% 100% at 50% -20%, #121a26 0%, #070a0f 58%);
+    color:var(--ink);
+    font:14px/1.5 -apple-system,BlinkMacSystemFont,"MiSans","HarmonyOS Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  header{
+    flex:none; padding:14px 20px 12px; border-bottom:1px solid var(--line);
+    display:flex; flex-direction:column; gap:10px;
+  }
+  .row{display:flex; align-items:center; flex-wrap:wrap; gap:8px}
+  .row .label{font-size:11px; letter-spacing:.14em; color:var(--muted); margin-right:2px}
+  .brand{font-size:14px; font-weight:600; letter-spacing:.08em; margin-right:8px}
+  .brand small{font-weight:400; color:var(--muted); letter-spacing:.08em; margin-left:8px}
+  .spacer{margin-left:auto}
+  button, a.btn{
+    appearance:none; border:1px solid var(--line); border-radius:999px;
+    background:rgba(255,255,255,.035); color:var(--ink);
+    font:inherit; font-size:12px; line-height:1; padding:7px 13px; cursor:pointer;
+    text-decoration:none; white-space:nowrap; transition:background .15s, border-color .15s, color .15s;
+  }
+  button:hover, a.btn:hover{background:rgba(255,255,255,.09)}
+  button.on{background:var(--ink); border-color:transparent; color:#06080c; font-weight:650}
+  .note{font-size:12px; color:var(--muted); line-height:1.55}
+  .stage{flex:1; min-height:0; display:grid; place-items:center; padding:20px}
+  .frame-wrap{display:flex; flex-direction:column; gap:8px}
+  .frame{
+    position:relative; overflow:hidden; border-radius:14px; background:#000;
+    border:1px solid rgba(255,255,255,.16);
+    box-shadow:0 40px 100px -40px #000, 0 0 0 1px rgba(0,0,0,.55);
+  }
+  iframe{
+    position:absolute; left:0; top:0; border:0; transform-origin:top left; background:#05070b;
+  }
+  .meta{display:flex; justify-content:space-between; gap:12px; color:var(--muted); font-size:12px; font-variant-numeric:tabular-nums}
+  .meta b{color:#c4ccd8; font-weight:500}
+  code{background:rgba(255,255,255,.07); padding:1px 6px; border-radius:5px; color:#cfe0f5; font-size:11.5px}
+  @media (max-width: 760px){
+    body{overflow:auto}
+    .stage{padding:12px; min-height:420px}
+    header{padding:12px}
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="row">
+      <span class="brand">驻车游园会<small>车机视口预览</small></span>
+      <span class="spacer"></span>
+      <a class="btn" id="openBtn" href="index.html" target="_blank" rel="noopener">直接打开当前页面 ↗</a>
+    </div>
+    <div class="row" id="pageRow"><span class="label">页面</span></div>
+    <div class="row" id="sizeRow"><span class="label">视口</span></div>
+  </header>
+
+  <main class="stage" id="stage">
+    <div class="frame-wrap">
+      <div class="frame" id="frame">
+        <iframe id="view" src="index.html" title="驻车游园会预览"></iframe>
+      </div>
+      <div class="meta"><span id="meta">—</span><span>按真实 CSS 视口渲染后等比缩放 · 可以直接在画面里操作</span></div>
+    </div>
+  </main>
+
+  <script>
+    const PAGES = [
+      { id: "hub", name: "驻车游园会", src: "index.html" },
+      { id: "cosmos", name: "此刻的太阳系", src: "cosmos.html" },
+      { id: "rain", name: "雨夜收音机", src: "rain.html" },
+      { id: "synth", name: "指尖星琴", src: "synth.html" },
+      { id: "studio", name: "涂鸦星球", src: "studio.html" },
+      { id: "hockey", name: "星环冰球", src: "hockey.html" },
+      { id: "oracle", name: "月下签筒", src: "oracle.html" }
+    ];
+    const SIZES = [
+      { id: "wide", name: "29″ 全景屏 · 2880×810", w: 2880, h: 810 },
+      { id: "169", name: "16:9 · 1440×810", w: 1440, h: 810 },
+      { id: "219", name: "21:9 · 2520×1080", w: 2520, h: 1080 }
+    ];
+    const $ = (s) => document.querySelector(s);
+    const view = $("#view"), frame = $("#frame"), stage = $("#stage"), meta = $("#meta"), openBtn = $("#openBtn");
+    let page = PAGES[0], size = SIZES[0];
+
+    function fit() {
+      const pad = stage.clientWidth < 760 ? 16 : 48;
+      const sw = Math.max(200, stage.clientWidth - pad);
+      const sh = Math.max(160, stage.clientHeight - pad - 34);
+      const scale = Math.min(sw / size.w, sh / size.h);
+      view.style.width = size.w + "px";
+      view.style.height = size.h + "px";
+      view.style.transform = "scale(" + scale + ")";
+      frame.style.width = Math.round(size.w * scale) + "px";
+      frame.style.height = Math.round(size.h * scale) + "px";
+      meta.innerHTML = "<b>" + size.w + " × " + size.h + "</b> · 缩放 " + Math.round(scale * 100) + "% · 原生 DPR 由浏览器处理";
+    }
+
+    function renderButtons() {
+      const pageRow = $("#pageRow"), sizeRow = $("#sizeRow");
+      [...pageRow.querySelectorAll("button")].forEach((n) => n.remove());
+      PAGES.forEach((p) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = p.name;
+        b.className = p.id === page.id ? "on" : "";
+        b.onclick = () => {
+          page = p;
+          view.src = p.src;
+          openBtn.href = p.src;
+          renderButtons();
+        };
+        pageRow.appendChild(b);
+      });
+      [...sizeRow.querySelectorAll("button")].forEach((n) => n.remove());
+      SIZES.forEach((s) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = s.name;
+        b.className = s.id === size.id ? "on" : "";
+        b.onclick = () => { size = s; renderButtons(); fit(); };
+        sizeRow.appendChild(b);
+      });
+      fit();
+    }
+
+    window.addEventListener("resize", fit);
+    renderButtons();
+  </script>
+</body>
+</html>

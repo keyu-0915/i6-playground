@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#050a12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2306090e'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23f5f0e6'/%3E%3Cellipse cx='32' cy='32' rx='23' ry='9' fill='none' stroke='%23f5f0e6' stroke-width='2' transform='rotate(-28 32 32)'/%3E%3Ccircle cx='49' cy='20' r='2.6' fill='%238bf0c5'/%3E%3C/svg%3E">
+<title>星环冰球 · 驻车游园会</title>
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/hockey.css">
+</head>
+<body class="hockey grain" data-phase="menu" data-layout="wide">
+  <canvas id="rinkCanvas" role="img" aria-label="星环冰球：一张发光的宽屏空气球桌"></canvas>
+
+  <header class="topbar">
+    <a class="pill" href="./" aria-label="返回驻车游园会">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      <span>游园会</span>
+    </a>
+    <div class="page-title">
+      <b>星环冰球</b>
+      <small>STAR-RING HOCKEY · FIRST TO 5</small>
+    </div>
+    <span class="spacer"></span>
+    <span class="hockey-hint">左右各守半边 · 滑动球板 · 先到 5 球</span>
+    <button class="pill sound-pill" id="soundBtn" type="button" aria-pressed="true" aria-label="关闭声音">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="sound-on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="sound-off" d="M17 9l5 6M22 9l-5 6"/></svg>
+      <span id="soundLabel">声音 开</span>
+    </button>
+    <button class="pill" data-fs type="button" aria-label="进入全屏">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/></svg>
+      <span data-fs-label>全屏</span>
+    </button>
+  </header>
+
+  <main class="rink-ui">
+    <!-- 左右比分（宽屏时放在球桌两翼，窄屏时收成顶部分数胶囊） -->
+    <div class="score-panel left" id="scorePanelL" aria-hidden="true">
+      <span class="score-name"><i></i><span id="teamNameL">左舷 · 冰蓝</span></span>
+      <span class="score-rule"></span>
+      <strong class="score-num" id="scoreL">0</strong>
+      <span class="team-caption">BLUE · 左半场</span>
+    </div>
+    <div class="score-panel right" id="scorePanelR" aria-hidden="true">
+      <span class="score-name"><i></i><span id="teamNameR">右舷 · 暖橙</span></span>
+      <span class="score-rule"></span>
+      <strong class="score-num" id="scoreR">0</strong>
+      <span class="team-caption">CORAL · 右半场</span>
+    </div>
+    <div class="match-chip" id="matchChip" aria-hidden="true">双人对战 · 先到 5 球</div>
+
+    <div id="liveMsg" class="sr-only" aria-live="polite"></div>
+
+    <!-- 开始菜单 -->
+    <section class="overlay menu-overlay" id="menuOverlay" aria-labelledby="gameTitle">
+      <div class="menu-shell">
+        <div class="menu-intro">
+          <p class="eyebrow">NO. 05 · STAR-RING HOCKEY</p>
+          <h1 id="gameTitle">星环冰球</h1>
+          <p class="menu-lead">车停稳了，把宽屏变成一张发光的球桌。左右各守半边，滑动球板，把星核撞进对方的环门。</p>
+          <div class="menu-tags" aria-hidden="true">
+            <span>双指同屏</span><span>真实反弹</span><span>先到 5 球</span>
+          </div>
+        </div>
+        <div class="menu-play">
+          <div class="mode-row" role="group" aria-label="选择对战模式">
+            <button class="mode-card is-selected" type="button" data-mode="duo" aria-pressed="true">
+              <span class="mode-icon duo" aria-hidden="true"><i></i><i></i></span>
+              <span class="mode-copy"><b>双人对战</b><small>左右各一只手，轮番开球</small></span>
+            </button>
+            <button class="mode-card" type="button" data-mode="solo" aria-pressed="false">
+              <span class="mode-icon solo" aria-hidden="true"><i></i></span>
+              <span class="mode-copy"><b>单人挑战</b><small>对阵星环守门员</small></span>
+            </button>
+          </div>
+          <div class="level-row" id="levelRow" hidden>
+            <span class="level-label">守门员</span>
+            <button class="level-chip" type="button" data-level="easy" aria-pressed="false">休闲</button>
+            <button class="level-chip is-on" type="button" data-level="normal" aria-pressed="true">标准</button>
+            <button class="level-chip" type="button" data-level="hard" aria-pressed="false">硬核</button>
+          </div>
+          <div class="menu-foot">
+            <button class="btn-primary" id="startBtn" type="button"><span>开球</span><span class="btn-arrow" aria-hidden="true">→</span></button>
+            <span class="controls-note">触屏：左右半边各控一块球板，滑动<br>桌面：左边 WASD / 右边方向键 · P 暂停</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-2-1 倒计时 -->
+    <div class="count-layer" id="countLayer" hidden aria-live="assertive"><span id="countText">3</span></div>
+    <!-- 进球 / 开球大字 -->
+    <div class="callout" id="callout" role="status" aria-live="polite"></div>
+
+    <!-- 暂停 -->
+    <section class="overlay pause-overlay" id="pauseOverlay" hidden aria-labelledby="pauseTitle">
+      <div class="mini-card">
+        <p class="eyebrow">PAUSED · 比赛暂停</p>
+        <h2 id="pauseTitle">先喘口气</h2>
+        <p>球停在这里，等你回来。回来后计时会接着走。</p>
+        <div class="mini-actions">
+          <button class="btn-primary" id="resumeBtn" type="button"><span>继续比赛</span></button>
+          <button class="btn-ghost" id="pauseRestartBtn" type="button">重新开球</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 结算 -->
+    <section class="overlay end-overlay" id="endOverlay" hidden aria-labelledby="endTitle">
+      <div class="end-card">
+        <p class="eyebrow" id="endEyebrow">FINAL WHISTLE · 终场</p>
+        <h2 id="endTitle">冰蓝赢下这一局</h2>
+        <p class="end-score tnum" id="endScore">5 : 3</p>
+        <p class="end-note" id="endNote"></p>
+        <div class="end-actions">
+          <button class="btn-primary" id="againBtn" type="button"><span>再来一局</span><span class="btn-arrow" aria-hidden="true">↻</span></button>
+          <button class="btn-ghost" id="menuBtn" type="button">换个模式</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 底部比赛控制条 -->
+    <div class="game-dock" id="gameDock" hidden>
+      <button class="dock-btn" id="pauseBtn" type="button" aria-label="暂停比赛">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+        <span id="pauseLabel">暂停</span>
+      </button>
+      <span class="dock-sep" aria-hidden="true"></span>
+      <span class="dock-tip" id="dockTip">滑动球板 · 先到 5 球</span>
+      <span class="dock-sep" aria-hidden="true"></span>
+      <button class="dock-btn" id="endBtn" type="button">结束本局</button>
+    </div>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/hockey.js"></script>
+</body>
+</html>

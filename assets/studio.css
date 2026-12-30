@@ -1,0 +1,172 @@
+/* 涂鸦星球 —— 29″ 全景屏上的双人 / 镜像画布 */
+
+body.studio{background:#04070c}
+
+#art-bg,
+#art{
+  position:fixed; inset:0; width:100%; height:100%;
+}
+#art-bg{z-index:0; pointer-events:none}
+#art{z-index:1; touch-action:none; cursor:crosshair}
+
+.mirror-axis{
+  position:fixed; z-index:2; top:4.9rem; bottom:5.8rem; left:50%;
+  width:1px; pointer-events:none;
+  background:repeating-linear-gradient(180deg, rgba(255,255,255,.42) 0 .55rem, transparent .55rem 1.22rem);
+  opacity:.55;
+}
+
+/* ---------- top bar + prompt ---------- */
+.studio-bar{gap:.6rem}
+.prompt-slot{
+  flex:1 1 auto; min-width:0; display:flex; justify-content:center;
+  padding:0 .5rem;
+}
+.prompt{
+  appearance:none; -webkit-appearance:none;
+  display:flex; align-items:center; gap:.62rem;
+  min-width:0; max-width:100%; min-height:2.85rem;
+  padding:.42rem .85rem .42rem .7rem;
+  border:1px solid var(--line); border-radius:999px;
+  background:rgba(9,12,17,.62); color:var(--ink);
+  font-family:inherit; text-align:left; cursor:pointer;
+  -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px);
+  transition:background .2s, border-color .2s, transform .15s;
+}
+.prompt:hover{background:rgba(255,255,255,.075); border-color:var(--line-strong)}
+.prompt:active{transform:scale(.992)}
+.prompt-label{
+  flex:none; padding:.48em .66em; border:1px solid rgba(139,240,197,.3);
+  border-radius:999px; color:#8bf0c5; font-size:.62rem; letter-spacing:.15em; line-height:1;
+}
+.prompt strong{
+  min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  font-size:.86rem; font-weight:500; letter-spacing:.03em;
+}
+.prompt-refresh{
+  flex:none; display:inline-flex; align-items:center; gap:.28rem;
+  color:var(--ink-3); font-size:.62rem; letter-spacing:.05em; white-space:nowrap;
+}
+.prompt-refresh svg{width:1.05em; height:1.05em; transition:transform .35s var(--ease)}
+.prompt:hover .prompt-refresh svg{transform:rotate(60deg)}
+.prompt.bump strong{animation:promptIn .48s var(--ease) both}
+@keyframes promptIn{from{opacity:0; transform:translateY(.38rem)}to{opacity:1; transform:none}}
+
+/* ---------- bottom dock ---------- */
+.dock-studio{
+  position:fixed; z-index:30; left:50%;
+  bottom:calc(.8rem + env(safe-area-inset-bottom, 0px));
+  width:min(calc(100vw - 2.4rem), 100rem);
+  transform:translateX(-50%);
+  display:flex; align-items:center; justify-content:space-between; gap:.8rem;
+  padding:.45rem .55rem;
+  border:1px solid var(--line); border-radius:1.85rem;
+  background:rgba(5,9,14,.64);
+  box-shadow:0 30px 80px -32px #000, inset 0 1px 0 rgba(255,255,255,.06);
+  -webkit-backdrop-filter:blur(24px) saturate(1.25); backdrop-filter:blur(24px) saturate(1.25);
+}
+.group{
+  display:flex; align-items:center; gap:.18rem; flex:none;
+  padding:.22rem; border:1px solid rgba(255,255,255,.065); border-radius:999px;
+  background:rgba(255,255,255,.025);
+}
+
+/* swatches */
+.swatch{
+  appearance:none; -webkit-appearance:none;
+  position:relative; flex:none; width:2.42rem; height:2.42rem; padding:0;
+  border:0; border-radius:50%; background:var(--sw);
+  box-shadow:inset 0 0 0 .15rem rgba(0,0,0,.18);
+  cursor:pointer;
+  transition:transform .2s var(--ease), box-shadow .2s;
+}
+.swatch:hover{transform:scale(1.08)}
+.swatch.on{
+  transform:scale(1.04);
+  box-shadow:
+    0 0 0 .17rem rgba(5,9,14,.95),
+    0 0 0 .29rem #fff,
+    inset 0 0 0 .15rem rgba(0,0,0,.15);
+}
+
+/* tools */
+.tool{
+  appearance:none; -webkit-appearance:none;
+  border:0; border-radius:999px; min-height:2.55rem; padding:0 .86rem;
+  background:transparent; color:var(--ink-2);
+  font-family:inherit; font-size:.78rem; font-weight:500; letter-spacing:.06em;
+  white-space:nowrap; cursor:pointer;
+  transition:background .2s, color .2s, box-shadow .2s;
+}
+.tool:hover{color:#fff; background:rgba(255,255,255,.07)}
+.tool.is-on{
+  color:#fff; background:rgba(255,255,255,.14);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);
+}
+
+/* actions */
+.act{
+  appearance:none; -webkit-appearance:none;
+  display:inline-flex; align-items:center; justify-content:center; gap:.34em;
+  border:0; border-radius:999px; min-height:2.55rem; padding:0 .74rem;
+  background:transparent; color:var(--ink-2);
+  font-family:inherit; font-size:.75rem; letter-spacing:.02em;
+  white-space:nowrap; cursor:pointer;
+  transition:background .2s, color .2s, box-shadow .2s;
+}
+.act:hover{color:#fff; background:rgba(255,255,255,.07)}
+.act b{font-weight:500; color:var(--ink)}
+.act.is-on{
+  color:#d9fff2; background:rgba(139,240,197,.14);
+  box-shadow:inset 0 0 0 1px rgba(139,240,197,.35);
+}
+.act.danger{
+  color:#ffd7d2; background:rgba(255,130,119,.17);
+  box-shadow:inset 0 0 0 1px rgba(255,130,119,.36);
+}
+.act[disabled]{opacity:.3; cursor:default}
+.act[disabled]:hover{background:transparent; color:var(--ink-2)}
+#clearBtn{min-width:4.55rem}
+/* ---------- responsive ---------- */
+@media (max-width: 1180px){
+  .prompt-slot{padding:0 .2rem}
+}
+
+@media (max-width: 1120px){
+  .dock-studio{
+    flex-wrap:wrap; justify-content:center; gap:.35rem;
+    width:calc(100vw - 1.8rem); padding:.42rem; border-radius:1.55rem;
+  }
+  .mirror-axis{bottom:9rem}
+}
+
+@media (max-width: 900px){
+  .page-title small{display:none}
+  .prompt-refresh span{display:none}
+}
+
+@media (max-width: 760px){
+  .topbar{padding:.65rem .6rem; gap:.35rem}
+  .studio-bar .page-title{display:none}
+  .pill{min-height:2.35rem; font-size:.72rem; padding:.45em .8em}
+  .pill[data-fs]{width:2.35rem; padding:0}
+  .pill[data-fs] span{display:none}
+  .prompt{min-height:2.45rem; gap:.42rem; padding:.35rem .65rem .35rem .5rem}
+  .prompt-label{font-size:.56rem; padding:.42em .52em}
+  .prompt strong{font-size:.8rem}
+  .dock-studio{bottom:calc(.55rem + env(safe-area-inset-bottom, 0px))}
+  .swatch{width:2.06rem; height:2.06rem}
+  .tool, .act{min-height:2.3rem; padding:0 .55rem; font-size:.69rem}
+  .mirror-axis{bottom:9.5rem}
+}
+
+@media (max-width: 480px){
+  .group{gap:.12rem}
+  .swatch{width:1.9rem; height:1.9rem}
+  .prompt-label{display:none}
+}
+
+@media (prefers-reduced-motion: reduce){
+  .prompt, .prompt-refresh svg, .swatch{transition:none}
+  .prompt.bump strong{animation:none}
+}

@@ -1,0 +1,14 @@
+# 临时截图 / 本地产物
+.shots/
+*.log
+
+# 依赖与系统文件
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 编辑器
+.vscode/
+.idea/
+*.swp

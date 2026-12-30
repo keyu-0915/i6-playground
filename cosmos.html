@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#05070c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2306090e'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23f5f0e6'/%3E%3Cellipse cx='32' cy='32' rx='23' ry='9' fill='none' stroke='%23f5f0e6' stroke-width='2' transform='rotate(-28 32 32)'/%3E%3Ccircle cx='49' cy='20' r='2.6' fill='%238bf0c5'/%3E%3C/svg%3E">
+<title>此刻的太阳系 · 驻车游园会</title>
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/cosmos.css">
+</head>
+<body class="cosmos grain">
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <!-- 全页共用的星球渐变 / 高光 / 裁剪 -->
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id="gShade" cx="34%" cy="27%" r="78%">
+        <stop offset="0" stop-color="#fff" stop-opacity=".24"/>
+        <stop offset=".3" stop-color="#fff" stop-opacity=".03"/>
+        <stop offset=".6" stop-color="#000" stop-opacity="0"/>
+        <stop offset=".83" stop-color="#000" stop-opacity=".4"/>
+        <stop offset="1" stop-color="#000" stop-opacity=".78"/>
+      </radialGradient>
+      <clipPath id="clipSphere"><circle cx="50" cy="50" r="45"/></clipPath>
+      <radialGradient id="gSun" cx="34%" cy="28%" r="78%">
+        <stop offset="0" stop-color="#fffbe8"/>
+        <stop offset=".35" stop-color="#ffd27a"/>
+        <stop offset=".72" stop-color="#ff9a3c"/>
+        <stop offset="1" stop-color="#d94b16"/>
+      </radialGradient>
+      <radialGradient id="gMerc" cx="34%" cy="28%" r="78%">
+        <stop offset="0" stop-color="#d8cec1"/>
+        <stop offset=".45" stop-color="#a59b8e"/>
+        <stop offset="1" stop-color="#595047"/>
+      </radialGradient>
+      <radialGradient id="gVenus" cx="34%" cy="28%" r="78%">
+        <stop offset="0" stop-color="#fff2ce"/>
+        <stop offset=".42" stop-color="#e9c98f"/>
+        <stop offset="1" stop-color="#9c6a3b"/>
+      </radialGradient>
+      <radialGradient id="gEarth" cx="34%" cy="28%" r="78%">
+        <stop offset="0" stop-color="#d7f2ff"/>
+        <stop offset=".35" stop-color="#65b2ff"/>
+        <stop offset=".76" stop-color="#2457a9"/>
+        <stop offset="1" stop-color="#0b1f44"/>
+      </radialGradient>
+      <radialGradient id="gMars" cx="34%" cy="28%" r="78%">
+        <stop offset="0" stop-color="#ffd1b6"/>
+        <stop offset=".42" stop-color="#e47f59"/>
+        <stop offset="1" stop-color="#6d2b20"/>
+      </radialGradient>
+      <radialGradient id="gJup" cx="34%" cy="28%" r="78%">
+        <stop offset="0" stop-color="#ffe4bd"/>
+        <stop offset=".45" stop-color="#cf9262"/>
+        <stop offset="1" stop-color="#784226"/>
+      </radialGradient>
+      <radialGradient id="gSaturn" cx="34%" cy="28%" r="78%">
+        <stop offset="0" stop-color="#fff0ca"/>
+        <stop offset=".46" stop-color="#d9bd85"/>
+        <stop offset="1" stop-color="#80683d"/>
+      </radialGradient>
+      <radialGradient id="gUranus" cx="34%" cy="28%" r="78%">
+        <stop offset="0" stop-color="#e4fcff"/>
+        <stop offset=".45" stop-color="#9ad9e4"/>
+        <stop offset="1" stop-color="#3a8195"/>
+      </radialGradient>
+      <radialGradient id="gNeptune" cx="34%" cy="28%" r="78%">
+        <stop offset="0" stop-color="#b7c9ff"/>
+        <stop offset=".46" stop-color="#5670e0"/>
+        <stop offset="1" stop-color="#1b2b78"/>
+      </radialGradient>
+      <radialGradient id="gPluto" cx="34%" cy="28%" r="78%">
+        <stop offset="0" stop-color="#f0ddc8"/>
+        <stop offset=".45" stop-color="#bda48d"/>
+        <stop offset="1" stop-color="#5e4e44"/>
+      </radialGradient>
+      <linearGradient id="gRing" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#f4e3bb" stop-opacity=".15"/>
+        <stop offset=".32" stop-color="#f0d9a6" stop-opacity=".85"/>
+        <stop offset=".68" stop-color="#c3a16c" stop-opacity=".9"/>
+        <stop offset="1" stop-color="#7c6443" stop-opacity=".4"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <header class="topbar">
+    <a class="pill" href="./" aria-label="返回驻车游园会">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      <span>游园会</span>
+    </a>
+    <div class="page-title">
+      <b>此刻的太阳系</b>
+      <small>THE SOLAR SYSTEM · NOW</small>
+    </div>
+    <span class="spacer"></span>
+    <span class="stage-hint">点按行星查看 · 轨道为近似示意</span>
+    <button class="pill" data-fs type="button" aria-label="进入全屏">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/></svg>
+      <span data-fs-label>全屏</span>
+    </button>
+  </header>
+
+  <main class="cosmos-main">
+    <section class="orrery-area" aria-label="太阳系轨道图">
+      <div class="orrery" id="orrery">
+        <svg class="orbits" id="orbits" aria-hidden="true"></svg>
+        <div class="sun-glow" id="sunGlow" aria-hidden="true"></div>
+        <!-- 太阳与行星由 cosmos.js 生成 -->
+      </div>
+
+      <div class="sim-bar">
+        <div class="sim-now">
+          <span class="eyebrow">模拟时间</span>
+          <strong id="simDate" class="tnum">—</strong>
+          <span id="simWeek" class="tnum">—</span>
+        </div>
+        <div class="speed-group" role="group" aria-label="时间流速">
+          <button class="rate" type="button" data-rate="0">暂停</button>
+          <button class="rate" type="button" data-rate="1">1天/秒</button>
+          <button class="rate" type="button" data-rate="30">30天/秒</button>
+          <button class="rate" type="button" data-rate="365">1年/秒</button>
+        </div>
+        <button class="pill accent small" id="backNow" type="button">回到此刻</button>
+      </div>
+    </section>
+
+    <aside class="info-panel" id="infoPanel" aria-label="天体资料">
+      <div class="hero-orb" id="heroOrb" aria-hidden="true"></div>
+      <div class="panel-watermark" id="panelWatermark" aria-hidden="true">EARTH</div>
+      <div class="info-top">
+        <span id="infoKicker">SELECTED · EARTH</span>
+        <span class="tnum" id="bodyIndex">03 / 10</span>
+      </div>
+      <div class="body-heading">
+        <h1 id="bodyName">地球</h1>
+        <div class="body-en">
+          <span id="bodyEn">EARTH</span>
+          <span class="tag" id="bodyTag">行星</span>
+        </div>
+      </div>
+      <p class="body-desc" id="bodyDesc"></p>
+      <div class="stats" id="stats"></div>
+      <div class="fact">
+        <span class="eyebrow">冷知识</span>
+        <p id="bodyFact"></p>
+      </div>
+      <div class="info-foot">
+        <div class="live-dist" id="liveDist">
+          <span>模拟时刻日心距</span>
+          <strong class="tnum" id="liveDistValue">—</strong>
+        </div>
+        <nav class="body-nav" id="bodyNav" aria-label="选择天体"></nav>
+        <p class="panel-note">轨道按简化要素推算 · 大小与距离经艺术化压缩</p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/cosmos.js"></script>
+</body>
+</html>

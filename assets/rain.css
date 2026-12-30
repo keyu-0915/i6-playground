@@ -1,0 +1,181 @@
+/* 雨夜收音机 —— 实时天气画面 + 浏览器合成声景 */
+
+body.rain{background:#03070a}
+
+#scene{
+  position:fixed; inset:0; width:100%; height:100%;
+  z-index:0; touch-action:none; cursor:crosshair;
+}
+
+.shade{
+  position:fixed; inset:0; z-index:1; pointer-events:none;
+  background:
+    linear-gradient(180deg, rgba(2,6,9,.55) 0%, rgba(2,6,9,0) 28%, rgba(2,6,9,0) 64%, rgba(2,6,9,.56) 100%),
+    linear-gradient(90deg, rgba(2,6,9,.4) 0%, rgba(2,6,9,0) 36%);
+}
+
+.veil{
+  position:fixed; inset:0; z-index:25; pointer-events:none;
+  background:#020506; opacity:0; transition:opacity .38s ease;
+}
+.veil.on{opacity:1}
+
+/* ---------- caption ---------- */
+.caption{
+  position:fixed; z-index:10; left:1.55rem; top:5.25rem;
+  max-width:min(46rem, 62vw); pointer-events:none;
+  text-shadow:0 2px 28px rgba(0,0,0,.55);
+}
+.caption .eyebrow{display:block; margin-bottom:.6rem; color:rgba(245,240,230,.56); letter-spacing:.24em}
+.caption h1{
+  margin:0; font-size:clamp(3.7rem, 6.6vw, 7.2rem); font-weight:300;
+  line-height:.95; letter-spacing:.12em; color:#f6f1e5;
+}
+.caption p{
+  margin:.85rem 0 0; color:rgba(245,240,230,.78);
+  font-size:clamp(.85rem, 1.05vw, 1.02rem); line-height:1.6; letter-spacing:.05em;
+}
+.caption.swap .eyebrow,
+.caption.swap h1,
+.caption.swap p{animation:capIn .75s var(--ease) both}
+.caption.swap h1{animation-delay:.06s}
+.caption.swap p{animation-delay:.12s}
+@keyframes capIn{from{opacity:0; transform:translateY(.7rem)}to{opacity:1; transform:none}}
+
+/* ---------- sound invite ---------- */
+.sound-invite{
+  position:fixed; z-index:33; left:50%; top:1.3rem;
+  transform:translateX(-50%);
+  display:inline-flex; align-items:center; gap:.65rem;
+  padding:.62em 1.15em .62em .85em;
+  border:1px solid var(--line); border-radius:999px;
+  background:rgba(6,11,15,.54); color:rgba(245,240,230,.86);
+  font-size:.8rem; letter-spacing:.05em; white-space:nowrap;
+  pointer-events:none;
+  -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px);
+  transition:opacity .5s, visibility .5s;
+}
+.sound-invite i{
+  position:relative; display:block; width:.5rem; height:.5rem; border-radius:50%;
+  background:#fff;
+}
+.sound-invite i::after{
+  content:""; position:absolute; inset:-.35rem; border-radius:50%;
+  border:1px solid rgba(255,255,255,.5); animation:invitePulse 2.4s ease-out infinite;
+}
+.sound-invite.is-hidden{opacity:0 !important; visibility:hidden}
+@keyframes invitePulse{0%{transform:scale(.5); opacity:.9}100%{transform:scale(1.45); opacity:0}}
+
+/* ---------- dock ---------- */
+.dock{
+  position:fixed; z-index:30; left:50%; bottom:calc(.95rem + env(safe-area-inset-bottom, 0px));
+  width:min(calc(100vw - 2.6rem), 82rem);
+  transform:translateX(-50%);
+  display:flex; align-items:center; justify-content:space-between; gap:1rem;
+  padding:.55rem .65rem;
+  border:1px solid var(--line); border-radius:1.7rem;
+  background:rgba(5,10,14,.58);
+  box-shadow:0 28px 70px -30px #000, inset 0 1px 0 rgba(255,255,255,.06);
+  -webkit-backdrop-filter:blur(24px) saturate(1.25); backdrop-filter:blur(24px) saturate(1.25);
+}
+.scenes{display:flex; align-items:center; gap:.15rem; min-width:0}
+.scene-tab{
+  appearance:none; display:flex; flex-direction:column; align-items:flex-start; gap:.26rem;
+  min-height:2.75rem; padding:.5rem 1.02rem; border:0; border-radius:1.1rem;
+  background:transparent; color:var(--ink-2); line-height:1.1; cursor:pointer;
+  transition:background .22s, color .22s;
+}
+.scene-tab b{font-size:.9rem; font-weight:500; letter-spacing:.1em}
+.scene-tab span{font-size:.5rem; letter-spacing:.2em; color:var(--ink-3)}
+.scene-tab:hover{background:rgba(255,255,255,.06); color:#fff}
+.scene-tab.on{background:rgba(255,255,255,.13); color:#fff}
+.scene-tab.on span{color:rgba(255,255,255,.58)}
+
+.dock-tools{display:flex; align-items:center; gap:.95rem; min-width:0}
+.timer{display:flex; align-items:center; gap:.2rem}
+.tag-label{color:var(--ink-3); font-size:.6rem; letter-spacing:.16em; margin-right:.25rem}
+.tchip{
+  appearance:none; min-width:2.65rem; min-height:2.25rem; padding:0 .62rem;
+  border:1px solid transparent; border-radius:999px;
+  background:transparent; color:var(--ink-2); font-size:.68rem; letter-spacing:.02em;
+  white-space:nowrap; cursor:pointer;
+  transition:background .2s, color .2s, border-color .2s;
+}
+.tchip:hover{color:#fff; background:rgba(255,255,255,.07)}
+.tchip.on{
+  color:#fff; background:rgba(255,255,255,.12);
+  border-color:rgba(255,255,255,.26);
+}
+#timerLeft{
+  color:#fff; font-size:.76rem; font-weight:500;
+  margin-left:.3rem; min-width:3.2em; text-align:right; letter-spacing:.05em;
+}
+
+.volume{display:flex; align-items:center; gap:.45rem; color:var(--ink-2)}
+.volume svg{width:1.05rem; height:1.05rem; flex:none}
+.volume input[type="range"]{
+  -webkit-appearance:none; appearance:none;
+  width:7.2rem; height:2.4rem; margin:0; background:transparent; cursor:pointer;
+}
+.volume input[type="range"]::-webkit-slider-runnable-track{
+  height:.26rem; border-radius:99px;
+  background:linear-gradient(90deg, rgba(245,240,230,.7) 0 var(--val,70%), rgba(255,255,255,.14) var(--val,70%) 100%);
+}
+.volume input[type="range"]::-webkit-slider-thumb{
+  -webkit-appearance:none; width:1.15rem; height:1.15rem; margin-top:-.45rem;
+  border:0; border-radius:50%; background:#f5f0e6;
+  box-shadow:0 0 0 .22rem rgba(255,255,255,.12);
+}
+.volume input[type="range"]::-moz-range-track{
+  height:.26rem; border-radius:99px; background:rgba(255,255,255,.15);
+}
+.volume input[type="range"]::-moz-range-progress{
+  height:.26rem; border-radius:99px; background:rgba(245,240,230,.7);
+}
+.volume input[type="range"]::-moz-range-thumb{
+  width:1.15rem; height:1.15rem; border:0; border-radius:50%; background:#f5f0e6;
+}
+
+/* ---------- sound button ---------- */
+.sound-btn .waves,
+.sound-btn .slash{transition:opacity .2s}
+.sound-btn:not(.is-on) .waves{opacity:0}
+.sound-btn:not(.is-on) .slash{opacity:1}
+.sound-btn.is-on .waves{opacity:1}
+.sound-btn.is-on .slash{opacity:0}
+
+/* ---------- responsive ---------- */
+@media (max-width: 1060px){
+  .dock{flex-wrap:wrap; gap:.45rem; padding:.5rem}
+  .scenes{flex:1 1 100%; overflow-x:auto; scrollbar-width:none}
+  .scenes::-webkit-scrollbar{display:none}
+  .dock-tools{width:100%; justify-content:space-between; padding:0 .35rem .1rem}
+  .volume input[type="range"]{width:5.5rem}
+}
+
+@media (max-width: 640px){
+  .topbar{padding:.65rem .6rem; gap:.35rem}
+  .pill{min-height:2.35rem; font-size:.72rem; padding:.45em .8em}
+  .pill[data-fs]{width:2.35rem; padding:0}
+  .pill[data-fs] span{display:none}
+  .page-title b{font-size:.9rem}
+  .caption{left:.9rem; top:4.7rem; max-width:calc(100vw - 1.8rem)}
+  .caption h1{font-size:3.6rem}
+  .caption p{font-size:.82rem}
+  .dock{bottom:.55rem; width:calc(100vw - 1.1rem)}
+  .scene-tab{padding:.45rem .78rem}
+  .scene-tab b{font-size:.82rem}
+  .timer{gap:.1rem}
+  .tag-label{display:none}
+  .tchip{min-width:2.25rem; padding:0 .45rem}
+  .volume input[type="range"]{width:4.2rem}
+  .sound-invite{display:none}
+}
+
+@media (prefers-reduced-motion: reduce){
+  .veil{transition:none}
+  .caption.swap .eyebrow,
+  .caption.swap h1,
+  .caption.swap p{animation:none}
+  .sound-invite i::after{animation:none; opacity:.25}
+}

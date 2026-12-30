@@ -1,0 +1,64 @@
+# Publish i6-playground as a static subsite on the 550W server.
+# It only writes files into the dedicated /play/ folder of the existing car-dashboard web root.
+# The nginx config already serves any static folder, so no nginx reload is needed.
+# Public URL: https://66.keyu.party/play/
+#
+# Usage (from i6-playground\deploy):
+#   powershell -NoProfile -ExecutionPolicy Bypass -File .\deploy.ps1
+#
+# ASCII only on purpose: Windows PowerShell 5.1 reads .ps1 as ANSI.
+
+$ErrorActionPreference = "Stop"
+
+$sshHost = "550w"
+$remote  = "/opt/container-stacks/car-dashboard/site/play"
+$baseUrl = "https://66.keyu.party/play"
+$src     = Split-Path -Parent $PSScriptRoot
+
+if (-not (Test-Path "$src\index.html")) { throw "index.html not found; run this from i6-playground\deploy" }
+if (-not (Test-Path "$src\assets\base.css")) { throw "assets folder not found under $src" }
+
+Write-Host "-> create remote folder" -ForegroundColor Cyan
+ssh $sshHost "mkdir -p '$remote/assets'"
+
+Write-Host "-> upload pages" -ForegroundColor Cyan
+$pages = Get-ChildItem "$src\*.html" | ForEach-Object { $_.FullName }
+if ($pages.Count -eq 0) { throw "no html pages found" }
+scp $pages "${sshHost}:${remote}/"
+
+Write-Host "-> upload shared assets" -ForegroundColor Cyan
+$assets = Get-ChildItem "$src\assets" -File | ForEach-Object { $_.FullName }
+scp $assets "${sshHost}:${remote}/assets/"
+
+Write-Host "-> verify" -ForegroundColor Cyan
+$checks = @(
+  "/",
+  "index.html",
+  "cosmos.html",
+  "rain.html",
+  "synth.html",
+  "studio.html",
+  "hockey.html",
+  "oracle.html",
+  "preview.html",
+  "assets/base.css",
+  "assets/common.js",
+  "assets/cosmos.js",
+  "assets/rain.js",
+  "assets/synth.js",
+  "assets/studio.js",
+  "assets/hockey.css",
+  "assets/hockey.js",
+  "assets/oracle.css",
+  "assets/oracle.js",
+  "assets/oracle-data.js"
+)
+$failed = 0
+foreach ($u in $checks) {
+  $code = (ssh $sshHost "curl -s -o /dev/null -m 20 -w '%{http_code}' '$baseUrl/$u'").Trim()
+  Write-Host ("   {0,-24} {1}" -f $u, $code)
+  if ($code -ne "200") { $failed++ }
+}
+if ($failed -gt 0) { throw "$failed checks failed" }
+
+Write-Host "done -> $baseUrl/" -ForegroundColor Green

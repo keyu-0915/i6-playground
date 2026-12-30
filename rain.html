@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#04080b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2306090e'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23f5f0e6'/%3E%3Cellipse cx='32' cy='32' rx='23' ry='9' fill='none' stroke='%23f5f0e6' stroke-width='2' transform='rotate(-28 32 32)'/%3E%3Ccircle cx='49' cy='20' r='2.6' fill='%238bf0c5'/%3E%3C/svg%3E">
+<title>雨夜收音机 · 驻车游园会</title>
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/rain.css">
+</head>
+<body class="rain grain" data-quiet="7500">
+  <canvas id="scene" aria-label="可轻触互动的天气画面"></canvas>
+  <div class="shade" aria-hidden="true"></div>
+  <div class="veil" id="veil" aria-hidden="true"></div>
+
+  <header class="topbar" data-quiet>
+    <a class="pill" href="./" aria-label="返回驻车游园会">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      <span>游园会</span>
+    </a>
+    <div class="page-title">
+      <b>雨夜收音机</b>
+      <small>NIGHT RADIO · LIVE SYNTHESIS</small>
+    </div>
+    <span class="spacer"></span>
+    <button class="pill sound-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="开启声音">
+      <svg class="spk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 9.5v5h3.4l4.6 3.7V5.8L7.4 9.5H4z"/>
+        <g class="waves"><path d="M15.6 9.2a4 4 0 0 1 0 5.6"/><path d="M18.3 6.6a7.7 7.7 0 0 1 0 10.8"/></g>
+        <path class="slash" d="M4 4l16 16"/>
+      </svg>
+      <span id="soundLabel">声音 关</span>
+    </button>
+    <button class="pill" data-fs type="button" aria-label="进入全屏">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/></svg>
+      <span data-fs-label>全屏</span>
+    </button>
+  </header>
+
+  <section class="caption" id="caption" data-quiet aria-live="polite">
+    <span class="eyebrow" id="sceneNo">NO. 01 · RAIN</span>
+    <h1 id="sceneTitle">雨夜</h1>
+    <p id="sceneLine">把雨声调大，把今天调小。</p>
+  </section>
+
+  <div class="sound-invite" id="soundInvite" data-quiet>
+    <i aria-hidden="true"></i>
+    <span>轻触画面，让声音进来</span>
+  </div>
+
+  <div class="dock" id="dock" data-quiet>
+    <div class="scenes" role="group" aria-label="声音场景">
+      <button class="scene-tab on" type="button" data-scene="rain" aria-pressed="true"><b>雨夜</b><span>RAIN</span></button>
+      <button class="scene-tab" type="button" data-scene="waves" aria-pressed="false"><b>潮汐</b><span>TIDE</span></button>
+      <button class="scene-tab" type="button" data-scene="fire" aria-pressed="false"><b>篝火</b><span>EMBER</span></button>
+      <button class="scene-tab" type="button" data-scene="forest" aria-pressed="false"><b>松风</b><span>PINES</span></button>
+    </div>
+    <div class="dock-tools">
+      <div class="timer" role="group" aria-label="睡眠定时">
+        <span class="tag-label">定时</span>
+        <button class="tchip" type="button" data-timer="15" aria-pressed="false">15分</button>
+        <button class="tchip" type="button" data-timer="30" aria-pressed="false">30分</button>
+        <button class="tchip" type="button" data-timer="60" aria-pressed="false">60分</button>
+        <button class="tchip" type="button" data-timer="0" aria-pressed="false">关</button>
+        <strong class="tnum" id="timerLeft" hidden>--:--</strong>
+      </div>
+      <label class="volume">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.4l4.6 3.7V5.8L7.4 9.5H4z"/><path d="M15.6 9.2a4 4 0 0 1 0 5.6"/></svg>
+        <input id="volume" type="range" min="0" max="100" step="1" value="70" aria-label="音量">
+      </label>
+    </div>
+  </div>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/rain.js"></script>
+</body>
+</html>

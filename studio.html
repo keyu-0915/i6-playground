@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#05070c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2306090e'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23f5f0e6'/%3E%3Cellipse cx='32' cy='32' rx='23' ry='9' fill='none' stroke='%23f5f0e6' stroke-width='2' transform='rotate(-28 32 32)'/%3E%3Ccircle cx='49' cy='20' r='2.6' fill='%238bf0c5'/%3E%3C/svg%3E">
+<title>涂鸦星球 · 驻车游园会</title>
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/studio.css">
+</head>
+<body class="studio grain">
+  <canvas id="art-bg" aria-hidden="true"></canvas>
+  <canvas id="art" role="img" aria-label="可涂鸦的画布，支持多点触控与镜像"></canvas>
+  <div class="mirror-axis" id="mirrorAxis" aria-hidden="true" hidden></div>
+
+  <header class="topbar studio-bar">
+    <a class="pill" href="./" aria-label="返回驻车游园会">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      <span>游园会</span>
+    </a>
+    <div class="page-title">
+      <b>涂鸦星球</b>
+      <small>DOODLE PLANET · SHARED CANVAS</small>
+    </div>
+    <div class="prompt-slot">
+      <button class="prompt" id="promptBtn" type="button" aria-label="换一个画题">
+        <span class="prompt-label">画题</span>
+        <strong id="promptText">画一只住在月亮上的猫</strong>
+        <span class="prompt-refresh" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.6-4.2L4 8M4 4v4h4M4 13a8 8 0 0 0 14.6 4.2L20 16M20 20v-4h-4"/></svg>
+          <span>换一题</span>
+        </span>
+      </button>
+    </div>
+    <button class="pill" data-fs type="button" aria-label="进入全屏">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/></svg>
+      <span data-fs-label>全屏</span>
+    </button>
+  </header>
+
+  <div class="dock-studio" role="toolbar" aria-label="画画工具">
+    <div class="group palette" role="group" aria-label="颜色">
+      <button class="swatch on" type="button" data-color="#fff6e8" style="--sw:#fff6e8" aria-label="奶白" aria-pressed="true"></button>
+      <button class="swatch" type="button" data-color="#ffce6a" style="--sw:#ffce6a" aria-label="暖阳" aria-pressed="false"></button>
+      <button class="swatch" type="button" data-color="#ff8277" style="--sw:#ff8277" aria-label="珊瑚" aria-pressed="false"></button>
+      <button class="swatch" type="button" data-color="#ff7ab6" style="--sw:#ff7ab6" aria-label="莓粉" aria-pressed="false"></button>
+      <button class="swatch" type="button" data-color="#b58cff" style="--sw:#b58cff" aria-label="星紫" aria-pressed="false"></button>
+      <button class="swatch" type="button" data-color="#75b8ff" style="--sw:#75b8ff" aria-label="天蓝" aria-pressed="false"></button>
+      <button class="swatch" type="button" data-color="#68e6c2" style="--sw:#68e6c2" aria-label="薄荷" aria-pressed="false"></button>
+      <button class="swatch" type="button" data-color="#c9f27a" style="--sw:#c9f27a" aria-label="青柠" aria-pressed="false"></button>
+    </div>
+
+    <div class="group tools" role="group" aria-label="笔刷">
+      <button class="tool is-on" type="button" data-tool="neon" aria-pressed="true">霓虹</button>
+      <button class="tool" type="button" data-tool="dust" aria-pressed="false">星尘</button>
+      <button class="tool" type="button" data-tool="chalk" aria-pressed="false">粉笔</button>
+      <button class="tool" type="button" data-tool="eraser" aria-pressed="false">橡皮</button>
+    </div>
+
+    <div class="group actions" role="group" aria-label="画布操作">
+      <button class="act" id="sizeBtn" type="button"><span>粗细</span><b id="sizeLabel">中</b></button>
+      <button class="act" id="mirrorBtn" type="button" aria-pressed="false">镜像</button>
+      <button class="act" id="undoBtn" type="button" disabled>撤销</button>
+      <button class="act" id="clearBtn" type="button">清空</button>
+    </div>
+  </div>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/studio.js"></script>
+</body>
+</html>
