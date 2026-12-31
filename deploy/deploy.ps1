@@ -30,6 +30,12 @@ Write-Host "-> upload shared assets" -ForegroundColor Cyan
 $assets = Get-ChildItem "$src\assets" -File | ForEach-Object { $_.FullName }
 scp $assets "${sshHost}:${remote}/assets/"
 
+Write-Host "-> upload painting images" -ForegroundColor Cyan
+ssh $sshHost "mkdir -p '$remote/assets/paintings'"
+$paintings = Get-ChildItem "$src\assets\paintings" -File | ForEach-Object { $_.FullName }
+if ($paintings.Count -eq 0) { throw "no painting images found under assets\paintings" }
+scp $paintings "${sshHost}:${remote}/assets/paintings/"
+
 Write-Host "-> verify" -ForegroundColor Cyan
 $checks = @(
   "/",
@@ -40,6 +46,7 @@ $checks = @(
   "studio.html",
   "hockey.html",
   "oracle.html",
+  "puzzle.html",
   "preview.html",
   "assets/base.css",
   "assets/common.js",
@@ -52,7 +59,24 @@ $checks = @(
   "assets/hockey.js",
   "assets/oracle.css",
   "assets/oracle.js",
-  "assets/oracle-data.js"
+  "assets/oracle-data.js",
+  "assets/puzzle.css",
+  "assets/puzzle.js",
+  "assets/puzzle-data.js",
+  "assets/paintings/qingming.jpg",
+  "assets/paintings/qianli.jpg",
+  "assets/paintings/hanxizai.jpg",
+  "assets/paintings/fuchun.jpg",
+  "assets/paintings/hangong.jpg",
+  "assets/paintings/baijun.jpg",
+  "assets/paintings/garden.jpg",
+  "assets/paintings/venus.jpg",
+  "assets/paintings/jatte.jpg",
+  "assets/paintings/waterlilies.jpg",
+  "assets/paintings/adam.jpg",
+  "assets/paintings/beethoven.jpg",
+  "assets/paintings/qingming-thumb.jpg",
+  "assets/paintings/beethoven-thumb.jpg"
 )
 $failed = 0
 foreach ($u in $checks) {
