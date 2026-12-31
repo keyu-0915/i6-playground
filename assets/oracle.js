@@ -287,25 +287,32 @@
     var c = sky.ctx;
     if (!c) return;
     var W = sky.w, H = sky.h;
+    var light = PP.isLight();
     var bg = c.createLinearGradient(0, 0, W, H);
-    bg.addColorStop(0, "#0f0b14");
-    bg.addColorStop(0.45, "#0c0910");
-    bg.addColorStop(1, "#070609");
+    if (light) {
+      bg.addColorStop(0, "#fbf3e6");
+      bg.addColorStop(0.45, "#f6ecdc");
+      bg.addColorStop(1, "#efe2cf");
+    } else {
+      bg.addColorStop(0, "#0f0b14");
+      bg.addColorStop(0.45, "#0c0910");
+      bg.addColorStop(1, "#070609");
+    }
     c.fillStyle = bg;
     c.fillRect(0, 0, W, H);
 
     c.save();
-    c.globalCompositeOperation = "lighter";
+    c.globalCompositeOperation = light ? "source-over" : "lighter";
     var warm = c.createRadialGradient(W * 0.86, H * 0.04, 0, W * 0.86, H * 0.04, H * 1.1);
-    warm.addColorStop(0, "rgba(255,172,94,.23)");
-    warm.addColorStop(0.46, "rgba(230,132,75,.075)");
-    warm.addColorStop(1, "rgba(230,132,75,0)");
+    warm.addColorStop(0, light ? "rgba(255,190,120,.36)" : "rgba(255,172,94,.23)");
+    warm.addColorStop(0.46, light ? "rgba(240,160,95,.12)" : "rgba(230,132,75,.075)");
+    warm.addColorStop(1, light ? "rgba(240,160,95,0)" : "rgba(230,132,75,0)");
     c.fillStyle = warm;
     c.fillRect(0, 0, W, H);
     var cool = c.createRadialGradient(W * 0.04, H * 0.92, 0, W * 0.04, H * 0.92, H * 0.92);
-    cool.addColorStop(0, "rgba(86,77,150,.17)");
-    cool.addColorStop(0.55, "rgba(74,65,127,.045)");
-    cool.addColorStop(1, "rgba(74,65,127,0)");
+    cool.addColorStop(0, light ? "rgba(150,145,200,.22)" : "rgba(86,77,150,.17)");
+    cool.addColorStop(0.55, light ? "rgba(150,145,200,.06)" : "rgba(74,65,127,.045)");
+    cool.addColorStop(1, light ? "rgba(150,145,200,0)" : "rgba(74,65,127,0)");
     c.fillStyle = cool;
     c.fillRect(0, 0, W, H);
     c.restore();
@@ -313,23 +320,29 @@
     for (var i = 0; i < sky.stars.length; i++) {
       var s = sky.stars[i];
       var a = s.a * (0.64 + 0.36 * Math.sin(t * s.tw + s.ph));
-      c.fillStyle = s.warm ? "rgba(255,225,190," + a.toFixed(3) + ")" : "rgba(205,209,255," + a.toFixed(3) + ")";
+      c.fillStyle = light
+        ? (s.warm ? "rgba(160,125,80," + (a * 0.45).toFixed(3) + ")" : "rgba(100,100,150," + (a * 0.4).toFixed(3) + ")")
+        : (s.warm ? "rgba(255,225,190," + a.toFixed(3) + ")" : "rgba(205,209,255," + a.toFixed(3) + ")");
       c.beginPath();
       c.arc(s.x, s.y, s.r, 0, TAU);
       c.fill();
     }
     c.save();
-    c.globalCompositeOperation = "lighter";
+    c.globalCompositeOperation = light ? "source-over" : "lighter";
     for (var m = 0; m < sky.motes.length; m++) {
       var mo = sky.motes[m];
       var mx = mo.x * W + Math.sin(t * mo.sw + mo.ph) * W * mo.amp;
       var my = (((mo.y * H - t * mo.speed * H) % H) + H) % H;
       var ma = mo.a * (0.5 + 0.5 * Math.sin(t * mo.tw + mo.ph));
-      c.fillStyle = "rgba(255,190,110," + (ma * 0.1).toFixed(3) + ")";
+      c.fillStyle = light
+        ? "rgba(210,150,80," + (ma * 0.12).toFixed(3) + ")"
+        : "rgba(255,190,110," + (ma * 0.1).toFixed(3) + ")";
       c.beginPath();
       c.arc(mx, my, mo.r * 3.4, 0, TAU);
       c.fill();
-      c.fillStyle = "rgba(255,220,160," + (ma * 0.72).toFixed(3) + ")";
+      c.fillStyle = light
+        ? "rgba(190,135,65," + (ma * 0.55).toFixed(3) + ")"
+        : "rgba(255,220,160," + (ma * 0.72).toFixed(3) + ")";
       c.beginPath();
       c.arc(mx, my, mo.r, 0, TAU);
       c.fill();
@@ -351,6 +364,7 @@
   function drawWheel() {
     var g = PP.fitCanvas(ui.wheelCanvas, 2);
     var c = g.ctx, w = g.w, h = g.h;
+    var light = PP.isLight();
     var cx = w / 2, cy = h / 2, side = Math.min(w, h);
     var R = side * 0.5 - side * 0.036;
     var cat = currentCat(), opts = cat.options, n = opts.length, seg = TAU / n, rot = state.rot;
@@ -358,11 +372,11 @@
 
     // soft outer halo + rim ticks
     c.save();
-    c.shadowColor = "rgba(255,176,96,.3)";
+    c.shadowColor = light ? "rgba(120,85,45,.22)" : "rgba(255,176,96,.3)";
     c.shadowBlur = side * 0.055;
     c.beginPath();
     c.arc(cx, cy, R + side * 0.005, 0, TAU);
-    c.fillStyle = "#130c10";
+    c.fillStyle = light ? "#f1e3cd" : "#130c10";
     c.fill();
     c.restore();
 
@@ -372,7 +386,9 @@
       var major = k % 6 === 0;
       var r0 = R + side * 0.012;
       var r1 = R + side * (major ? 0.026 : 0.019);
-      c.strokeStyle = major ? "rgba(255,219,162,.58)" : "rgba(255,217,159,.23)";
+      c.strokeStyle = light
+        ? (major ? "rgba(126,82,38,.62)" : "rgba(126,82,38,.28)")
+        : (major ? "rgba(255,219,162,.58)" : "rgba(255,217,159,.23)");
       c.lineWidth = major ? Math.max(1.3, side * 0.004) : Math.max(1, side * 0.0018);
       c.beginPath();
       c.moveTo(cx + Math.cos(ta) * r0, cy + Math.sin(ta) * r0);
@@ -392,7 +408,7 @@
       c.fillStyle = PALETTE[i % PALETTE.length];
       c.fill();
       c.lineWidth = Math.max(1, R * 0.006);
-      c.strokeStyle = "rgba(26,15,18,.25)";
+      c.strokeStyle = light ? "rgba(70,45,28,.34)" : "rgba(26,15,18,.25)";
       c.stroke();
     }
 
@@ -402,16 +418,23 @@
     c.arc(cx, cy, R, 0, TAU);
     c.clip();
     var rg = c.createRadialGradient(cx, cy, R * 0.2, cx, cy, R);
-    rg.addColorStop(0, "rgba(9,6,10,.33)");
-    rg.addColorStop(0.33, "rgba(9,6,10,0)");
-    rg.addColorStop(0.84, "rgba(9,6,10,.07)");
-    rg.addColorStop(1, "rgba(9,6,10,.43)");
+    if (light) {
+      rg.addColorStop(0, "rgba(90,60,30,.10)");
+      rg.addColorStop(0.33, "rgba(90,60,30,0)");
+      rg.addColorStop(0.84, "rgba(90,60,30,.04)");
+      rg.addColorStop(1, "rgba(90,60,30,.26)");
+    } else {
+      rg.addColorStop(0, "rgba(9,6,10,.33)");
+      rg.addColorStop(0.33, "rgba(9,6,10,0)");
+      rg.addColorStop(0.84, "rgba(9,6,10,.07)");
+      rg.addColorStop(1, "rgba(9,6,10,.43)");
+    }
     c.fillStyle = rg;
     c.fillRect(cx - R, cy - R, R * 2, R * 2);
     var sh = c.createLinearGradient(cx - R, cy - R, cx + R * 0.25, cy + R * 0.2);
-    sh.addColorStop(0, "rgba(255,248,231,.2)");
-    sh.addColorStop(0.45, "rgba(255,248,231,.02)");
-    sh.addColorStop(1, "rgba(255,248,231,0)");
+    sh.addColorStop(0, light ? "rgba(255,252,244,.34)" : "rgba(255,248,231,.2)");
+    sh.addColorStop(0.45, light ? "rgba(255,252,244,.05)" : "rgba(255,248,231,.02)");
+    sh.addColorStop(1, light ? "rgba(255,252,244,0)" : "rgba(255,248,231,0)");
     c.fillStyle = sh;
     c.fillRect(cx - R, cy - R, R * 2, R * 2);
     c.restore();
@@ -426,11 +449,11 @@
       c.moveTo(cx, cy);
       c.arc(cx, cy, R, h0, h1);
       c.closePath();
-      c.fillStyle = "rgba(255,246,219,.16)";
+      c.fillStyle = light ? "rgba(255,255,255,.24)" : "rgba(255,246,219,.16)";
       c.fill();
-      c.strokeStyle = "rgba(255,236,190,.92)";
+      c.strokeStyle = light ? "rgba(255,252,232,.98)" : "rgba(255,236,190,.92)";
       c.lineWidth = Math.max(2, R * 0.011);
-      c.shadowColor = "rgba(255,204,133,.6)";
+      c.shadowColor = light ? "rgba(255,238,180,.8)" : "rgba(255,204,133,.6)";
       c.shadowBlur = R * 0.045;
       c.stroke();
       c.restore();
@@ -443,7 +466,7 @@
     c.textBaseline = "middle";
     c.font = "600 " + fs.toFixed(1) + "px " + FONT;
     c.fillStyle = "rgba(255,246,232,.97)";
-    c.shadowColor = "rgba(0,0,0,.52)";
+    c.shadowColor = light ? "rgba(50,30,15,.58)" : "rgba(0,0,0,.52)";
     c.shadowBlur = Math.max(3, fs * 0.24);
     for (var j = 0; j < n; j++) {
       var mid = rot - Math.PI / 2 + (j + 0.5) * seg;
@@ -454,21 +477,21 @@
     // rim
     c.save();
     c.lineWidth = Math.max(2.2, R * 0.018);
-    c.strokeStyle = "rgba(255,224,172,.6)";
+    c.strokeStyle = light ? "rgba(122,80,40,.55)" : "rgba(255,224,172,.6)";
     c.beginPath();
     c.arc(cx, cy, R + 0.5, 0, TAU);
     c.stroke();
     c.lineWidth = Math.max(1, R * 0.006);
-    c.strokeStyle = "rgba(23,13,16,.55)";
+    c.strokeStyle = light ? "rgba(110,75,40,.45)" : "rgba(23,13,16,.55)";
     c.beginPath();
     c.arc(cx, cy, R - Math.max(1.5, R * 0.014), 0, TAU);
     c.stroke();
-    c.fillStyle = "#160e11";
+    c.fillStyle = light ? "#f5e8d2" : "#160e11";
     c.beginPath();
     c.arc(cx, cy, R * 0.252, 0, TAU);
     c.fill();
     c.lineWidth = Math.max(1, R * 0.01);
-    c.strokeStyle = "rgba(255,219,162,.4)";
+    c.strokeStyle = light ? "rgba(140,95,50,.55)" : "rgba(255,219,162,.4)";
     c.stroke();
     c.restore();
 
@@ -482,12 +505,12 @@
     c.lineTo(cx - half, baseY);
     c.lineTo(cx + half, baseY);
     c.closePath();
-    c.fillStyle = "#ffe1a8";
-    c.shadowColor = "rgba(255,193,111,.8)";
+    c.fillStyle = light ? "#b7752d" : "#ffe1a8";
+    c.shadowColor = light ? "rgba(150,95,35,.45)" : "rgba(255,193,111,.8)";
     c.shadowBlur = R * 0.075;
     c.fill();
     c.shadowBlur = 0;
-    c.strokeStyle = "rgba(85,47,24,.45)";
+    c.strokeStyle = light ? "rgba(90,55,25,.55)" : "rgba(85,47,24,.45)";
     c.lineWidth = Math.max(1, R * 0.007);
     c.stroke();
     c.restore();
@@ -1037,6 +1060,10 @@
     }
   });
   window.addEventListener("focus", syncLotCard);
+  PP.onThemeChange(function () {
+    initSky();
+    drawWheel();
+  });
 
   loadStore();
   renderTabs();

@@ -325,3 +325,58 @@ body.cosmos{
   .info-panel.swap .info-foot,
   .info-panel.swap .hero-orb{animation:none}
 }
+
+/* ---------- light theme: daylight orrery ---------- */
+html[data-theme="light"] body.cosmos{
+  background:
+    radial-gradient(75% 130% at 10% -25%, rgba(150,197,229,.58) 0%, rgba(243,237,224,0) 58%),
+    radial-gradient(70% 120% at 98% 105%, rgba(237,203,186,.46) 0%, rgba(243,237,224,0) 56%),
+    #f3ede0;
+}
+html[data-theme="light"] .info-panel{
+  border-color:var(--line);
+  background:linear-gradient(155deg, rgba(255,252,246,.96) 0%, rgba(246,240,229,.96) 58%, rgba(239,231,216,.95) 100%);
+  box-shadow:0 40px 100px -52px rgba(80,62,32,.38), inset 0 1px 0 rgba(255,255,255,.8);
+}
+html[data-theme="light"] .info-panel::before{opacity:.5}
+html[data-theme="light"] .panel-watermark{color:#1d2836; opacity:.04}
+html[data-theme="light"] .body-heading h1{text-shadow:none}
+html[data-theme="light"] .body-desc,
+html[data-theme="light"] .fact p{color:var(--ink-2)}
+html[data-theme="light"] .fact{
+  border-color:var(--line);
+  background:rgba(29,40,54,.035);
+}
+html[data-theme="light"] .speed-group{
+  border-color:var(--line);
+  background:rgba(255,252,246,.7);
+}
+html[data-theme="light"] .rate:hover{color:var(--ink); background:rgba(29,40,54,.07)}
+html[data-theme="light"] .rate.on{background:var(--ink); color:#fffdf7}
+html[data-theme="light"] .body .label{
+  background:rgba(255,252,246,.8);
+  color:rgba(29,40,54,.78);
+  text-shadow:none;
+}
+html[data-theme="light"] .body.selected .label{
+  background:rgba(255,252,246,.96);
+  color:var(--ink);
+  border-color:var(--body-color);
+}
+html[data-theme="light"] .body:focus-visible .sphere{outline-color:rgba(29,40,54,.85)}
+html[data-theme="light"] .nav-chip{
+  border-color:var(--line);
+  background:rgba(255,255,255,.48);
+  color:var(--ink-2);
+}
+html[data-theme="light"] .nav-chip:hover{color:var(--ink); background:rgba(29,40,54,.07)}
+html[data-theme="light"] .nav-chip.on{
+  color:var(--ink);
+  background:rgba(29,40,54,.1);
+  border-color:var(--line-strong);
+}
+html[data-theme="light"] .nav-chip i{box-shadow:0 0 .35em var(--c)}
+html[data-theme="light"] .panel-note{color:rgba(29,40,54,.42)}
+html[data-theme="light"] .sun-glow{
+  background:radial-gradient(circle, rgba(255,188,102,.42) 0%, rgba(255,139,56,.16) 30%, rgba(255,139,56,0) 68%);
+}

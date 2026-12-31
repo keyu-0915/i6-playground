@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#07090c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2306090e'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23f5f0e6'/%3E%3Cellipse cx='32' cy='32' rx='23' ry='9' fill='none' stroke='%23f5f0e6' stroke-width='2' transform='rotate(-28 32 32)'/%3E%3Ccircle cx='49' cy='20' r='2.6' fill='%238bf0c5'/%3E%3C/svg%3E">
 <title>驻车游园会 · 大屏里的小世界</title>
+<script src="assets/theme.js"></script>
 <link rel="stylesheet" href="assets/base.css">
 <style>
   .hub{
@@ -260,6 +261,48 @@
     .art-cosmos *, .art-rain *, .art-synth *, .art-studio *, .art-hockey *, .art-oracle *{animation:none !important}
     .art-studio .brush-line{stroke-dashoffset:0}
   }
+
+  /* ---------- light theme: daylight postcards ---------- */
+  html[data-theme="light"] .hub{
+    background:radial-gradient(110% 130% at 50% -30%, #fbf7ee 0%, #f2ebdd 48%, #ebe2d0 100%);
+  }
+  html[data-theme="light"] .hub-ambient .a{background:#9fc5e8}
+  html[data-theme="light"] .hub-ambient .b{background:#e5b6d8}
+  html[data-theme="light"] .hub-ambient .c{background:#9fd0c2}
+  html[data-theme="light"] .brand-mark{
+    background:radial-gradient(circle at 32% 28%, rgba(255,255,255,.8), rgba(29,40,54,.04) 58%);
+  }
+  html[data-theme="light"] .portal{
+    border-color:rgba(29,40,54,.12);
+    box-shadow:0 34px 80px -46px rgba(70,55,30,.45);
+  }
+  html[data-theme="light"] .portal:hover{
+    border-color:rgba(29,40,54,.26);
+    box-shadow:0 50px 100px -50px rgba(70,55,30,.5);
+  }
+  html[data-theme="light"] .portal::after{
+    background:linear-gradient(180deg, rgba(255,252,246,.18) 0%, rgba(255,252,246,0) 30%, rgba(255,252,246,0) 40%, rgba(255,252,246,.9) 100%);
+  }
+  html[data-theme="light"] .portal-top .no{color:rgba(29,40,54,.55)}
+  html[data-theme="light"] .portal-top .place{
+    border-color:rgba(29,40,54,.2);
+    color:rgba(29,40,54,.8);
+    background:rgba(255,252,246,.45);
+  }
+  html[data-theme="light"] .portal-copy h2{color:#1d2836; text-shadow:none}
+  html[data-theme="light"] .portal-copy p{color:rgba(29,40,54,.66)}
+  html[data-theme="light"] .portal-go{
+    border-color:rgba(29,40,54,.25);
+    color:#1d2836;
+    background:rgba(255,252,246,.5);
+  }
+  html[data-theme="light"] .portal:hover .portal-go{color:#1d2836}
+  html[data-theme="light"] .p-cosmos{--card-bg:radial-gradient(125% 95% at 22% 14%, #e9eefb 0%, #d8e2f5 38%, #c6d3ea 86%)}
+  html[data-theme="light"] .p-rain{--card-bg:radial-gradient(125% 95% at 76% 6%, #d9edf0 0%, #c3e0e4 41%, #a9cdd4 88%)}
+  html[data-theme="light"] .p-synth{--card-bg:radial-gradient(125% 95% at 72% 12%, #f6e3ef 0%, #edd3e4 44%, #dfbcd4 90%)}
+  html[data-theme="light"] .p-studio{--card-bg:radial-gradient(125% 95% at 24% 12%, #d7efe5 0%, #c1e3d4 44%, #a8d2bf 90%)}
+  html[data-theme="light"] .p-hockey{--card-bg:radial-gradient(125% 95% at 24% 12%, #d9eef6 0%, #c2e0eb 42%, #a8cfdd 90%)}
+  html[data-theme="light"] .p-oracle{--card-bg:radial-gradient(125% 95% at 72% 12%, #f9e7d4 0%, #f0d4ba 44%, #e4bf9d 90%)}
 </style>
 </head>
 <body class="hub grain">

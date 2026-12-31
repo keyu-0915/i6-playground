@@ -179,3 +179,53 @@ body.rain{background:#03070a}
   .caption.swap p{animation:none}
   .sound-invite i::after{animation:none; opacity:.25}
 }
+
+/* ---------- light theme: daylight weather scenes ---------- */
+html[data-theme="light"] body.rain{background:#edf2f2}
+html[data-theme="light"] .shade{
+  background:
+    linear-gradient(180deg, rgba(255,252,246,.38) 0%, rgba(255,252,246,0) 28%, rgba(255,252,246,0) 64%, rgba(255,252,246,.42) 100%),
+    linear-gradient(90deg, rgba(255,252,246,.34) 0%, rgba(255,252,246,0) 36%);
+}
+html[data-theme="light"] .veil{background:#f3ede0}
+html[data-theme="light"] .caption{text-shadow:none}
+html[data-theme="light"] .caption .eyebrow{color:rgba(29,40,54,.56)}
+html[data-theme="light"] .caption h1{color:#1d2836}
+html[data-theme="light"] .caption p{color:rgba(29,40,54,.72)}
+html[data-theme="light"] .sound-invite{
+  border-color:var(--line);
+  background:rgba(255,252,246,.78);
+  color:rgba(29,40,54,.82);
+}
+html[data-theme="light"] .sound-invite i{background:#1d2836}
+html[data-theme="light"] .sound-invite i::after{border-color:rgba(29,40,54,.45)}
+html[data-theme="light"] .dock{
+  border-color:var(--line);
+  background:rgba(255,252,246,.78);
+  box-shadow:0 28px 70px -30px rgba(70,55,30,.34), inset 0 1px 0 rgba(255,255,255,.85);
+}
+html[data-theme="light"] .scene-tab{color:rgba(29,40,54,.66)}
+html[data-theme="light"] .scene-tab span{color:rgba(29,40,54,.44)}
+html[data-theme="light"] .scene-tab:hover{background:rgba(29,40,54,.07); color:#1d2836}
+html[data-theme="light"] .scene-tab.on{background:rgba(29,40,54,.12); color:#1d2836}
+html[data-theme="light"] .scene-tab.on span{color:rgba(29,40,54,.62)}
+html[data-theme="light"] .tag-label{color:rgba(29,40,54,.5)}
+html[data-theme="light"] .tchip{color:rgba(29,40,54,.66)}
+html[data-theme="light"] .tchip:hover{color:#1d2836; background:rgba(29,40,54,.07)}
+html[data-theme="light"] .tchip.on{
+  color:#1d2836;
+  background:rgba(29,40,54,.12);
+  border-color:rgba(29,40,54,.26);
+}
+html[data-theme="light"] #timerLeft{color:#1d2836}
+html[data-theme="light"] .volume{color:rgba(29,40,54,.66)}
+html[data-theme="light"] .volume input[type="range"]::-webkit-slider-runnable-track{
+  background:linear-gradient(90deg, rgba(29,40,54,.62) 0 var(--val,70%), rgba(29,40,54,.14) var(--val,70%) 100%);
+}
+html[data-theme="light"] .volume input[type="range"]::-webkit-slider-thumb{
+  background:#1d2836;
+  box-shadow:0 0 0 .22rem rgba(29,40,54,.12);
+}
+html[data-theme="light"] .volume input[type="range"]::-moz-range-track{background:rgba(29,40,54,.15)}
+html[data-theme="light"] .volume input[type="range"]::-moz-range-progress{background:rgba(29,40,54,.62)}
+html[data-theme="light"] .volume input[type="range"]::-moz-range-thumb{background:#1d2836}

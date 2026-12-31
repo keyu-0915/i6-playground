@@ -5,6 +5,115 @@
   var PP = (window.PP = window.PP || {});
   var docEl = document.documentElement;
 
+  /* ---------- theme (follows system colour scheme, live) ---------- */
+  var themeMQ = window.matchMedia
+    ? window.matchMedia("(prefers-color-scheme: light)")
+    : null;
+
+  function readTheme() {
+    return themeMQ && themeMQ.matches ? "light" : "dark";
+  }
+
+  function syncTheme(e) {
+    var theme = e && typeof e.matches === "boolean"
+      ? (e.matches ? "light" : "dark")
+      : readTheme();
+    docEl.dataset.theme = theme;
+    PP.theme = theme;
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", theme === "light" ? "#f3ede0" : "#07090c");
+    try {
+      window.dispatchEvent(new CustomEvent("ppthemechange", { detail: { theme: theme } }));
+    } catch (e) {}
+  }
+
+  PP.theme = readTheme();
+  PP.isLight = function () {
+    return PP.theme === "light";
+  };
+  PP.onThemeChange = function (fn) {
+    window.addEventListener("ppthemechange", fn);
+  };
+  if (themeMQ) {
+    if (themeMQ.addEventListener) themeMQ.addEventListener("change", syncTheme);
+    else if (themeMQ.addListener) themeMQ.addListener(syncTheme);
+  }
+  window.addEventListener("focus", syncTheme);
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) syncTheme();
+  });
+
+  /* ---------- media bridge ----------
+   * 持续音频（环境音、伴奏）经由 <audio> 承载，方便浏览器识别并统一暂停/恢复。
+   * 把最终的音频节点接到这个 bridge 上，而不是直接接 ctx.destination。
+   */
+  PP.createMediaBridge = function (ctx, sourceNode, opts) {
+    opts = opts || {};
+    var audio = document.createElement("audio");
+    audio.className = "pp-audio-host";
+    audio.setAttribute("playsinline", "");
+    audio.setAttribute("aria-hidden", "true");
+    audio.setAttribute("data-pp-audio", opts.id || "ambient");
+    audio.preload = "auto";
+    audio.style.cssText =
+      "position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0;pointer-events:none;";
+    document.body.appendChild(audio);
+
+    var bridge = {
+      audio: audio,
+      dest: null,
+      mode: "direct",
+      _want: false,
+      play: function () {
+        bridge._want = true;
+        if (bridge.mode !== "media") return;
+        var p = audio.play();
+        if (p && p.catch) p.catch(function () {});
+      },
+      pause: function () {
+        bridge._want = false;
+        if (bridge.mode === "media") audio.pause();
+      },
+      setEnabled: function (on) {
+        if (on) bridge.play();
+        else bridge.pause();
+      }
+    };
+
+    try {
+      if (
+        typeof ctx.createMediaStreamDestination === "function" &&
+        "srcObject" in audio
+      ) {
+        var dest = ctx.createMediaStreamDestination();
+        sourceNode.connect(dest);
+        audio.srcObject = dest.stream;
+        bridge.dest = dest;
+        bridge.mode = "media";
+      }
+    } catch (e) {
+      bridge.mode = "direct";
+    }
+
+    if (bridge.mode !== "media") {
+      try {
+        sourceNode.connect(ctx.destination);
+      } catch (e) {}
+    }
+
+    document.addEventListener("visibilitychange", function () {
+      if (bridge.mode !== "media") return;
+      if (document.hidden) {
+        audio.pause();
+      } else if (bridge._want) {
+        var p = audio.play();
+        if (p && p.catch) p.catch(function () {});
+      }
+    });
+
+    return bridge;
+  };
+
   PP.$ = function (sel, root) {
     return (root || document).querySelector(sel);
   };

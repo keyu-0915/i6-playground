@@ -45,6 +45,10 @@
     return Math.min(b, Math.max(a, v));
   }
 
+  function C(dark, light) {
+    return PP.isLight() ? light : dark;
+  }
+
   function makeGlowSprite(stops, size) {
     size = size || 128;
     var c = document.createElement("canvas");
@@ -76,12 +80,15 @@
   }
 
   function drawStars(ctx, stars, t) {
+    var light = PP.isLight();
     ctx.save();
     for (var i = 0; i < stars.length; i++) {
       var s = stars[i];
       var tw = 0.6 + 0.4 * Math.sin(t * s.sp + s.ph);
-      var a = s.a * tw;
-      ctx.fillStyle = s.warm ? "#ffe1b6" : "#d8e7ff";
+      var a = s.a * tw * (light ? 0.5 : 1);
+      ctx.fillStyle = light
+        ? (s.warm ? "#9a7a55" : "#74829b")
+        : (s.warm ? "#ffe1b6" : "#d8e7ff");
       ctx.globalAlpha = a;
       ctx.beginPath();
       ctx.arc(s.x, s.y, s.r, 0, TAU);
@@ -113,23 +120,30 @@
   }
 
   function drawMoon(ctx, x, y, r, crescent, coverColor) {
+    var light = PP.isLight();
     ctx.save();
-    ctx.globalCompositeOperation = "lighter";
+    ctx.globalCompositeOperation = light ? "source-over" : "lighter";
     var glow = ctx.createRadialGradient(x, y, r * 0.2, x, y, r * 5);
-    glow.addColorStop(0, "rgba(205,228,255,.24)");
-    glow.addColorStop(0.35, "rgba(160,200,255,.10)");
-    glow.addColorStop(1, "rgba(120,170,255,0)");
+    if (light) {
+      glow.addColorStop(0, "rgba(255,248,225,.7)");
+      glow.addColorStop(0.35, "rgba(255,240,205,.3)");
+      glow.addColorStop(1, "rgba(255,240,205,0)");
+    } else {
+      glow.addColorStop(0, "rgba(205,228,255,.24)");
+      glow.addColorStop(0.35, "rgba(160,200,255,.10)");
+      glow.addColorStop(1, "rgba(120,170,255,0)");
+    }
     ctx.fillStyle = glow;
     ctx.beginPath();
     ctx.arc(x, y, r * 5, 0, TAU);
     ctx.fill();
     ctx.restore();
 
-    ctx.fillStyle = "rgba(242,240,228,.94)";
+    ctx.fillStyle = light ? "rgba(255,251,235,.98)" : "rgba(242,240,228,.94)";
     ctx.beginPath();
     ctx.arc(x, y, r, 0, TAU);
     ctx.fill();
-    ctx.fillStyle = "rgba(166,178,194,.18)";
+    ctx.fillStyle = light ? "rgba(130,130,115,.18)" : "rgba(166,178,194,.18)";
     ctx.beginPath();
     ctx.arc(x - r * 0.28, y - r * 0.18, r * 0.24, 0, TAU);
     ctx.fill();
@@ -141,7 +155,7 @@
     ctx.fill();
 
     if (crescent) {
-      ctx.fillStyle = coverColor || "#08131d";
+      ctx.fillStyle = light ? "#dfe9ec" : (coverColor || "#08131d");
       ctx.beginPath();
       ctx.arc(x + r * 0.42, y - r * 0.12, r * 0.94, 0, TAU);
       ctx.fill();
@@ -149,8 +163,9 @@
   }
 
   function drawRipples(ctx, ripples, t, w, h, ellipse) {
+    var light = PP.isLight();
     ctx.save();
-    ctx.globalCompositeOperation = "lighter";
+    ctx.globalCompositeOperation = light ? "source-over" : "lighter";
     ctx.lineCap = "round";
     for (var i = ripples.length - 1; i >= 0; i--) {
       var rp = ripples[i];
@@ -165,7 +180,9 @@
         var rr = (p + k * 0.16) * rp.maxR;
         var a = (1 - p) * (0.34 - k * 0.085);
         if (a <= 0.01) continue;
-        ctx.strokeStyle = "rgba(188,224,255," + a.toFixed(3) + ")";
+        ctx.strokeStyle = light
+          ? "rgba(70,100,120," + Math.min(0.8, a * 1.8).toFixed(3) + ")"
+          : "rgba(188,224,255," + a.toFixed(3) + ")";
         ctx.lineWidth = 1.5 - k * 0.3;
         ctx.beginPath();
         if (ellipse) {
@@ -188,33 +205,34 @@
      ============================================================ */
   function makeRainScene(ctx, w, h) {
     var rnd = Math.random;
+    var light = PP.isLight();
     var skyGrad = ctx.createLinearGradient(0, 0, 0, h);
-    skyGrad.addColorStop(0, "#0c1c27");
-    skyGrad.addColorStop(0.5, "#07131b");
-    skyGrad.addColorStop(1, "#02070a");
+    skyGrad.addColorStop(0, C("#0c1c27", "#d7e3e9"));
+    skyGrad.addColorStop(0.5, C("#07131b", "#e8eff1"));
+    skyGrad.addColorStop(1, C("#02070a", "#f6f2e9"));
     var warmHaze = ctx.createRadialGradient(w * 0.69, h * 0.69, 0, w * 0.69, h * 0.69, h * 0.55);
-    warmHaze.addColorStop(0, "rgba(255,167,94,.13)");
-    warmHaze.addColorStop(0.45, "rgba(255,140,84,.05)");
-    warmHaze.addColorStop(1, "rgba(255,140,84,0)");
+    warmHaze.addColorStop(0, C("rgba(255,167,94,.13)", "rgba(255,183,128,.30)"));
+    warmHaze.addColorStop(0.45, C("rgba(255,140,84,.05)", "rgba(255,170,120,.12)"));
+    warmHaze.addColorStop(1, C("rgba(255,140,84,0)", "rgba(255,170,120,0)"));
     var bottomFog = ctx.createLinearGradient(0, h * 0.62, 0, h);
-    bottomFog.addColorStop(0, "rgba(5,15,21,0)");
-    bottomFog.addColorStop(1, "rgba(5,15,21,.45)");
+    bottomFog.addColorStop(0, C("rgba(5,15,21,0)", "rgba(110,130,140,0)"));
+    bottomFog.addColorStop(1, C("rgba(5,15,21,.45)", "rgba(110,130,140,.28)"));
 
     var warmSprite = makeGlowSprite([
-      [0, "rgba(255,197,136,.9)"],
-      [0.32, "rgba(255,176,110,.38)"],
-      [1, "rgba(255,160,95,0)"],
+      [0, C("rgba(255,197,136,.9)", "rgba(255,182,120,.62)")],
+      [0.32, C("rgba(255,176,110,.38)", "rgba(255,170,110,.24)")],
+      [1, C("rgba(255,160,95,0)", "rgba(255,160,95,0)")],
     ]);
     var coolSprite = makeGlowSprite([
-      [0, "rgba(160,203,255,.8)"],
-      [0.32, "rgba(130,180,250,.28)"],
-      [1, "rgba(110,160,240,0)"],
+      [0, C("rgba(160,203,255,.8)", "rgba(120,160,190,.45)")],
+      [0.32, C("rgba(130,180,250,.28)", "rgba(120,160,190,.16)")],
+      [1, C("rgba(110,160,240,0)", "rgba(110,160,190,0)")],
     ]);
     var beadSprite = makeGlowSprite([
-      [0, "rgba(228,244,255,.82)"],
-      [0.24, "rgba(184,220,245,.45)"],
-      [0.7, "rgba(100,155,185,.13)"],
-      [1, "rgba(80,130,160,0)"],
+      [0, C("rgba(228,244,255,.82)", "rgba(95,120,135,.62)")],
+      [0.24, C("rgba(184,220,245,.45)", "rgba(95,120,135,.3)")],
+      [0.7, C("rgba(100,155,185,.13)", "rgba(95,120,135,.1)")],
+      [1, C("rgba(80,130,160,0)", "rgba(95,120,135,0)")],
     ], 96);
 
     var dropsBack = [];
@@ -284,7 +302,7 @@
       ctx.fillRect(0, 0, w, h);
 
       ctx.save();
-      ctx.globalCompositeOperation = "lighter";
+      ctx.globalCompositeOperation = light ? "source-over" : "lighter";
       for (var b = 0; b < bokeh.length; b++) {
         var bk = bokeh[b];
         var bx = (bk.x + Math.sin(t * bk.sp + bk.ph) * 0.012) * w;
@@ -299,7 +317,7 @@
       updateDrops(dropsFront, dt);
 
       ctx.save();
-      ctx.strokeStyle = "#cfe7ff";
+      ctx.strokeStyle = C("#cfe7ff", "#5f7688");
       ctx.lineCap = "round";
       for (var pass = 0; pass < 2; pass++) {
         var list = pass === 0 ? dropsBack : dropsFront;
@@ -356,31 +374,40 @@
      NO. 02 潮汐
      ============================================================ */
   function makeWavesScene(ctx, w, h) {
+    var light = PP.isLight();
     var horizon = Math.round(h * 0.56);
     var skyGrad = ctx.createLinearGradient(0, 0, 0, horizon);
-    skyGrad.addColorStop(0, "#030a14");
-    skyGrad.addColorStop(0.5, "#09192c");
-    skyGrad.addColorStop(1, "#15283b");
+    skyGrad.addColorStop(0, C("#030a14", "#c8dbe6"));
+    skyGrad.addColorStop(0.5, C("#09192c", "#dfeaf0"));
+    skyGrad.addColorStop(1, C("#15283b", "#f4efe3"));
     var seaGrad = ctx.createLinearGradient(0, horizon, 0, h);
-    seaGrad.addColorStop(0, "#0b202b");
-    seaGrad.addColorStop(0.4, "#071721");
-    seaGrad.addColorStop(1, "#02070b");
+    seaGrad.addColorStop(0, C("#0b202b", "#a9c9d2"));
+    seaGrad.addColorStop(0.4, C("#071721", "#7fa9b4"));
+    seaGrad.addColorStop(1, C("#02070b", "#5d8793"));
     var hazeGrad = ctx.createLinearGradient(0, horizon - h * 0.07, 0, horizon + h * 0.05);
-    hazeGrad.addColorStop(0, "rgba(170,205,235,0)");
-    hazeGrad.addColorStop(0.55, "rgba(175,210,238,.12)");
-    hazeGrad.addColorStop(1, "rgba(150,190,220,0)");
+    hazeGrad.addColorStop(0, C("rgba(170,205,235,0)", "rgba(255,255,255,0)"));
+    hazeGrad.addColorStop(0.55, C("rgba(175,210,238,.12)", "rgba(255,255,255,.35)"));
+    hazeGrad.addColorStop(1, C("rgba(150,190,220,0)", "rgba(255,255,255,0)"));
 
     var starCount = clamp(Math.round((w * h) / 11000), 70, 250);
     var stars = createStars(w, starCount, horizon * 0.92);
     var moon = { x: w * 0.76, y: h * 0.23, r: Math.min(w, h) * 0.05 };
 
-    var bands = [
-      { f: 0.14, amp: 0.010, cyc: 1.65, spd: 0.42, ph: 0.3, top: "rgba(50,106,128,.60)", bot: "rgba(8,25,35,.74)" },
-      { f: 0.29, amp: 0.015, cyc: 1.4, spd: 0.52, ph: 1.7, top: "rgba(42,94,116,.64)", bot: "rgba(7,22,32,.78)" },
-      { f: 0.47, amp: 0.019, cyc: 1.15, spd: 0.62, ph: 2.8, top: "rgba(35,82,104,.70)", bot: "rgba(5,18,27,.82)" },
-      { f: 0.67, amp: 0.023, cyc: 0.95, spd: 0.55, ph: 0.9, top: "rgba(28,71,92,.76)", bot: "rgba(4,14,21,.86)" },
-      { f: 0.88, amp: 0.028, cyc: 0.78, spd: 0.45, ph: 2.2, top: "rgba(22,59,78,.84)", bot: "rgba(2,8,12,.92)" },
-    ];
+    var bands = light
+      ? [
+          { f: 0.14, amp: 0.010, cyc: 1.65, spd: 0.42, ph: 0.3, top: "rgba(214,235,240,.78)", bot: "rgba(130,175,186,.78)" },
+          { f: 0.29, amp: 0.015, cyc: 1.4, spd: 0.52, ph: 1.7, top: "rgba(190,222,229,.82)", bot: "rgba(104,152,165,.82)" },
+          { f: 0.47, amp: 0.019, cyc: 1.15, spd: 0.62, ph: 2.8, top: "rgba(164,205,215,.86)", bot: "rgba(82,130,144,.86)" },
+          { f: 0.67, amp: 0.023, cyc: 0.95, spd: 0.55, ph: 0.9, top: "rgba(138,186,198,.9)", bot: "rgba(64,110,124,.9)" },
+          { f: 0.88, amp: 0.028, cyc: 0.78, spd: 0.45, ph: 2.2, top: "rgba(112,163,177,.94)", bot: "rgba(46,90,104,.94)" },
+        ]
+      : [
+          { f: 0.14, amp: 0.010, cyc: 1.65, spd: 0.42, ph: 0.3, top: "rgba(50,106,128,.60)", bot: "rgba(8,25,35,.74)" },
+          { f: 0.29, amp: 0.015, cyc: 1.4, spd: 0.52, ph: 1.7, top: "rgba(42,94,116,.64)", bot: "rgba(7,22,32,.78)" },
+          { f: 0.47, amp: 0.019, cyc: 1.15, spd: 0.62, ph: 2.8, top: "rgba(35,82,104,.70)", bot: "rgba(5,18,27,.82)" },
+          { f: 0.67, amp: 0.023, cyc: 0.95, spd: 0.55, ph: 0.9, top: "rgba(28,71,92,.76)", bot: "rgba(4,14,21,.86)" },
+          { f: 0.88, amp: 0.028, cyc: 0.78, spd: 0.45, ph: 2.2, top: "rgba(22,59,78,.84)", bot: "rgba(2,8,12,.92)" },
+        ];
     for (var bi = 0; bi < bands.length; bi++) {
       var b = bands[bi];
       b.baseY = horizon + (h - horizon) * b.f;
@@ -417,11 +444,11 @@
 
       /* 月光在水面上的光路：从地平线向近处展开 */
       ctx.save();
-      ctx.globalCompositeOperation = "lighter";
+      ctx.globalCompositeOperation = light ? "source-over" : "lighter";
       var moonPath = ctx.createLinearGradient(0, horizon, 0, h);
-      moonPath.addColorStop(0, "rgba(182,214,246,.14)");
-      moonPath.addColorStop(0.45, "rgba(138,178,226,.06)");
-      moonPath.addColorStop(1, "rgba(120,160,220,0)");
+      moonPath.addColorStop(0, C("rgba(182,214,246,.14)", "rgba(255,252,235,.45)"));
+      moonPath.addColorStop(0.45, C("rgba(138,178,226,.06)", "rgba(255,252,235,.22)"));
+      moonPath.addColorStop(1, C("rgba(120,160,220,0)", "rgba(255,252,235,0)"));
       ctx.fillStyle = moonPath;
       ctx.beginPath();
       ctx.moveTo(moon.x - moon.r * 0.72, horizon);
@@ -433,7 +460,7 @@
       ctx.restore();
 
       ctx.save();
-      ctx.globalCompositeOperation = "lighter";
+      ctx.globalCompositeOperation = light ? "source-over" : "lighter";
       for (var i = 0; i < 36; i++) {
         var f = i / 35;
         var gy = horizon + Math.pow(f, 1.28) * (h - horizon) * 0.8;
@@ -441,7 +468,7 @@
         var a = 0.09 + 0.09 * Math.sin(t * 1.4 + i * 1.8);
         if (a < 0) a = 0;
         ctx.globalAlpha = a;
-        ctx.fillStyle = "#bcdcf8";
+        ctx.fillStyle = C("#bcdcf8", "#fff7da");
         ctx.beginPath();
         ctx.ellipse(
           moon.x + Math.sin(t * 0.6 + i * 1.9) * moon.r * 0.85,
@@ -475,7 +502,7 @@
         for (x = step; x <= w + step; x += step) {
           ctx.lineTo(x, waveY(band, Math.min(x, w), t));
         }
-        ctx.strokeStyle = "rgba(186,228,245,.15)";
+        ctx.strokeStyle = C("rgba(186,228,245,.15)", "rgba(255,255,255,.4)");
         ctx.lineWidth = 1.3;
         ctx.stroke();
       }
@@ -502,18 +529,19 @@
      ============================================================ */
   function makeFireScene(ctx, w, h) {
     var rnd = Math.random;
+    var light = PP.isLight();
     var horizon = h * 0.72;
     var fire = { x: w * 0.5, baseY: h * 0.8, size: h * 0.3, kick: 0 };
 
     var skyGrad = ctx.createLinearGradient(0, 0, 0, horizon);
-    skyGrad.addColorStop(0, "#03060f");
-    skyGrad.addColorStop(0.55, "#081120");
-    skyGrad.addColorStop(0.86, "#171627");
-    skyGrad.addColorStop(1, "#2a1b26");
+    skyGrad.addColorStop(0, C("#03060f", "#ecd6ba"));
+    skyGrad.addColorStop(0.55, C("#081120", "#f0ddc2"));
+    skyGrad.addColorStop(0.86, C("#171627", "#f6e6cd"));
+    skyGrad.addColorStop(1, C("#2a1b26", "#fbf0dd"));
     var groundGrad = ctx.createLinearGradient(0, horizon, 0, h);
-    groundGrad.addColorStop(0, "#0c1118");
-    groundGrad.addColorStop(0.35, "#081012");
-    groundGrad.addColorStop(1, "#020506");
+    groundGrad.addColorStop(0, C("#0c1118", "#8a7560"));
+    groundGrad.addColorStop(0.35, C("#081012", "#6b5a4a"));
+    groundGrad.addColorStop(1, C("#020506", "#463c33"));
 
     var starCount = clamp(Math.round((w * h) / 9000), 70, 240);
     var stars = createStars(w, starCount, horizon * 0.95);
@@ -535,8 +563,8 @@
       return { path: p, color: color };
     }
     var ridges = [
-      makeRidge(101, horizon - h * 0.025, h * 0.1, 26, "#131e2b"),
-      makeRidge(202, horizon + h * 0.006, h * 0.055, 34, "#0b131c"),
+      makeRidge(101, horizon - h * 0.025, h * 0.1, 26, C("#131e2b", "#a08a72")),
+      makeRidge(202, horizon + h * 0.006, h * 0.055, 34, C("#0b131c", "#7b6a58")),
     ];
 
     var bgTrees = [];
@@ -549,7 +577,7 @@
         baseY: horizon + h * 0.03,
         height: bh,
         width: bh * (0.4 + bet() * 0.14),
-        color: "#071412",
+        color: C("#071412", "#5f6f5e"),
       });
     }
 
@@ -564,7 +592,7 @@
         baseY: h * 0.97,
         height: fh,
         width: fh * (0.38 + fet() * 0.14),
-        color: "#020706",
+        color: C("#020706", "#35473c"),
       });
     }
 
@@ -630,7 +658,7 @@
       drawStars(ctx, stars, t);
 
       ctx.save();
-      ctx.globalCompositeOperation = "lighter";
+      ctx.globalCompositeOperation = light ? "source-over" : "lighter";
       var hg = ctx.createRadialGradient(fire.x, horizon, 0, fire.x, horizon, Math.max(w * 0.34, h * 0.75));
       hg.addColorStop(0, "rgba(255,132,58,.14)");
       hg.addColorStop(0.5, "rgba(220,90,45,.05)");
@@ -652,7 +680,7 @@
       ctx.fillRect(0, horizon, w, h - horizon);
 
       ctx.save();
-      ctx.globalCompositeOperation = "lighter";
+      ctx.globalCompositeOperation = light ? "source-over" : "lighter";
       ctx.save();
       ctx.translate(fire.x, fire.baseY + fire.size * 0.08);
       ctx.scale(1, 0.32);
@@ -673,7 +701,7 @@
       }
 
       ctx.save();
-      ctx.globalCompositeOperation = "lighter";
+      ctx.globalCompositeOperation = light ? "source-over" : "lighter";
       var flicker = 0.84 + 0.12 * Math.sin(t * 6.8) + 0.06 * Math.sin(t * 12.3 + 1.7) + fire.kick * 0.2;
       var glow = ctx.createRadialGradient(fire.x, fire.baseY - fire.size * 0.25, 0, fire.x, fire.baseY - fire.size * 0.25, fire.size * 2.5);
       glow.addColorStop(0, "rgba(255,173,76," + (0.34 * flicker).toFixed(3) + ")");
@@ -687,7 +715,7 @@
 
       var flameBase = fire.baseY - fire.size * 0.12;
       ctx.save();
-      ctx.globalCompositeOperation = "lighter";
+      ctx.globalCompositeOperation = light ? "source-over" : "lighter";
       drawFlame(flameBase, fire.size * 0.6, fire.size * 0.86, t, 0.3, "rgba(255,133,36,.62)", "rgba(255,96,24,.34)", "rgba(255,70,12,0)", 1);
       drawFlame(flameBase, fire.size * 0.4, fire.size * 0.64, t, 1.8, "rgba(255,198,82,.78)", "rgba(255,152,48,.42)", "rgba(255,116,30,0)", 1);
       drawFlame(flameBase, fire.size * 0.22, fire.size * 0.42, t, 3.1, "rgba(255,247,206,.9)", "rgba(255,218,124,.5)", "rgba(255,180,70,0)", 1);
@@ -716,7 +744,7 @@
 
       if (rnd() < dt * 26) spawnEmbers(1);
       ctx.save();
-      ctx.globalCompositeOperation = "lighter";
+      ctx.globalCompositeOperation = light ? "source-over" : "lighter";
       for (var e = embers.length - 1; e >= 0; e--) {
         var em = embers[e];
         em.life -= dt;
@@ -763,15 +791,16 @@
      ============================================================ */
   function makeForestScene(ctx, w, h) {
     var rnd = Math.random;
+    var light = PP.isLight();
     var skyGrad = ctx.createLinearGradient(0, 0, 0, h);
-    skyGrad.addColorStop(0, "#04101a");
-    skyGrad.addColorStop(0.5, "#0a1d29");
-    skyGrad.addColorStop(0.82, "#112a33");
-    skyGrad.addColorStop(1, "#071516");
+    skyGrad.addColorStop(0, C("#04101a", "#cbdde4"));
+    skyGrad.addColorStop(0.5, C("#0a1d29", "#dfeaec"));
+    skyGrad.addColorStop(0.82, C("#112a33", "#edf1e8"));
+    skyGrad.addColorStop(1, C("#071516", "#e4e8da"));
     var groundGrad = ctx.createLinearGradient(0, h * 0.7, 0, h);
-    groundGrad.addColorStop(0, "rgba(5,18,18,0)");
-    groundGrad.addColorStop(0.4, "rgba(5,18,18,.72)");
-    groundGrad.addColorStop(1, "#020808");
+    groundGrad.addColorStop(0, C("rgba(5,18,18,0)", "rgba(90,112,95,0)"));
+    groundGrad.addColorStop(0.4, C("rgba(5,18,18,.72)", "rgba(90,112,95,.36)"));
+    groundGrad.addColorStop(1, C("#020808", "#5d725e"));
 
     var starCount = clamp(Math.round((w * h) / 10000), 70, 230);
     var stars = createStars(w, starCount, h * 0.6);
@@ -792,14 +821,14 @@
       }
       return arr;
     }
-    var backTrees = layer(311, clamp(Math.round(w / 130), 16, 34), 0.72, 0.77, 0.18, 0.3, 0.4, "#0b2628");
-    var midTrees = layer(522, clamp(Math.round(w / 185), 12, 26), 0.84, 0.89, 0.32, 0.46, 0.4, "#071a1b");
-    var frontTrees = layer(733, clamp(Math.round(w / 290), 7, 15), 0.97, 1.01, 0.4, 0.62, 0.4, "#030d0d");
+    var backTrees = layer(311, clamp(Math.round(w / 130), 16, 34), 0.72, 0.77, 0.18, 0.3, 0.4, C("#0b2628", "#a7bda8"));
+    var midTrees = layer(522, clamp(Math.round(w / 185), 12, 26), 0.84, 0.89, 0.32, 0.46, 0.4, C("#071a1b", "#78927f"));
+    var frontTrees = layer(733, clamp(Math.round(w / 290), 7, 15), 0.97, 1.01, 0.4, 0.62, 0.4, C("#030d0d", "#3d584a"));
 
     var mists = [
-      { y: h * 0.62, w: w * 0.72, h: h * 0.12, speed: 7, off: 0, alpha: 0.055 },
-      { y: h * 0.76, w: w * 0.56, h: h * 0.11, speed: -10, off: w * 0.3, alpha: 0.07 },
-      { y: h * 0.89, w: w * 0.82, h: h * 0.12, speed: 5, off: w * 0.55, alpha: 0.05 },
+      { y: h * 0.62, w: w * 0.72, h: h * 0.12, speed: 7, off: 0, alpha: light ? 0.2 : 0.055 },
+      { y: h * 0.76, w: w * 0.56, h: h * 0.11, speed: -10, off: w * 0.3, alpha: light ? 0.24 : 0.07 },
+      { y: h * 0.89, w: w * 0.82, h: h * 0.12, speed: 5, off: w * 0.55, alpha: light ? 0.18 : 0.05 },
     ];
     var fireflySprite = makeGlowSprite([
       [0, "rgba(226,255,190,.95)"],
@@ -829,13 +858,13 @@
     function drawMist(m, t) {
       var x = ((m.off + t * m.speed) % (w + m.w) + (w + m.w)) % (w + m.w) - m.w * 0.5;
       ctx.save();
-      ctx.globalCompositeOperation = "lighter";
+      ctx.globalCompositeOperation = light ? "source-over" : "lighter";
       ctx.translate(x, m.y);
       ctx.scale(1, m.h / m.w);
       var g = ctx.createRadialGradient(0, 0, 0, 0, 0, m.w * 0.5);
-      g.addColorStop(0, "rgba(166,213,213," + m.alpha + ")");
-      g.addColorStop(0.55, "rgba(145,195,200," + (m.alpha * 0.45).toFixed(3) + ")");
-      g.addColorStop(1, "rgba(120,170,180,0)");
+      g.addColorStop(0, light ? "rgba(255,255,250," + m.alpha + ")" : "rgba(166,213,213," + m.alpha + ")");
+      g.addColorStop(0.55, light ? "rgba(250,252,244," + (m.alpha * 0.45).toFixed(3) + ")" : "rgba(145,195,200," + (m.alpha * 0.45).toFixed(3) + ")");
+      g.addColorStop(1, light ? "rgba(250,252,244,0)" : "rgba(120,170,180,0)");
       ctx.fillStyle = g;
       ctx.beginPath();
       ctx.arc(0, 0, m.w * 0.5, 0, TAU);
@@ -849,7 +878,7 @@
       ctx.fillStyle = skyGrad;
       ctx.fillRect(0, 0, w, h);
       drawStars(ctx, stars, t);
-      drawMoon(ctx, moon.x, moon.y, moon.r, true, "#081522");
+      drawMoon(ctx, moon.x, moon.y, moon.r, true, C("#081522", "#d9e6e8"));
 
       for (var b = 0; b < backTrees.length; b++) {
         var bt = backTrees[b];
@@ -871,7 +900,7 @@
       drawMist(mists[2], t);
 
       ctx.save();
-      ctx.globalCompositeOperation = "lighter";
+      ctx.globalCompositeOperation = light ? "source-over" : "lighter";
       for (var i = 0; i < fireflies.length; i++) {
         var ff = fireflies[i];
         var pulse = Math.max(0, Math.sin(t * (0.55 + ff.sp) + ff.ph));
@@ -966,6 +995,7 @@
     var analyser = null;
     var buffers = {};
     var voice = null;
+    var mediaBridge = null;
     var started = false;
     var muted = false;
     var userMuted = false;
@@ -999,7 +1029,7 @@
         analyser.fftSize = 2048;
         master.connect(comp);
         comp.connect(analyser);
-        analyser.connect(ctx.destination);
+        mediaBridge = PP.createMediaBridge(ctx, analyser, { id: "rain-ambient" });
         buffers.white = makeNoise("white", 3.5);
         buffers.pink = makeNoise("pink", 5);
         buffers.brown = makeNoise("brown", 6.5);
@@ -1465,6 +1495,7 @@
         userMuted = false;
         if (!voice || voice.dead || voice.id !== currentId) makeVoice(currentId);
         rampMaster(volume, 1.1);
+        if (mediaBridge) mediaBridge.play();
         notify();
         return true;
       } catch (e) {
@@ -1496,6 +1527,7 @@
         } catch (e) {}
       }
       rampMaster(volume, 0.35);
+      if (mediaBridge) mediaBridge.play();
       notify();
     }
 
@@ -1798,6 +1830,11 @@
         resizeRaf = 0;
         resizeCanvas();
       });
+    });
+
+    PP.onThemeChange(function () {
+      if (!state.ctx) return;
+      state.sceneObj = makeScene(state.scene, state.ctx, state.w, state.h);
     });
   }
 

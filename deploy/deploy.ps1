@@ -43,6 +43,7 @@ $checks = @(
   "preview.html",
   "assets/base.css",
   "assets/common.js",
+  "assets/theme.js",
   "assets/cosmos.js",
   "assets/rain.js",
   "assets/synth.js",

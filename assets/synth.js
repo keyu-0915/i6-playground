@@ -128,16 +128,19 @@
     var ctx = bg.ctx;
     var w = bg.w, h = bg.h;
     var t = now / 1000;
+    var light = PP.isLight();
     ctx.clearRect(0, 0, w, h);
     ctx.save();
-    ctx.globalCompositeOperation = "lighter";
+    ctx.globalCompositeOperation = light ? "source-over" : "lighter";
     for (var i = 0; i < bg.parts.length; i++) {
       var p = bg.parts[i];
       var x = ((p.x + t * p.vx) % w + w) % w;
       var y = ((p.y + t * p.vy) % h + h) % h;
       var tw = 0.55 + 0.45 * Math.sin(t * p.sp + p.ph);
-      ctx.globalAlpha = p.a * tw;
-      ctx.fillStyle = p.warm ? "#ffe3ba" : "#c9dcff";
+      ctx.globalAlpha = (light ? p.a * 0.72 : p.a) * tw;
+      ctx.fillStyle = light
+        ? (p.warm ? "#a66d52" : "#5f7fa8")
+        : (p.warm ? "#ffe3ba" : "#c9dcff");
       ctx.beginPath();
       ctx.arc(x, y, p.r, 0, TAU);
       ctx.fill();
@@ -152,11 +155,17 @@
         continue;
       }
       var p2 = age / rp.life;
+      var rgb = rp.rgb;
+      if (light) {
+        rgb = rgb.split(",").map(function (v) {
+          return Math.max(0, Math.round(Number(v) * 0.56));
+        }).join(",");
+      }
       for (var k = 0; k < 3; k++) {
         var rr = (p2 + k * 0.16) * rp.maxR;
         var a = (1 - p2) * (0.3 - k * 0.08);
         if (a <= 0.01) continue;
-        ctx.strokeStyle = "rgba(" + rp.rgb + "," + a.toFixed(3) + ")";
+        ctx.strokeStyle = "rgba(" + rgb + "," + (light ? a * 1.35 : a).toFixed(3) + ")";
         ctx.lineWidth = 2 - k * 0.45;
         ctx.beginPath();
         ctx.arc(rp.x, rp.y, rr, 0, TAU);
@@ -164,8 +173,8 @@
       }
       if (p2 < 0.35) {
         var rg = ctx.createRadialGradient(rp.x, rp.y, 0, rp.x, rp.y, rp.maxR * 0.55);
-        rg.addColorStop(0, "rgba(" + rp.rgb + "," + (0.24 * (1 - p2 * 2.4)).toFixed(3) + ")");
-        rg.addColorStop(1, "rgba(" + rp.rgb + ",0)");
+        rg.addColorStop(0, "rgba(" + rgb + "," + (0.24 * (1 - p2 * 2.4) * (light ? 1.5 : 1)).toFixed(3) + ")");
+        rg.addColorStop(1, "rgba(" + rgb + ",0)");
         ctx.fillStyle = rg;
         ctx.beginPath();
         ctx.arc(rp.x, rp.y, rp.maxR * 0.55, 0, TAU);
@@ -202,6 +211,7 @@
   var master = null;
   var convolver = null;
   var analyser = null;
+  var mediaBridge = null;
   var audioUnsupported = false;
   var timbreIndex = 0;
 
@@ -232,6 +242,7 @@
   function ensureAudio() {
     if (audioUnsupported) return null;
     if (audioCtx) {
+      if (mediaBridge) mediaBridge.play();
       if (audioCtx.state === "suspended") {
         try {
           var pr = audioCtx.resume();
@@ -264,7 +275,8 @@
       analyser.fftSize = 1024;
       master.connect(comp);
       comp.connect(analyser);
-      analyser.connect(audioCtx.destination);
+      mediaBridge = PP.createMediaBridge(audioCtx, analyser, { id: "synth-ambient" });
+      if (mediaBridge) mediaBridge.play();
       convolver = audioCtx.createConvolver();
       convolver.buffer = makeImpulse(2.8, 3.2);
       convolver.connect(master);

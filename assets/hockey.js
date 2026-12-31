@@ -77,10 +77,12 @@
   var soundEnabled = true;
   var soundUnsupported = false;
   var ac = null, master = null, ambientGain = null;
+  var mediaBridge = null;
 
   function ensureAudio() {
     if (soundUnsupported) return null;
     if (ac) {
+      if (mediaBridge) mediaBridge.play();
       if (ac.state === "suspended" && soundEnabled) {
         try { ac.resume().catch(function () {}); } catch (e) {}
       }
@@ -99,8 +101,9 @@
       comp.attack.value = 0.003;
       comp.release.value = 0.2;
       master.connect(comp);
-      comp.connect(ac.destination);
+      mediaBridge = PP.createMediaBridge(ac, comp, { id: "hockey-ambient" });
       buildAmbient();
+      if (mediaBridge) mediaBridge.play();
       if (ac.state === "suspended") {
         try { ac.resume().catch(function () {}); } catch (e) {}
       }
@@ -227,6 +230,7 @@
     if (soundUnsupported) return;
     soundEnabled = !soundEnabled;
     if (soundEnabled) ensureAudio();
+    if (soundEnabled && mediaBridge) mediaBridge.play();
     if (ac && master) {
       var now = ac.currentTime;
       master.gain.cancelScheduledValues(now);
@@ -1026,30 +1030,31 @@
 
   function drawBackground(t) {
     if (!ctx) return;
+    var light = PP.isLight();
     var g = ctx.createLinearGradient(0, 0, W, H);
-    g.addColorStop(0, "#071521");
-    g.addColorStop(0.45, "#050b13");
-    g.addColorStop(1, "#070a10");
+    g.addColorStop(0, light ? "#eef6fa" : "#071521");
+    g.addColorStop(0.45, light ? "#e5eff4" : "#050b13");
+    g.addColorStop(1, light ? "#edf1f2" : "#070a10");
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, W, H);
 
     ctx.save();
-    ctx.globalCompositeOperation = "lighter";
+    ctx.globalCompositeOperation = light ? "source-over" : "lighter";
     var gl = ctx.createRadialGradient(W * 0.1, H * 0.2, 0, W * 0.1, H * 0.2, H * 0.95);
-    gl.addColorStop(0, "rgba(55,157,178,.20)");
-    gl.addColorStop(0.55, "rgba(55,157,178,.035)");
-    gl.addColorStop(1, "rgba(55,157,178,0)");
+    gl.addColorStop(0, light ? "rgba(135,199,215,.36)" : "rgba(55,157,178,.20)");
+    gl.addColorStop(0.55, light ? "rgba(135,199,215,.10)" : "rgba(55,157,178,.035)");
+    gl.addColorStop(1, light ? "rgba(135,199,215,0)" : "rgba(55,157,178,0)");
     ctx.fillStyle = gl;
     ctx.fillRect(0, 0, W, H);
     var gr = ctx.createRadialGradient(W * 0.92, H * 0.85, 0, W * 0.92, H * 0.85, H * 0.9);
-    gr.addColorStop(0, "rgba(185,87,59,.18)");
-    gr.addColorStop(0.55, "rgba(185,87,59,.028)");
-    gr.addColorStop(1, "rgba(185,87,59,0)");
+    gr.addColorStop(0, light ? "rgba(240,167,139,.30)" : "rgba(185,87,59,.18)");
+    gr.addColorStop(0.55, light ? "rgba(240,167,139,.07)" : "rgba(185,87,59,.028)");
+    gr.addColorStop(1, light ? "rgba(240,167,139,0)" : "rgba(185,87,59,0)");
     ctx.fillStyle = gr;
     ctx.fillRect(0, 0, W, H);
     var gc = ctx.createRadialGradient(W * 0.5, H * 0.5, 0, W * 0.5, H * 0.5, W * 0.35);
-    gc.addColorStop(0, "rgba(79,139,168,.085)");
-    gc.addColorStop(1, "rgba(79,139,168,0)");
+    gc.addColorStop(0, light ? "rgba(120,170,190,.14)" : "rgba(79,139,168,.085)");
+    gc.addColorStop(1, light ? "rgba(120,170,190,0)" : "rgba(79,139,168,0)");
     ctx.fillStyle = gc;
     ctx.fillRect(0, 0, W, H);
     ctx.restore();
@@ -1057,7 +1062,9 @@
     for (var i = 0; i < stars.length; i++) {
       var s = stars[i];
       var a = s.a * (0.62 + 0.38 * Math.sin(t * s.tw + s.ph));
-      ctx.fillStyle = s.warm ? "rgba(255,226,196," + a.toFixed(3) + ")" : "rgba(208,238,255," + a.toFixed(3) + ")";
+      ctx.fillStyle = light
+        ? (s.warm ? "rgba(130,105,70," + (a * 0.5).toFixed(3) + ")" : "rgba(70,95,120," + (a * 0.5).toFixed(3) + ")")
+        : (s.warm ? "rgba(255,226,196," + a.toFixed(3) + ")" : "rgba(208,238,255," + a.toFixed(3) + ")");
       ctx.beginPath();
       ctx.arc(s.x, s.y, s.r, 0, 6.2832);
       ctx.fill();
@@ -1065,7 +1072,7 @@
     // A few faint halo arcs across the wide backdrop.
     ctx.save();
     ctx.translate(W * 0.5, H * 0.5);
-    ctx.strokeStyle = "rgba(169,232,246,.035)";
+    ctx.strokeStyle = light ? "rgba(60,95,115,.12)" : "rgba(169,232,246,.035)";
     ctx.lineWidth = 1;
     ctx.beginPath(); ctx.ellipse(0, 0, W * 0.32, H * 0.36, -0.18, 0, Math.PI * 2); ctx.stroke();
     ctx.beginPath(); ctx.ellipse(0, 0, W * 0.39, H * 0.3, 0.24, 0, Math.PI * 2); ctx.stroke();
@@ -1075,6 +1082,7 @@
   function drawRink() {
     var f = FIELD;
     if (!f) return;
+    var light = PP.isLight();
     var rad = Math.min(60, f.h * 0.105);
 
     // Broad, soft rim halos rather than a single costly shadowBlur on a huge path.
@@ -1083,16 +1091,24 @@
       var extra = 4 + w * 9;
       rrPath(ctx, f.x - extra, f.y - extra, f.w + extra * 2, f.h + extra * 2, rad + extra);
       ctx.lineWidth = 1.5;
-      ctx.strokeStyle = w === 0 ? "rgba(134,229,242,.22)" : "rgba(110,205,221," + (w === 1 ? ".065" : ".03") + ")";
+      ctx.strokeStyle = light
+        ? (w === 0 ? "rgba(55,112,135,.38)" : "rgba(55,112,135," + (w === 1 ? ".13" : ".06") + ")")
+        : (w === 0 ? "rgba(134,229,242,.22)" : "rgba(110,205,221," + (w === 1 ? ".065" : ".03") + ")");
       ctx.stroke();
     }
     ctx.restore();
 
     rrPath(ctx, f.x, f.y, f.w, f.h, rad);
     var fill = ctx.createLinearGradient(f.x, f.y, f.x + f.w * 0.25, f.y + f.h);
-    fill.addColorStop(0, "rgba(17,36,50,.88)");
-    fill.addColorStop(0.48, "rgba(9,21,32,.9)");
-    fill.addColorStop(1, "rgba(6,13,22,.93)");
+    if (light) {
+      fill.addColorStop(0, "rgba(253,254,255,.98)");
+      fill.addColorStop(0.48, "rgba(231,243,248,.98)");
+      fill.addColorStop(1, "rgba(214,232,240,.98)");
+    } else {
+      fill.addColorStop(0, "rgba(17,36,50,.88)");
+      fill.addColorStop(0.48, "rgba(9,21,32,.9)");
+      fill.addColorStop(1, "rgba(6,13,22,.93)");
+    }
     ctx.fillStyle = fill;
     ctx.fill();
 
@@ -1100,21 +1116,21 @@
     rrPath(ctx, f.x, f.y, f.w, f.h, rad);
     ctx.clip();
     var sheen = ctx.createLinearGradient(f.x + f.w * 0.12, f.y, f.x + f.w * 0.5, f.y + f.h);
-    sheen.addColorStop(0, "rgba(155,224,241,.065)");
-    sheen.addColorStop(0.45, "rgba(155,224,241,0)");
-    sheen.addColorStop(1, "rgba(255,163,120,.035)");
+    sheen.addColorStop(0, light ? "rgba(255,255,255,.8)" : "rgba(155,224,241,.065)");
+    sheen.addColorStop(0.45, light ? "rgba(255,255,255,0)" : "rgba(155,224,241,0)");
+    sheen.addColorStop(1, light ? "rgba(255,190,150,.18)" : "rgba(255,163,120,.035)");
     ctx.fillStyle = sheen;
     ctx.fillRect(f.x, f.y, f.w, f.h);
     ctx.restore();
 
     rrPath(ctx, f.x, f.y, f.w, f.h, rad);
     ctx.lineWidth = Math.max(1.1, f.h * 0.0028);
-    ctx.strokeStyle = "rgba(174,235,246,.28)";
+    ctx.strokeStyle = light ? "rgba(60,105,125,.44)" : "rgba(174,235,246,.28)";
     ctx.stroke();
     var inset = Math.max(7, f.h * 0.017);
     rrPath(ctx, f.x + inset, f.y + inset, f.w - inset * 2, f.h - inset * 2, Math.max(8, rad - inset));
     ctx.lineWidth = 1;
-    ctx.strokeStyle = "rgba(172,231,246,.075)";
+    ctx.strokeStyle = light ? "rgba(60,105,125,.14)" : "rgba(172,231,246,.075)";
     ctx.stroke();
 
     // Centre line and star-ring.
@@ -1125,25 +1141,25 @@
     ctx.setLineDash([2, Math.max(8, f.h * 0.024)]);
     ctx.lineCap = "round";
     ctx.lineWidth = Math.max(1.2, f.h * 0.0024);
-    ctx.strokeStyle = "rgba(194,235,248,.13)";
+    ctx.strokeStyle = light ? "rgba(60,105,125,.3)" : "rgba(194,235,248,.13)";
     ctx.stroke();
     ctx.setLineDash([]);
     var ringR = f.ringR;
     ctx.lineWidth = Math.max(1, f.h * 0.0021);
-    ctx.strokeStyle = "rgba(199,238,249,.17)";
+    ctx.strokeStyle = light ? "rgba(60,105,125,.32)" : "rgba(199,238,249,.17)";
     ctx.beginPath();
     ctx.arc(f.cx, f.cy, ringR, 0, Math.PI * 2);
     ctx.stroke();
     ctx.lineWidth = Math.max(1.4, f.h * 0.0031);
-    ctx.strokeStyle = "rgba(122,242,221,.33)";
+    ctx.strokeStyle = light ? "rgba(19,142,124,.55)" : "rgba(122,242,221,.33)";
     ctx.beginPath();
     ctx.arc(f.cx, f.cy, ringR, Math.PI * 0.5, Math.PI * 1.5);
     ctx.stroke();
-    ctx.strokeStyle = "rgba(255,155,123,.31)";
+    ctx.strokeStyle = light ? "rgba(203,95,68,.52)" : "rgba(255,155,123,.31)";
     ctx.beginPath();
     ctx.arc(f.cx, f.cy, ringR, -Math.PI * 0.5, Math.PI * 0.5);
     ctx.stroke();
-    ctx.strokeStyle = "rgba(195,235,247,.075)";
+    ctx.strokeStyle = light ? "rgba(60,105,125,.14)" : "rgba(195,235,247,.075)";
     ctx.lineWidth = 1;
     ctx.setLineDash([3, 8]);
     ctx.beginPath();
@@ -1154,7 +1170,7 @@
       var ang = (d / 6) * Math.PI * 2 + 0.3;
       ctx.beginPath();
       ctx.arc(f.cx + Math.cos(ang) * ringR, f.cy + Math.sin(ang) * ringR, Math.max(1.2, f.h * 0.0028), 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(232,247,253,.28)";
+      ctx.fillStyle = light ? "rgba(60,105,125,.35)" : "rgba(232,247,253,.28)";
       ctx.fill();
     }
     ctx.restore();
@@ -1162,6 +1178,7 @@
 
   function drawGoals() {
     var f = FIELD;
+    var light = PP.isLight();
     for (var side = 0; side < 2; side++) {
       var gx = side === 0 ? f.x : f.x + f.w;
       var team = side === 0 ? padColor(0) : padColor(1);
@@ -1175,8 +1192,13 @@
       ctx.save();
       goalPath(ctx, side);
       var pfill = ctx.createLinearGradient(gx, 0, x0, 0);
-      pfill.addColorStop(0, side === 0 ? "rgba(7,19,27,.97)" : "rgba(28,15,19,.97)");
-      pfill.addColorStop(1, "rgba(4,8,13,.98)");
+      if (light) {
+        pfill.addColorStop(0, side === 0 ? "rgba(224,240,246,.98)" : "rgba(250,232,224,.98)");
+        pfill.addColorStop(1, side === 0 ? "rgba(203,226,236,.98)" : "rgba(242,213,202,.98)");
+      } else {
+        pfill.addColorStop(0, side === 0 ? "rgba(7,19,27,.97)" : "rgba(28,15,19,.97)");
+        pfill.addColorStop(1, "rgba(4,8,13,.98)");
+      }
       ctx.fillStyle = pfill;
       ctx.fill();
 
@@ -1209,7 +1231,7 @@
 
       // Mouth glow.
       ctx.save();
-      ctx.globalCompositeOperation = "lighter";
+      ctx.globalCompositeOperation = light ? "source-over" : "lighter";
       var rg = ctx.createRadialGradient(gx, f.cy, 0, gx, f.cy, f.mouthHalf * 0.95);
       rg.addColorStop(0, "rgba(" + col + "," + (0.12 + fl * 0.2) + ")");
       rg.addColorStop(1, "rgba(" + col + ",0)");
@@ -1236,12 +1258,15 @@
 
   function drawTrail() {
     if (trail.length < 2) return;
+    var light = PP.isLight();
     ctx.save();
-    ctx.globalCompositeOperation = "lighter";
+    ctx.globalCompositeOperation = light ? "source-over" : "lighter";
     ctx.lineCap = "round";
     for (var i = 1; i < trail.length; i++) {
       var a = i / trail.length;
-      ctx.strokeStyle = "rgba(255,204,116," + (a * a * 0.26).toFixed(3) + ")";
+      ctx.strokeStyle = light
+        ? "rgba(190,140,55," + (a * a * 0.36).toFixed(3) + ")"
+        : "rgba(255,204,116," + (a * a * 0.26).toFixed(3) + ")";
       ctx.lineWidth = Math.max(1, puck.r * 1.7 * a);
       ctx.beginPath();
       ctx.moveTo(trail[i - 1].x, trail[i - 1].y);
@@ -1253,8 +1278,9 @@
 
   function drawParticles() {
     if (!particles.length) return;
+    var light = PP.isLight();
     ctx.save();
-    ctx.globalCompositeOperation = "lighter";
+    ctx.globalCompositeOperation = light ? "source-over" : "lighter";
     for (var i = 0; i < particles.length; i++) {
       var p = particles[i];
       var a = Math.max(0, p.life / p.max);

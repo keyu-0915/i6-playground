@@ -37,6 +37,9 @@
   var clearBtn = $("#clearBtn");
   var swatches = PP.$$(".swatch");
   var toolBtns = PP.$$(".tool");
+  swatches.forEach(function (sw) {
+    sw.dataset.name = sw.getAttribute("aria-label") || "";
+  });
 
   var W = 0, H = 0, DPR = 1;
   var ctx = null;
@@ -54,6 +57,32 @@
   var clearArmed = false;
   var clearTimer = null;
 
+  /* 浅色模式下换成纸上墨色；历史里保存的仍是原始色号，重绘时按当前主题映射 */
+  var LIGHT_BRUSH = {
+    "#fff6e8": "#2b3442",
+    "#ffce6a": "#a9681a",
+    "#ff8277": "#c4483e",
+    "#ff7ab6": "#b83a79",
+    "#b58cff": "#7052bd",
+    "#75b8ff": "#2f74c4",
+    "#68e6c2": "#178f76",
+    "#c9f27a": "#6d941b",
+  };
+  var LIGHT_NAMES = {
+    "#fff6e8": "墨蓝",
+    "#ffce6a": "赭黄",
+    "#ff8277": "朱砂",
+    "#ff7ab6": "玫红",
+    "#b58cff": "紫藤",
+    "#75b8ff": "靛蓝",
+    "#68e6c2": "松绿",
+    "#c9f27a": "橄榄",
+  };
+
+  function paintColor(hex) {
+    return PP.isLight() ? LIGHT_BRUSH[hex] || hex : hex;
+  }
+
   function clamp(v, a, b) {
     return Math.min(b, Math.max(a, v));
   }
@@ -63,10 +92,17 @@
      ============================================================ */
   function paintBackground(g, w, h) {
     g.save();
+    var light = PP.isLight();
     var base = g.createLinearGradient(0, 0, w * 0.35, h);
-    base.addColorStop(0, "#0b1627");
-    base.addColorStop(0.48, "#070e18");
-    base.addColorStop(1, "#04070d");
+    if (light) {
+      base.addColorStop(0, "#fbf7ee");
+      base.addColorStop(0.48, "#f2ecdf");
+      base.addColorStop(1, "#e8dfce");
+    } else {
+      base.addColorStop(0, "#0b1627");
+      base.addColorStop(0.48, "#070e18");
+      base.addColorStop(1, "#04070d");
+    }
     g.fillStyle = base;
     g.fillRect(0, 0, w, h);
 
@@ -77,13 +113,19 @@
       g.fillStyle = grd;
       g.fillRect(cx - r, cy - r, r * 2, r * 2);
     }
-    blob(w * 0.14, h * 0.12, Math.max(w, h) * 0.55, "rgba(46,96,132,.17)", "rgba(46,96,132,0)");
-    blob(w * 0.86, h * 0.2, Math.max(w, h) * 0.5, "rgba(110,64,148,.13)", "rgba(110,64,148,0)");
-    blob(w * 0.56, h * 0.96, Math.max(w, h) * 0.42, "rgba(38,104,92,.10)", "rgba(38,104,92,0)");
+    blob(w * 0.14, h * 0.12, Math.max(w, h) * 0.55,
+      light ? "rgba(111,168,205,.18)" : "rgba(46,96,132,.17)",
+      light ? "rgba(111,168,205,0)" : "rgba(46,96,132,0)");
+    blob(w * 0.86, h * 0.2, Math.max(w, h) * 0.5,
+      light ? "rgba(198,150,210,.14)" : "rgba(110,64,148,.13)",
+      light ? "rgba(198,150,210,0)" : "rgba(110,64,148,0)");
+    blob(w * 0.56, h * 0.96, Math.max(w, h) * 0.42,
+      light ? "rgba(123,184,160,.12)" : "rgba(38,104,92,.10)",
+      light ? "rgba(123,184,160,0)" : "rgba(38,104,92,0)");
 
     var rem = PP.rem();
     g.save();
-    g.strokeStyle = "rgba(155,195,255,.055)";
+    g.strokeStyle = light ? "rgba(80,90,110,.10)" : "rgba(155,195,255,.055)";
     g.lineWidth = 1;
     var orbits = [
       { cx: w * 0.8, cy: h * 0.24, rx: h * 0.46, ry: h * 0.46 },
@@ -99,7 +141,7 @@
 
     var step = rem * 2.35;
     var dotR = Math.max(0.85, rem * 0.052);
-    g.fillStyle = "rgba(186,214,255,.10)";
+    g.fillStyle = light ? "rgba(80,90,110,.10)" : "rgba(186,214,255,.10)";
     for (var y = step * 0.5; y < h; y += step) {
       for (var x = step * 0.5; x < w; x += step) {
         g.beginPath();
@@ -114,15 +156,24 @@
       var sy = Math.random() * h;
       var sr = 0.5 + Math.random() * 1.5;
       var sa = 0.22 + Math.random() * 0.55;
-      g.fillStyle = Math.random() < 0.16 ? "rgba(255,224,184," + sa + ")" : "rgba(206,226,255," + sa + ")";
+      g.fillStyle = light
+        ? (Math.random() < 0.16
+            ? "rgba(120,95,60," + (sa * 0.55).toFixed(3) + ")"
+            : "rgba(70,85,110," + (sa * 0.55).toFixed(3) + ")")
+        : (Math.random() < 0.16 ? "rgba(255,224,184," + sa + ")" : "rgba(206,226,255," + sa + ")");
       g.beginPath();
       g.arc(sx, sy, sr, 0, TAU);
       g.fill();
     }
 
     var bottom = g.createLinearGradient(0, h * 0.66, 0, h);
-    bottom.addColorStop(0, "rgba(2,5,9,0)");
-    bottom.addColorStop(1, "rgba(2,5,9,.62)");
+    if (light) {
+      bottom.addColorStop(0, "rgba(90,70,40,0)");
+      bottom.addColorStop(1, "rgba(90,70,40,.10)");
+    } else {
+      bottom.addColorStop(0, "rgba(2,5,9,0)");
+      bottom.addColorStop(1, "rgba(2,5,9,.62)");
+    }
     g.fillStyle = bottom;
     g.fillRect(0, h * 0.66, w, h * 0.34);
     g.restore();
@@ -159,7 +210,7 @@
 
   function dustDotPass(stroke, x, y, w, color) {
     ctx.save();
-    ctx.globalCompositeOperation = "lighter";
+    ctx.globalCompositeOperation = PP.isLight() ? "source-over" : "lighter";
     ctx.fillStyle = PP.rgba(color, 0.18);
     ctx.beginPath();
     ctx.arc(x, y, w * 1.25, 0, TAU);
@@ -181,11 +232,11 @@
 
   function dustSegmentPass(stroke, ax, ay, bx, by, seg) {
     var w = strokeWidth(stroke);
-    var color = stroke.color;
+    var color = paintColor(stroke.color);
     var dx = bx - ax, dy = by - ay;
     var len = Math.sqrt(dx * dx + dy * dy) || 1;
     ctx.save();
-    ctx.globalCompositeOperation = "lighter";
+    ctx.globalCompositeOperation = PP.isLight() ? "source-over" : "lighter";
     ctx.lineCap = "round";
     ctx.strokeStyle = PP.rgba(color, 0.24);
     ctx.lineWidth = Math.max(1, w * 0.5);
@@ -221,7 +272,7 @@
 
   function neonDotPass(w, color, x, y) {
     ctx.save();
-    ctx.globalCompositeOperation = "lighter";
+    ctx.globalCompositeOperation = PP.isLight() ? "source-over" : "lighter";
     ctx.shadowColor = color;
     ctx.shadowBlur = w * 2.2;
     ctx.fillStyle = PP.rgba(color, 0.36);
@@ -238,7 +289,7 @@
 
   function neonSegmentPass(w, color, ax, ay, bx, by) {
     ctx.save();
-    ctx.globalCompositeOperation = "lighter";
+    ctx.globalCompositeOperation = PP.isLight() ? "source-over" : "lighter";
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
     ctx.shadowColor = color;
@@ -337,9 +388,10 @@
     withMirror(stroke, function () {
       var w = strokeWidth(stroke);
       if (stroke.tool === "eraser") return eraserDotPass(w, x, y);
-      if (stroke.tool === "dust") return dustDotPass(stroke, x, y, w, stroke.color);
-      if (stroke.tool === "chalk") return chalkDotPass(stroke, w, stroke.color, x, y);
-      neonDotPass(w, stroke.color, x, y);
+      var col = paintColor(stroke.color);
+      if (stroke.tool === "dust") return dustDotPass(stroke, x, y, w, col);
+      if (stroke.tool === "chalk") return chalkDotPass(stroke, w, col, x, y);
+      neonDotPass(w, col, x, y);
     });
   }
 
@@ -348,8 +400,9 @@
       var w = strokeWidth(stroke);
       if (stroke.tool === "eraser") return eraserSegmentPass(w, ax, ay, bx, by);
       if (stroke.tool === "dust") return dustSegmentPass(stroke, ax, ay, bx, by, seg);
-      if (stroke.tool === "chalk") return chalkSegmentPass(stroke, w, stroke.color, ax, ay, bx, by, seg);
-      neonSegmentPass(w, stroke.color, ax, ay, bx, by);
+      var col = paintColor(stroke.color);
+      if (stroke.tool === "chalk") return chalkSegmentPass(stroke, w, col, ax, ay, bx, by, seg);
+      neonSegmentPass(w, col, ax, ay, bx, by);
     });
   }
 
@@ -483,6 +536,10 @@
       var on = sw.dataset.color === state.color;
       sw.classList.toggle("on", on);
       sw.setAttribute("aria-pressed", on ? "true" : "false");
+      sw.style.setProperty("--sw", paintColor(sw.dataset.color));
+      sw.setAttribute("aria-label", PP.isLight()
+        ? (LIGHT_NAMES[sw.dataset.color] || sw.dataset.name)
+        : sw.dataset.name);
     });
     artCanvas.style.cursor = state.tool === "eraser" ? "cell" : "crosshair";
   }
@@ -623,6 +680,11 @@
     syncActions();
     promptText.textContent = PROMPTS[promptIndex];
     promptBtn.setAttribute("aria-label", "换一个画题，当前：" + PROMPTS[promptIndex]);
+    PP.onThemeChange(function () {
+      resizeCanvases();
+      syncTools();
+      syncActions();
+    });
     if (/[?&]debug=1/.test(location.search)) {
       window.__studio = {
         state: function () {

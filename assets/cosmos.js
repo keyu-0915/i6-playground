@@ -396,13 +396,16 @@
     var s = stars;
     if (!s.ctx) return;
     var ctx = s.ctx;
+    var light = PP.isLight();
     ctx.clearRect(0, 0, s.w, s.h);
     var t = now / 1000;
     for (var i = 0; i < s.list.length; i++) {
       var st = s.list[i];
       var tw = 0.62 + 0.38 * Math.sin(t * st.sp + st.ph);
-      var a = st.a * tw;
-      ctx.fillStyle = st.warm ? "#ffe0b5" : "#dce8ff";
+      var a = st.a * tw * (light ? 0.56 : 1);
+      ctx.fillStyle = light
+        ? (st.warm ? "#9a7a55" : "#74829b")
+        : (st.warm ? "#ffe0b5" : "#dce8ff");
       ctx.globalAlpha = a;
       ctx.beginPath();
       ctx.arc(st.x, st.y, st.r, 0, TAU);
@@ -441,9 +444,15 @@
       var ty = y - m.vy * tail;
       var fade = Math.sin(Math.PI * (age / m.life));
       var g = ctx.createLinearGradient(tx, ty, x, y);
-      g.addColorStop(0, "rgba(200,220,255,0)");
-      g.addColorStop(0.72, "rgba(220,235,255," + (0.55 * fade).toFixed(3) + ")");
-      g.addColorStop(1, "rgba(255,255,255," + (0.95 * fade).toFixed(3) + ")");
+      if (light) {
+        g.addColorStop(0, "rgba(120,130,150,0)");
+        g.addColorStop(0.72, "rgba(110,122,142," + (0.42 * fade).toFixed(3) + ")");
+        g.addColorStop(1, "rgba(70,82,102," + (0.72 * fade).toFixed(3) + ")");
+      } else {
+        g.addColorStop(0, "rgba(200,220,255,0)");
+        g.addColorStop(0.72, "rgba(220,235,255," + (0.55 * fade).toFixed(3) + ")");
+        g.addColorStop(1, "rgba(255,255,255," + (0.95 * fade).toFixed(3) + ")");
+      }
       ctx.strokeStyle = g;
       ctx.lineWidth = 1.6;
       ctx.lineCap = "round";
@@ -513,7 +522,7 @@
 
     var html = "";
     var rnd = PP.rng(20261217);
-    html += '<g fill="rgba(240,226,204,.26)">';
+    html += '<g fill="' + (PP.isLight() ? "rgba(80,90,110,.2)" : "rgba(240,226,204,.26)") + '">';
     for (var i = 0; i < 170; i++) {
       var ang = rnd() * TAU;
       var rr = 1.34 + rnd() * 0.44;
@@ -526,7 +535,7 @@
     PLANETS.forEach(function (b) {
       html +=
         '<path data-id="' + b.id + '" d="' + orbitPath(b, geom) + '" fill="none" ' +
-        'stroke="' + PP.rgba(b.color, 0.16) + '" stroke-width="1.1"/>';
+        'stroke="' + PP.rgba(b.color, PP.isLight() ? 0.42 : 0.16) + '" stroke-width="1.1"/>';
     });
     orbitSvg.innerHTML = html;
     orbitEls = new Map();
@@ -557,7 +566,9 @@
     orbitEls.forEach(function (el, id) {
       var b = byId[id];
       var on = id === state.selected;
-      el.setAttribute("stroke", on ? PP.rgba(b.color, 0.66) : PP.rgba(b.color, 0.16));
+      el.setAttribute("stroke", on
+        ? PP.rgba(b.color, PP.isLight() ? 0.85 : 0.66)
+        : PP.rgba(b.color, PP.isLight() ? 0.42 : 0.16));
       el.setAttribute("stroke-width", on ? "1.5" : "1.1");
     });
   }
@@ -721,6 +732,9 @@
     updateDateUI(true);
     selectBody("earth", { silent: true, force: true });
     bind();
+    PP.onThemeChange(function () {
+      styleOrbits();
+    });
     lastFrame = performance.now();
     requestAnimationFrame(frame);
   }
