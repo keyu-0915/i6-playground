@@ -5,8 +5,10 @@
   var PP = (window.PP = window.PP || {});
   var docEl = document.documentElement;
 
-  /* ---------- theme (follows system colour scheme, live) ---------- */
-  var themeMQ = window.matchMedia
+  /* ---------- theme ---------- */
+  var scheme = document.querySelector('meta[name="color-scheme"]');
+  var followsSystemTheme = !scheme || scheme.content.trim() !== "dark";
+  var themeMQ = followsSystemTheme && window.matchMedia
     ? window.matchMedia("(prefers-color-scheme: light)")
     : null;
 
@@ -37,11 +39,11 @@
   if (themeMQ) {
     if (themeMQ.addEventListener) themeMQ.addEventListener("change", syncTheme);
     else if (themeMQ.addListener) themeMQ.addListener(syncTheme);
+    window.addEventListener("focus", syncTheme);
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) syncTheme();
+    });
   }
-  window.addEventListener("focus", syncTheme);
-  document.addEventListener("visibilitychange", function () {
-    if (!document.hidden) syncTheme();
-  });
 
   /* ---------- media bridge ----------
    * 持续音频（环境音、伴奏）经由 <audio> 承载，方便浏览器识别并统一暂停/恢复。

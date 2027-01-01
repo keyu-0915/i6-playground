@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0c1428">
+  <title>坑王争霸 · 驻车游园会</title>
+  <script src="assets/theme.js?v=2"></script>
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/kengwang.css?v=1">
+</head>
+<body class="kengwang">
+  <main id="kengwang" class="pk-shell" aria-label="坑王争霸" data-mode="duo" data-action="shot" data-phase="setup">
+    <header class="pk-hud" id="kw-hud" inert>
+      <div class="pk-heading">
+        <a class="pill pk-home" href="index.html" aria-label="返回驻车游园会">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          <span>游园会</span>
+        </a>
+        <div class="pk-title"><h1>坑王争霸</h1><p>今晚的月亮，坑有点多。</p></div>
+      </div>
+      <div class="pk-match" id="kw-match" hidden>
+        <div class="pk-score"><b class="pk-cold" data-score="0">0</b><span id="kw-round">第 1 局</span><b class="pk-warm" data-score="1">0</b></div>
+        <div class="pk-match-detail"><span id="kw-map"></span><span class="pk-wind" id="kw-wind"></span></div>
+      </div>
+      <div class="pk-tools">
+        <button class="pill" id="kw-menu" type="button" hidden>对局设置</button>
+        <button class="pill" type="button" id="kw-sound" aria-pressed="true" aria-label="关闭音效">音效 开</button>
+        <button class="pill" type="button" data-fs aria-label="进入全屏">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5m0 8v5h-5M3 16v5h5"/></svg>
+          <span data-fs-label>全屏</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="pk-arena" id="kw-arena" aria-label="月面战场" inert>
+      <canvas id="kw-world" width="2240" height="630" aria-hidden="true"></canvas>
+      <p id="kw-turn" class="pk-turn" role="status" hidden></p>
+      <p id="kw-pull-help" class="pk-pull-help" hidden></p>
+      <div class="pk-life pk-cold" data-life="0" hidden><span><b>冰蓝</b><strong>100</strong></span><i><i></i></i></div>
+      <div class="pk-life pk-warm" data-life="1" hidden><span><b>暖橙</b><strong>100</strong></span><i><i></i></i></div>
+      <button type="button" class="pk-pull pk-cold" data-pull="0" aria-label="冰蓝瞄准" hidden><i aria-hidden="true"></i></button>
+      <button type="button" class="pk-pull pk-warm" data-pull="1" aria-label="暖橙瞄准" hidden><i aria-hidden="true"></i></button>
+      <div id="kw-aim-callout" class="pk-aim-callout" aria-hidden="true" hidden></div>
+      <span id="kw-landing" class="pk-landing" hidden></span>
+      <span class="pk-hit" data-hit="0" aria-hidden="true" hidden></span>
+      <span class="pk-hit" data-hit="1" aria-hidden="true" hidden></span>
+    </section>
+    <div class="pk-foot" id="kw-foot" inert></div>
+
+    <section class="pk-overlay" id="kw-setup" role="dialog" aria-modal="true" aria-labelledby="kw-setup-title" tabindex="-1">
+      <div class="pk-sheet pk-setup-sheet">
+        <div class="pk-setup-copy">
+          <h2 id="kw-setup-title">选择对局</h2>
+          <p>三局两胜。按住炮口后拉瞄准，跃起可以跨过陨坑。</p>
+        </div>
+        <div class="pk-choices" role="group" aria-label="对局模式">
+          <button type="button" data-mode-choice="duo" aria-pressed="true"><strong>双人同屏</strong><span>冰蓝对暖橙</span></button>
+          <button type="button" data-mode-choice="solo" aria-pressed="false"><strong>单人挑战</strong><span>冰蓝对老坑王</span></button>
+        </div>
+        <div class="pk-difficulty" id="kw-difficulty" role="group" aria-label="老坑王难度" hidden>
+          <button type="button" class="pill" data-level="relaxed" aria-pressed="false">休闲</button>
+          <button type="button" class="pill" data-level="standard" aria-pressed="true">标准</button>
+          <button type="button" class="pill" data-level="expert" aria-pressed="false">硬核</button>
+        </div>
+        <div class="pk-actions">
+          <button type="button" id="kw-start" class="pk-primary" disabled>载入月面…</button>
+          <button type="button" id="kw-resume" class="pill" hidden>继续对局</button>
+          <a class="pill" href="index.html">返回游园会</a>
+        </div>
+        <p id="kw-load-error" class="pk-load-error" role="status" hidden></p>
+      </div>
+    </section>
+
+    <section class="pk-overlay" id="kw-result" role="dialog" aria-modal="true" aria-labelledby="kw-result-title" tabindex="-1" hidden>
+      <div class="pk-sheet pk-result-sheet">
+        <canvas id="kw-portrait" width="380" height="270" aria-hidden="true"></canvas>
+        <div class="pk-result-copy">
+          <p id="kw-result-kicker" class="pk-result-kicker"></p>
+          <h2 id="kw-result-title"></h2>
+          <p id="kw-result-score" class="pk-result-score"></p>
+          <dl id="kw-results"></dl>
+          <div class="pk-actions">
+            <button type="button" class="pk-primary" id="kw-next">下一局</button>
+            <button type="button" class="pill" id="kw-result-menu">对局设置</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <template id="kw-panel-template">
+    <section class="pk-controls">
+      <div class="pk-mobility">
+        <div class="pk-walk">
+          <button type="button" data-walk="-1" aria-label="向左走">◀</button>
+          <button type="button" data-jump aria-pressed="false"><span>跃起</span> <small>1</small></button>
+          <button type="button" data-walk="1" aria-label="向右走">▶</button>
+        </div>
+        <div class="pk-stride" role="progressbar" aria-label="剩余移动量" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+      </div>
+      <div class="pk-weapons" role="group" aria-label="弹药">
+        <button type="button" data-weapon="0" aria-pressed="true"><canvas width="64" height="52" aria-hidden="true"></canvas><span>星弹 <small>∞</small></span></button>
+        <button type="button" data-weapon="1" aria-pressed="false"><canvas width="64" height="52" aria-hidden="true"></canvas><span>散射 <small>2</small></span></button>
+        <button type="button" data-weapon="2" aria-pressed="false"><canvas width="64" height="52" aria-hidden="true"></canvas><span>重陨 <small>1</small></span></button>
+      </div>
+      <div class="pk-aim-readout" aria-label="瞄准读数"><small>角度 · 力度</small><b>34° · 80%</b></div>
+      <button type="button" class="pk-primary pk-fire" data-fire>开炮</button>
+    </section>
+  </template>
+  <img id="kw-sky" src="assets/kengwang-sky.webp" alt="" hidden>
+  <img id="kw-atlas" src="assets/kengwang-plush.webp" alt="" hidden>
+  <img id="kw-regolith" src="assets/kengwang-regolith.webp" alt="" hidden>
+  <script src="assets/common.js?v=2"></script>
+  <script src="assets/kengwang-engine.js?v=1"></script>
+  <script src="assets/kengwang-render.js?v=1"></script>
+  <script src="assets/kengwang.js?v=1"></script>
+</body>
+</html>

@@ -82,7 +82,24 @@
   .p-hockey{--accent:#a8f2ff; --card-bg:radial-gradient(125% 95% at 24% 12%, #1c4659 0%, #0d2634 42%, #040e15 90%)}
   .p-oracle{--accent:#ffd08a; --card-bg:radial-gradient(125% 95% at 72% 12%, #573021 0%, #2a1818 44%, #10090b 90%)}
   .p-jigsaw{--accent:#f0c988; --card-bg:linear-gradient(120deg, #221b12 0%, #10141a 58%, #070a0e 100%)}
-  .p-jigsaw{grid-column:span 2}
+  .p-kengwang{
+    --accent:#b7ddff;
+    --card-bg:linear-gradient(112deg,#0b1635a6,#0c163015 70%), url("assets/kengwang-sky.webp") center / cover;
+  }
+  .art-kengwang i{
+    position:absolute; width:clamp(2.4rem,22%,9rem); top:25%;
+    background-image:url("assets/kengwang-plush.webp"); background-repeat:no-repeat;
+    filter:drop-shadow(0 .5rem .65rem #0a1026c0);
+  }
+  .art-kengwang .pilot-blue{
+    right:35%; aspect-ratio:383/434; transform:rotate(-9deg);
+    background-size:463.19% 204.38%; background-position:1.87% .22%;
+  }
+  .art-kengwang .pilot-orange{
+    top:32%; right:11%; aspect-ratio:374/398; transform:rotate(8deg);
+    background-size:474.33% 222.86%; background-position:33.64% 7.57%;
+  }
+
 
   .portal-top{
     position:relative; z-index:2; display:flex; align-items:center; justify-content:space-between; gap:1rem;
@@ -266,7 +283,6 @@
   @media (max-width: 560px){
     .hub{padding-left:.9rem; padding-right:.9rem; overflow:auto}
     .portals{grid-template-columns:1fr; grid-auto-rows:17rem}
-    .p-jigsaw{grid-column:auto}
     .hub-tagline{display:none}
     .brand-text b{font-size:.95rem}
     .hub-clock span{display:none}
@@ -322,6 +338,9 @@
   html[data-theme="light"] .art-jigsaw::before{
     background:linear-gradient(180deg, rgba(255,252,246,.16) 0%, rgba(255,252,246,0) 34%, rgba(255,252,246,0) 46%, rgba(255,252,246,.88) 100%);
   }
+  html[data-theme="light"] .p-kengwang::after{background:linear-gradient(180deg,#0005,transparent 40%,#050912df)}
+  html[data-theme="light"] .p-kengwang .portal-copy h2{color:#edf3ff}
+  html[data-theme="light"] .p-kengwang .portal-copy p{color:#d6e1f3}
 </style>
 </head>
 <body class="hub grain">
@@ -341,7 +360,7 @@
         <small>PARK &amp; PLAY · 29″</small>
       </span>
     </div>
-    <p class="hub-tagline">车停稳以后，还有七个不赶时间的小世界。</p>
+    <p class="hub-tagline">车停稳以后，还有八个不赶时间的小世界。</p>
     <span class="spacer"></span>
     <div class="hub-clock">
       <time data-clock class="tnum">--:--</time>
@@ -353,7 +372,7 @@
     </button>
   </header>
 
-  <main class="portals" aria-label="七个大屏小世界">
+  <main class="portals" aria-label="八个大屏小世界">
     <!-- 01 太阳系 -->
     <a class="portal p-cosmos" href="cosmos.html" aria-label="进入观星台：此刻的太阳系">
       <div class="portal-art art-cosmos" aria-hidden="true">
@@ -663,6 +682,19 @@
         <div>
           <h2>拼图阁</h2>
           <p>把世界名画，一片片拼回来。</p>
+        </div>
+        <span class="portal-go" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+      </div>
+    </a>
+    <a class="portal p-kengwang" href="kengwang.html" aria-label="进入坑王争霸：月面星炮对决">
+      <div class="portal-art art-kengwang" aria-hidden="true"><i class="pilot-blue"></i><i class="pilot-orange"></i></div>
+      <div class="portal-top"><span class="place">单人 / 双人</span></div>
+      <div class="portal-copy">
+        <div>
+          <h2>坑王争霸</h2>
+          <p>后拉星炮，跃过陨坑。先赢两局就是坑王。</p>
         </div>
         <span class="portal-go" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
