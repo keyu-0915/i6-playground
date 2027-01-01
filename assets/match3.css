@@ -165,6 +165,7 @@
 
 .match3-center h1 {
   margin: 0;
+  color: #fffaf1;
   font-size: clamp(1.25rem, 2.9vw, 2.6rem);
   font-weight: 720;
   line-height: 1.18;
@@ -274,8 +275,11 @@
 
 .match3-instructions {
   margin: 0;
-  color: #d6eadc;
-  font-size: .73rem;
+  padding: .3rem .58rem;
+  border-radius: .55rem;
+  background: #101e1de8;
+  color: #eaf5ee;
+  font-size: .79rem;
   line-height: 1.45;
   text-wrap: balance;
 }
@@ -329,7 +333,6 @@ html[data-theme="light"] .match3-modes button[aria-pressed="true"] { background:
 
 .match3-clock { transition: color .2s, border-color .2s, background .2s; }
 .match3-result { color: #fff6de; }
-.match3-instructions { color: #d7eee2; }
 .match3-cell:active { scale: .965; }
 .match3[data-phase="playing"] .match3-board { border-color: #92cbb28c; }
 .match3[data-phase="loading"] .match3-cell {

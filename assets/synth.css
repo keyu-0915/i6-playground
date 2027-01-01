@@ -12,7 +12,7 @@ body.synth{
 }
 
 .stage-hint{
-  color:var(--ink-3); font-size:.68rem; letter-spacing:.08em;
+  color:var(--ink-2); font-size:.76rem; letter-spacing:.04em;
   white-space:nowrap; margin-right:.2rem;
 }
 .stage-hint.is-playing{color:#b2efda; font-size:.84rem; font-weight:650; font-variant-numeric:tabular-nums}
@@ -90,15 +90,15 @@ body.synth{
 }
 .key-meta{
   display:flex; align-items:center; gap:.5em;
-  color:rgba(245,240,230,.62);
-  font-size:.75rem; font-weight:500; line-height:1; letter-spacing:.1em;
+  color:var(--ink-2);
+  font-size:.79rem; font-weight:600; line-height:1; letter-spacing:.06em;
   white-space:nowrap;
 }
 .key-meta i{
   width:.18rem; height:.18rem; border-radius:50%;
   background:rgba(var(--rgb), .85);
 }
-.key-freq{color:rgba(245,240,230,.61); letter-spacing:.04em}
+.key-freq{color:var(--ink-3); letter-spacing:.04em}
 
 .key:hover{
   border-color:rgba(var(--rgb), .48);

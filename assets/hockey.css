@@ -187,7 +187,7 @@ body[data-phase="menu"] .match-chip{opacity:0; visibility:hidden}
 .mode-icon.solo::after{transform:translate(-50%,-50%) rotate(28deg); opacity:.6}
 .mode-copy{display:flex; flex-direction:column; gap:.28rem; min-width:0; line-height:1.15}
 .mode-copy b{font-size:.92rem; font-weight:550; letter-spacing:.04em; white-space:nowrap}
-.mode-copy small{font-size:.65rem; color:rgba(235,245,247,.5); letter-spacing:.035em; line-height:1.45; white-space:normal}
+.mode-copy small{font-size:.74rem; color:var(--ink-2); letter-spacing:.02em; line-height:1.45; white-space:normal}
 
 .level-row{display:flex; align-items:center; flex-wrap:wrap; gap:.42rem; padding:.05rem .15rem 0}
 .level-label{font-size:.66rem; letter-spacing:.12em; color:var(--ink-3); margin-right:.15rem}
@@ -195,8 +195,8 @@ body[data-phase="menu"] .match-chip{opacity:0; visibility:hidden}
   appearance:none; -webkit-appearance:none; cursor:pointer;
   min-height:2.1rem; padding:.3em .95em;
   border:1px solid rgba(255,255,255,.13); border-radius:999px;
-  background:rgba(255,255,255,.025); color:rgba(238,246,247,.6);
-  font-size:.68rem; letter-spacing:.06em; line-height:1;
+  background:rgba(255,255,255,.025); color:var(--ink-2);
+  font-size:.76rem; letter-spacing:.04em; line-height:1;
   transition:background .2s, border-color .2s, color .2s;
 }
 .level-chip:hover{border-color:rgba(255,255,255,.3); color:#fff}
@@ -206,7 +206,7 @@ body[data-phase="menu"] .match-chip{opacity:0; visibility:hidden}
 }
 
 .menu-foot{display:flex; align-items:center; flex-wrap:wrap; gap:.75rem 1rem; margin-top:.15rem}
-.controls-note{font-size:.63rem; line-height:1.55; color:rgba(235,245,247,.36); letter-spacing:.025em}
+.controls-note{font-size:.72rem; line-height:1.55; color:var(--ink-3); letter-spacing:.02em}
 
 .btn-primary{
   appearance:none; -webkit-appearance:none; display:inline-flex; align-items:center; justify-content:center; gap:.7em;
@@ -285,7 +285,7 @@ body[data-phase="menu"] .match-chip{opacity:0; visibility:hidden}
 .end-card .eyebrow{color:rgba(143,237,224,.68)}
 .end-card h2{margin:.55rem 0 .2rem; font-size:clamp(2.1rem, 3.2vw, 3.5rem); font-weight:300; letter-spacing:.08em; line-height:1.2}
 .end-score{margin:.25rem 0 .3rem; font-size:clamp(3.6rem, 5.4vw, 5.8rem); font-weight:250; line-height:1; letter-spacing:.08em; color:#f2fdff}
-.end-note{margin:0; color:rgba(233,244,246,.56); font-size:.84rem; line-height:1.7}
+.end-note{margin:0; color:var(--ink-2); font-size:.84rem; line-height:1.7}
 .end-actions{display:flex; flex-wrap:wrap; justify-content:center; gap:.75rem; margin-top:1.2rem}
 
 /* ---------- bottom dock ---------- */
@@ -310,7 +310,7 @@ body[data-phase="menu"] .match-chip{opacity:0; visibility:hidden}
 .dock-btn:hover{background:rgba(255,255,255,.09); color:#fff}
 .dock-btn svg{width:1rem; height:1rem; flex:none}
 .dock-sep{width:1px; height:1.15rem; background:rgba(255,255,255,.12); flex:none}
-.dock-tip{font-size:.68rem; color:rgba(235,246,248,.4); letter-spacing:.04em; padding:0 .35rem}
+.dock-tip{font-size:.74rem; color:var(--ink-3); letter-spacing:.035em; padding:0 .35rem}
 
 /* ---------- compact / narrow ---------- */
 
@@ -338,7 +338,7 @@ body[data-phase="menu"] .match-chip{opacity:0; visibility:hidden}
   .mode-copy b{font-size:.8rem}
   .mode-copy small{font-size:.58rem}
   .level-label{font-size:.6rem}
-  .level-chip{min-height:1.85rem; font-size:.62rem}
+  .level-chip{min-height:1.85rem; font-size:.72rem}
   .menu-foot{gap:.45rem .65rem}
   .btn-primary{min-height:2.55rem; padding:.45em 1.25em; font-size:.86rem}
   .controls-note{display:none}

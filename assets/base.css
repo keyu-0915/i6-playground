@@ -5,9 +5,9 @@
   color-scheme: dark;
   --bg: #07090c;
   --bg-soft: #0c1016;
-  --ink: #f5f0e6;
-  --ink-2: rgba(245, 240, 230, 0.7);
-  --ink-3: rgba(245, 240, 230, 0.6);
+  --ink: #faf7ef;
+  --ink-2: #dededc;
+  --ink-3: #b9c2ce;
   --line: rgba(255, 255, 255, 0.13);
   --line-strong: rgba(255, 255, 255, 0.24);
   --glass: rgba(9, 12, 17, 0.58);
@@ -21,6 +21,10 @@
   --font: -apple-system, BlinkMacSystemFont, "MiSans", "HarmonyOS Sans SC",
     "PingFang SC", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei",
     system-ui, sans-serif;
+}
+
+html[data-theme="dark"] {
+  color-scheme: only dark;
 }
 
 /* 浅色主题：跟随系统（data-theme 由 assets/theme.js 在首屏绘制前写入） */
@@ -289,7 +293,7 @@ html[data-theme="light"] .pill.is-fs-hint {
 
 .page-title b {
   font-size: 0.98rem;
-  font-weight: 500;
+  font-weight: 650;
   letter-spacing: 0.06em;
   white-space: nowrap;
 }
@@ -317,7 +321,7 @@ html[data-theme="light"] .pill.is-fs-hint {
 
 /* 自动淡出的界面（沉浸页使用；[data-quiet] 元素会一起变淡，仍可点击） */
 body.is-quiet [data-quiet] {
-  opacity: 0.16;
+  opacity: 0.78;
 }
 
 [data-quiet] {

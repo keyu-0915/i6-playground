@@ -2,7 +2,7 @@
 .gomoku {
   --pine: #0a2019;
   --ink: #f5ecd7;
-  --quiet: #b7c7b6;
+  --quiet: #d4e1d2;
   --mint: #c4e5ac;
   --gold: #ffcf79;
   --board-width: min(59vw, 151vh);
@@ -175,6 +175,7 @@
   min-height: 1.25em;
   color: var(--quiet);
   font-size: clamp(12px, 1.13vw, 32px);
+  font-weight: 550;
   line-height: 1.25;
   white-space: nowrap;
 }
@@ -183,6 +184,7 @@
 
 .gomoku-choices { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem .45rem; }
 .gomoku .pill { min-height: max(44px, 2.6rem); }
+.gomoku .pill:disabled { opacity: .65; cursor: default; transform: none; }
 .gomoku .gomoku-primary {
   min-height: max(46px, 2.9rem);
   padding-inline: 1.15em;
@@ -195,12 +197,12 @@
 }
 .gomoku .gomoku-primary:hover:enabled { background: #d8efc7; }
 .gomoku .gomoku-primary:disabled {
-  background: #2b4738;
-  color: #c0cdbd;
-  border-color: #b7c7b622;
+  background: #23382f;
+  color: #c8d6ca;
+  border-color: #b7c7b648;
   box-shadow: none;
+  opacity: 1;
 }
-.gomoku .pill:disabled { opacity: .65; cursor: default; transform: none; }
 
 .gomoku-quiet {
   min-height: 44px;

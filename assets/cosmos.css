@@ -196,7 +196,7 @@ body.cosmos{
   margin-top:.55rem;
 }
 .body-heading h1{
-  margin:0; font-size:clamp(2.7rem, 3.2vw, 4rem); font-weight:300;
+  margin:0; font-size:clamp(2.7rem, 3.2vw, 4rem); font-weight:600;
   letter-spacing:.04em; line-height:.98;
   text-shadow:0 2px 28px rgba(0,0,0,.35);
 }
@@ -212,7 +212,7 @@ body.cosmos{
 
 .body-desc{
   margin:.72rem 0 0; max-width:29rem;
-  color:rgba(245,240,230,.74); font-size:.94rem; line-height:1.72;
+  color:var(--ink-2); font-size:.94rem; line-height:1.72;
   letter-spacing:.01em;
 }
 
@@ -221,12 +221,12 @@ body.cosmos{
   margin-top:.9rem; padding-top:.78rem; border-top:1px solid var(--line);
 }
 .stats > div{display:flex; flex-direction:column; gap:.14rem; min-width:0}
-.stats span{color:var(--ink-3); font-size:.64rem; letter-spacing:.08em}
+.stats span{color:var(--ink-3); font-size:.71rem; letter-spacing:.05em}
 .stats strong{
   color:var(--ink); font-size:clamp(.9rem, 1.05vw, 1.04rem); font-weight:500;
   line-height:1.25; letter-spacing:.01em; white-space:nowrap;
 }
-.stats small{color:var(--ink-3); font-size:.6rem; line-height:1.35}
+.stats small{color:var(--ink-3); font-size:.66rem; line-height:1.35}
 
 .fact{
   margin-top:.78rem; padding:.6rem .85rem .62rem;
@@ -234,7 +234,7 @@ body.cosmos{
   background:rgba(255,255,255,.032);
 }
 .fact .eyebrow{font-size:.56rem; color:var(--accent); letter-spacing:.16em; transition:color .4s}
-.fact p{margin:.32rem 0 0; color:rgba(245,240,230,.74); font-size:.84rem; line-height:1.62}
+.fact p{margin:.32rem 0 0; color:var(--ink-2); font-size:.84rem; line-height:1.62}
 
 .info-foot{
   margin-top:auto; padding-top:.75rem;
@@ -251,7 +251,7 @@ body.cosmos{
   justify-content:center; min-height:2.3rem; padding:.25em .32em;
   border:1px solid var(--line); border-radius:999px;
   background:rgba(255,255,255,.028);
-  color:rgba(245,240,230,.62); font-size:.64rem; letter-spacing:.02em; line-height:1.2;
+  color:var(--ink-2); font-size:.71rem; font-weight:560; line-height:1.2;
   white-space:nowrap; cursor:pointer;
   transition:background .2s, color .2s, border-color .2s;
 }

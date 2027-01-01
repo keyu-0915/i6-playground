@@ -1,5 +1,4 @@
 body.kengwang {
-  color-scheme: dark;
   background: #0c1428;
   display: grid;
   place-items: center;
@@ -10,7 +9,7 @@ body.kengwang {
 
 .pk-shell {
   --moon-ink: #edf2fb;
-  --moon-quiet: #bccbe1;
+  --moon-quiet: #d1def0;
   --moon-line: #a8bad34d;
   --blue: #b7ddff;
   --orange: #ffd0a9;
@@ -92,7 +91,7 @@ body.kengwang {
   font-size: clamp(11px, 1.01cqw, 27px);
   font-weight: 650;
 }
-.pk-pull-help { top: 7.15cqw; background: #152541e0; color: #deebf9; font-size: clamp(10px, .77cqw, 21px); }
+.pk-pull-help { top: 7.15cqw; background: #152541f5; color: #eef6ff; font-size: clamp(12px, .81cqw, 23px); font-weight: 550; }
 .pk-life {
   position: absolute;
   transform: translate(-50%, -100%);
@@ -200,7 +199,7 @@ body.kengwang {
   pointer-events: auto;
 }
 .pk-controls[data-active="true"] { border-color: var(--team); box-shadow: 0 0 2cqw #7b99c236; }
-.pk-controls[data-active="false"] { opacity: .71; }
+.pk-controls[data-active="false"] { background: #101a2cf5; }
 .pk-controls[data-side="1"] { grid-template-columns: auto auto minmax(0, 1fr) auto; }
 .pk-controls[data-side="1"] .pk-mobility { order: 3; }
 .pk-controls[data-side="1"] .pk-weapons { order: 2; }
@@ -220,7 +219,7 @@ body.kengwang {
 }
 .pk-controls button:enabled, .pk-primary:enabled, .pk-choices button { cursor: pointer; }
 .pk-controls button:enabled:hover, .pk-primary:enabled:hover { border-color: #dbe8ff; }
-.pk-controls button:disabled { color: #acb6ca; }
+.pk-controls button:disabled { color: #bac8db; }
 .pk-walk button { min-width: max(36px, 2.25cqw); }
 .pk-controls small { color: var(--moon-quiet); }
 .pk-weapons button { flex: 1 1 0; display: grid; align-content: center; justify-items: center; padding: 2px; }
@@ -360,10 +359,9 @@ body.kengwang {
 }
 .pk-controls {
   box-shadow:var(--surface-shadow);
-  transition:opacity .2s, border-color .2s, background .2s;
+  transition:border-color .2s, background .2s;
 }
 .pk-controls[data-active="true"] { background:linear-gradient(160deg, #253552f4, #121c2ff5); }
-.pk-controls[data-active="false"] { opacity:.79; }
 .pk-controls button:enabled:active, .pk-primary:enabled:active, .pk-choices button:active { scale:.976; }
 .pk-controls button, .pk-primary, .pk-choices button {
   transition:scale .14s, border-color .18s, background .18s, color .18s;
