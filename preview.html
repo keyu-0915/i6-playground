@@ -10,7 +10,7 @@
 <style>
   :root{
     color-scheme: dark;
-    --bg:#06080c; --panel:#0d1118; --ink:#f5f0e6; --muted:#7f8897; --line:rgba(255,255,255,.12);
+    --bg:#06080c; --panel:#0d1118; --ink:#f5f0e6; --muted:#aeb9c9; --line:rgba(255,255,255,.12);
     --accent:#8bf0c5;
   }
   *{box-sizing:border-box}
@@ -33,11 +33,18 @@
   button, a.btn{
     appearance:none; border:1px solid var(--line); border-radius:999px;
     background:rgba(255,255,255,.035); color:var(--ink);
-    font:inherit; font-size:12px; line-height:1; padding:7px 13px; cursor:pointer;
-    text-decoration:none; white-space:nowrap; transition:background .15s, border-color .15s, color .15s;
+    font:inherit; font-size:12px; line-height:1; min-height:38px; padding:7px 13px; cursor:pointer;
+    display:inline-flex; align-items:center; text-decoration:none; white-space:nowrap; touch-action:manipulation;
+    transition:background .18s, border-color .18s, color .18s, translate .16s;
   }
   button:hover, a.btn:hover{background:rgba(255,255,255,.09)}
-  button.on{background:var(--ink); border-color:transparent; color:#06080c; font-weight:650}
+  button.on{background:#234638; border-color:#8bf0c593; color:#e3fff2; font-weight:650}
+  button:active,a.btn:active{translate:0 1px}
+  button:focus-visible,a.btn:focus-visible{outline:2px solid #9fe5dd;outline-offset:3px}
+  .frame{transition:opacity .2s}
+  .frame.is-loading{opacity:.55}
+  @media(pointer:coarse){button,a.btn{min-height:44px}}
+  @media(prefers-reduced-motion:reduce){button,a.btn,.frame{transition:none}}
   .note{font-size:12px; color:var(--muted); line-height:1.55}
   .stage{flex:1; min-height:0; display:grid; place-items:center; padding:20px}
   .frame-wrap{display:flex; flex-direction:column; gap:8px}
@@ -95,8 +102,8 @@
       <span class="spacer"></span>
       <a class="btn" id="openBtn" href="index.html" target="_blank" rel="noopener">直接打开当前页面 ↗</a>
     </div>
-    <div class="row" id="pageRow"><span class="label">页面</span></div>
-    <div class="row" id="sizeRow"><span class="label">视口</span></div>
+    <div class="row" id="pageRow" role="group" aria-label="选择页面"><span class="label">页面</span></div>
+    <div class="row" id="sizeRow" role="group" aria-label="选择视口"><span class="label">视口</span></div>
   </header>
 
   <main class="stage" id="stage">
@@ -152,7 +159,10 @@
         b.type = "button";
         b.textContent = p.name;
         b.className = p.id === page.id ? "on" : "";
+        b.setAttribute("aria-pressed", String(p.id === page.id));
         b.onclick = () => {
+          if (p.id === page.id) return;
+          frame.classList.add("is-loading");
           page = p;
           view.src = p.src;
           openBtn.href = p.src;
@@ -166,12 +176,14 @@
         b.type = "button";
         b.textContent = s.name;
         b.className = s.id === size.id ? "on" : "";
+        b.setAttribute("aria-pressed", String(s.id === size.id));
         b.onclick = () => { size = s; renderButtons(); fit(); };
         sizeRow.appendChild(b);
       });
       fit();
     }
 
+    view.addEventListener("load", () => frame.classList.remove("is-loading"));
     window.addEventListener("resize", fit);
     renderButtons();
   </script>

@@ -517,16 +517,19 @@
   }
 
   function renderTabs() {
+    var restoreFocus = ui.tabs.contains(document.activeElement);
     ui.tabs.innerHTML = "";
     CATS.forEach(function (cat, i) {
       var b = document.createElement("button");
       b.type = "button";
       b.className = "cat-tab" + (i === state.catIndex ? " is-active" : "");
       b.setAttribute("role", "tab");
+      b.tabIndex = i === state.catIndex ? 0 : -1;
       b.setAttribute("aria-selected", i === state.catIndex ? "true" : "false");
       b.textContent = cat.tab;
       b.addEventListener("click", function () { selectCategory(i); });
       ui.tabs.appendChild(b);
+      if (restoreFocus && i === state.catIndex) b.focus({ preventScroll:true });
     });
   }
 
@@ -539,6 +542,7 @@
     renderResult(false);
     drawWheel();
     ui.wheelHint.textContent = currentCat().prompt + " 点中间的「转」。";
+    PP.feedback(ui.wheelHint);
     playClick();
   }
 
@@ -1026,6 +1030,18 @@
   }
 
   /* ---------------- wire up ---------------- */
+
+  ui.tabs.addEventListener("keydown", function (event) {
+    if (state.spin) return;
+    var next;
+    if (event.key === "ArrowLeft") next = (state.catIndex + CATS.length - 1) % CATS.length;
+    else if (event.key === "ArrowRight") next = (state.catIndex + 1) % CATS.length;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = CATS.length - 1;
+    else return;
+    event.preventDefault();
+    selectCategory(next);
+  });
 
   ui.spinBtn.addEventListener("click", spinWheel);
   ui.shakeBtn.addEventListener("click", shakeLot);

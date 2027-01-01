@@ -347,3 +347,34 @@ body.kengwang {
   .pk-result-sheet.is-match > canvas { animation: none; }
   .pk-life i > i { transition: none; }
 }
+
+.pk-arena {
+  background:#101b34 url("kengwang-sky.webp") center 35% / cover no-repeat;
+}
+.pk-shell[data-turn="cold"] { --turn-accent:var(--blue); }
+.pk-shell[data-turn="warm"] { --turn-accent:var(--orange); }
+.pk-shell[data-turn="king"] { --turn-accent:var(--king); }
+.pk-turn {
+  border-color:color-mix(in srgb, var(--turn-accent, #b8c9de), transparent 58%);
+  color:var(--turn-accent, #f2ecdd);
+}
+.pk-controls {
+  box-shadow:var(--surface-shadow);
+  transition:opacity .2s, border-color .2s, background .2s;
+}
+.pk-controls[data-active="true"] { background:linear-gradient(160deg, #253552f4, #121c2ff5); }
+.pk-controls[data-active="false"] { opacity:.79; }
+.pk-controls button:enabled:active, .pk-primary:enabled:active, .pk-choices button:active { scale:.976; }
+.pk-controls button, .pk-primary, .pk-choices button {
+  transition:scale .14s, border-color .18s, background .18s, color .18s;
+}
+.pk-overlay:not([hidden]) .pk-sheet { animation:pp-enter .27s var(--ease) both; }
+.pk-sheet { box-shadow:var(--surface-shadow); }
+.pk-choices button[aria-pressed="true"] { box-shadow:inset 0 0 0 1px #b7ddff29; }
+.pk-pull i { transition:scale .17s, box-shadow .17s; }
+.pk-pull[data-dragging] i { scale:1.14; }
+@media (prefers-reduced-motion:reduce) {
+  .pk-controls,.pk-controls button,.pk-primary,.pk-choices button,.pk-pull i { transition:none; }
+  .pk-overlay:not([hidden]) .pk-sheet { animation:none; }
+  .pk-controls button:enabled:active,.pk-primary:enabled:active,.pk-choices button:active,.pk-pull[data-dragging] i { scale:1; }
+}

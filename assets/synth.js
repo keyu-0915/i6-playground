@@ -47,6 +47,7 @@
   var canvas = $("#aurora");
   var backingBtn = $("#backingBtn");
   var timbreBtn = $("#timbreBtn");
+  var heldNotes = $("#heldNotes");
 
   /* ============================================================
      键盘
@@ -604,10 +605,22 @@
     return el && el.closest ? el.closest(".key") : null;
   }
 
+  function syncHeldNotes() {
+    if (!heldNotes) return;
+    var notes = Array.from(activeCounts.keys(), function (key) {
+      return NOTES[Number(key.dataset.index)].name;
+    });
+    var played = notes.slice(0, 5).join(" · ");
+    if (notes.length > 5) played += " · +" + (notes.length - 5);
+    heldNotes.textContent = played || "滑过连音 · 多指和弦";
+    heldNotes.classList.toggle("is-playing", notes.length > 0);
+  }
+
   function incActive(key) {
     var n = (activeCounts.get(key) || 0) + 1;
     activeCounts.set(key, n);
     key.classList.add("active");
+    if (n === 1) syncHeldNotes();
   }
   function decActive(key) {
     if (!key) return;
@@ -617,6 +630,7 @@
     } else {
       activeCounts.delete(key);
       key.classList.remove("active");
+      syncHeldNotes();
     }
   }
 

@@ -29,6 +29,10 @@
     gallery: $("#gallery"),
     diffRow: $("#diffRow"),
     selectedInfo: $("#selectedInfo"),
+    menuArt: $("#menuArt"),
+    menuArtImage: $("#menuArtImage"),
+    menuArtName: $("#menuArtName"),
+    menuArtCredit: $("#menuArtCredit"),
     startBtn: $("#startBtn"),
     continueCard: $("#continueCard"),
     continueThumb: $("#continueThumb"),
@@ -821,7 +825,10 @@
   function updateProgress() {
     var total = state.cols * state.rows;
     var done = state.placed.size;
-    els.progressValue.textContent = String(done);
+    if (els.progressValue.textContent !== String(done)) {
+      els.progressValue.textContent = String(done);
+      if (done) PP.feedback(els.progressValue);
+    }
     els.progressTotal.textContent = String(total);
     els.progressBar.style.width = total ? Math.round((done / total) * 100) + "%" : "0%";
     if (els.trayLabel) {
@@ -900,7 +907,15 @@
     var art = getArt(state.selectedArt);
     var diff = getDiff(state.selectedDiff);
     if (!art || !diff || !els.selectedInfo) return;
-    els.selectedInfo.textContent = "已选：《" + art.title + "》 · " + art.part + " · " + diff.label + "（" + diff.sub + "）";
+    els.selectedInfo.textContent = diff.label + " · " + diff.sub;
+    if (!els.menuArt) return;
+    if (els.menuArtImage.getAttribute("src") !== art.thumb) {
+      els.menuArtImage.src = art.thumb;
+      els.menuArtName.textContent = art.title;
+      els.menuArtCredit.textContent = art.artist + " · " + art.era;
+      els.menuArt.hidden = false;
+      PP.feedback(els.menuArt);
+    }
   }
 
   function buildMenu() {

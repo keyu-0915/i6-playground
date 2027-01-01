@@ -181,7 +181,7 @@
 .gomoku-seat[data-active="true"] .gomoku-status { color: var(--mint); }
 .gomoku-seat[data-winner="true"] .gomoku-status { color: var(--gold); }
 
-.gomoku-choices { display: grid; justify-items: center; gap: 2px; }
+.gomoku-choices { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem .45rem; }
 .gomoku .pill { min-height: max(44px, 2.6rem); }
 .gomoku .gomoku-primary {
   min-height: max(46px, 2.9rem);
@@ -217,6 +217,7 @@
 }
 .gomoku-quiet:hover:enabled { background: #dce5c013; color: var(--ink); }
 .gomoku-quiet:disabled { visibility: hidden; }
+.gomoku-choices .gomoku-quiet:disabled { display: none; }
 
 .gomoku-dialog {
   width: min(90vw, 25rem);
@@ -326,9 +327,36 @@ html[data-theme="light"] .gomoku-dialog::backdrop { background: #203b3066; }
     gap: 4px;
     transition: none;
   }
-  .gomoku-choices { display: flex; flex-wrap: wrap; justify-content: center; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .gomoku-board, .gomoku-seat { transition: none; }
+}
+
+.gomoku-turn {
+  padding:.28rem .78rem;
+  border:1px solid #a9d0ba40;
+  border-radius:99px;
+  background:#0b221be8;
+}
+.gomoku-seat {
+  padding:clamp(.62rem, 1.12vw, 1.45rem) clamp(.25rem, .95vw, 1.15rem);
+  border:1px solid #8fbaa130;
+  border-radius:var(--card-radius);
+  background:linear-gradient(145deg,#18362bde,#10271fe8);
+  box-shadow:var(--surface-shadow);
+  transition:left .26s var(--ease), width .26s var(--ease), border-color .2s, background .2s;
+}
+.gomoku-seat[data-active="true"] { border-color:#b9e7b984; background:linear-gradient(145deg,#254634,#142b22); }
+.gomoku-seat[data-winner="true"] { border-color:#edc87f9c; }
+.gomoku-dialog[open] { animation:pp-enter .24s var(--ease) both; }
+.gomoku-toggle button:active { scale:.975; }
+@media (max-width:600px) {
+  .gomoku-seat { padding:.46rem .25rem; }
+  .gomoku-turn { padding:.22rem .6rem; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .gomoku-seat { transition:none; }
+  .gomoku-dialog[open] { animation:none; }
+  .gomoku-toggle button:active { scale:1; }
 }

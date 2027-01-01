@@ -698,3 +698,26 @@ html[data-theme="light"] .book-summary{
 }
 html[data-theme="light"] .book-lead{color:rgba(29,40,54,.58)}
 html[data-theme="light"] .book-empty{color:rgba(29,40,54,.5)}
+
+.oracle-main .result-card, .oracle-main .lot-card {
+  border-radius:var(--card-radius);
+  box-shadow:var(--surface-shadow);
+}
+.wheel-head h1 { font-weight:490; }
+.wheel-lead,.wheel-hint { color:#fff0dcba; }
+.cat-tabs { justify-content:center; gap:.48rem; }
+.cat-tab { min-height:var(--touch-min); color:#ffe8cdcf; }
+.cat-tab.is-active { outline-offset:3px; }
+.oracle-main .result-meta { color:#f7d8b2b5; }
+.slip-shell,.book-shell {
+  border-radius:var(--card-radius);
+  animation-duration:.25s;
+}
+.modal-close { width:max(var(--touch-min),2.65rem); height:max(var(--touch-min),2.65rem); }
+@media (min-width:901px) and (max-height:650px) {
+  .wheel-zone { --wheel:min(46dvh, 30vw, 27rem); }
+  .oracle-main { padding-top:4.8rem; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .slip-shell,.book-shell { animation:none; }
+}

@@ -15,6 +15,7 @@ body.synth{
   color:var(--ink-3); font-size:.68rem; letter-spacing:.08em;
   white-space:nowrap; margin-right:.2rem;
 }
+.stage-hint.is-playing{color:#b2efda; font-size:.84rem; font-weight:650; font-variant-numeric:tabular-nums}
 
 .pill.is-on{
   border-color:transparent; background:var(--ink); color:#080b10; font-weight:650;
@@ -75,14 +76,14 @@ body.synth{
   content:""; position:absolute; z-index:1; pointer-events:none;
   top:0; left:12%; right:12%; height:2px;
   background:linear-gradient(90deg, transparent 0%, rgba(var(--rgb), .6) 50%, transparent 100%);
-  opacity:.8;
+  opacity:.68; transform:scaleX(.82); transition:opacity .19s, transform .24s var(--ease);
 }
 
 .key > *{position:relative; z-index:1}
 
 .key-glyph{
   display:block; color:#f7f2e8;
-  font-size:clamp(2.1rem, 4.45vw, 5.25rem);
+  font-size:clamp(2rem, min(4.15vw, 13.5vh), 4.7rem);
   font-weight:300; line-height:.92; letter-spacing:0;
   text-shadow:0 0 2.4rem rgba(var(--rgb), .18);
   transition:text-shadow .3s ease;
@@ -97,7 +98,7 @@ body.synth{
   width:.18rem; height:.18rem; border-radius:50%;
   background:rgba(var(--rgb), .85);
 }
-.key-freq{color:rgba(245,240,230,.36); letter-spacing:.04em}
+.key-freq{color:rgba(245,240,230,.61); letter-spacing:.04em}
 
 .key:hover{
   border-color:rgba(var(--rgb), .48);
@@ -121,7 +122,8 @@ body.synth{
     0 0 0 1px rgba(var(--rgb), .25),
     0 0 2.8rem rgba(var(--rgb), .22),
     inset 0 0 2.4rem rgba(var(--rgb), .12);
-  transform:translateY(.06rem) scale(.993);
+  transform:translateY(.1rem) scale(.985);
+  transition-duration:.09s,.12s,.16s,.16s;
 }
 .key.active .key-glyph,
 .key.lit .key-glyph{
@@ -131,7 +133,7 @@ body.synth{
 }
 .key.active::after,
 .key.lit::after{
-  opacity:1;
+  opacity:1; transform:scaleX(1.08);
   background:linear-gradient(90deg, transparent 0%, rgba(var(--rgb), .95) 50%, transparent 100%);
 }
 .key.active .key-meta,
@@ -171,7 +173,8 @@ body.synth{
 }
 
 @media (prefers-reduced-motion: reduce){
-  .key{transition:none}
+  .key,.key::after{transition:none}
+  .key.active,.key.lit{transform:none}
 }
 
 /* ---------- light theme: daylight keyboard ---------- */

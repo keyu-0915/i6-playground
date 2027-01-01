@@ -8,8 +8,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2306090e'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23f5f0e6'/%3E%3Cellipse cx='32' cy='32' rx='23' ry='9' fill='none' stroke='%23f5f0e6' stroke-width='2' transform='rotate(-28 32 32)'/%3E%3Ccircle cx='49' cy='20' r='2.6' fill='%238bf0c5'/%3E%3C/svg%3E">
 <title>指尖星琴 · 驻车游园会</title>
 <script src="assets/theme.js"></script>
-<link rel="stylesheet" href="assets/base.css">
-<link rel="stylesheet" href="assets/synth.css">
+<link rel="stylesheet" href="assets/base.css?v=ui-1">
+<link rel="stylesheet" href="assets/synth.css?v=ui-1">
 </head>
 <body class="synth grain">
   <canvas id="aurora" aria-hidden="true"></canvas>
@@ -24,7 +24,7 @@
       <small>PENTATONIC KEYS · 20 NOTES</small>
     </div>
     <span class="spacer"></span>
-    <span class="stage-hint">按住不放 · 滑过连音 · 多指和弦</span>
+    <output class="stage-hint" id="heldNotes" aria-live="off">滑过连音 · 多指和弦</output>
     <button class="pill" id="backingBtn" type="button" aria-pressed="false">伴奏 关</button>
     <button class="pill" id="timbreBtn" type="button">音色 · 星尘</button>
     <button class="pill" data-fs type="button" aria-label="进入全屏">
@@ -37,7 +37,7 @@
     <div class="keyboard" id="keyboard" role="group" aria-label="五声音阶键盘：宫、商、角、徵、羽，共四个八度"></div>
   </main>
 
-  <script src="assets/common.js"></script>
-  <script src="assets/synth.js"></script>
+  <script src="assets/common.js?v=ui-1"></script>
+  <script src="assets/synth.js?v=ui-1"></script>
 </body>
 </html>

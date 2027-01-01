@@ -8,8 +8,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2306090e'/%3E%3Cpath d='M14 20h12v10a4 4 0 1 0 8 0V20h12v12h-6a4 4 0 1 0 0 8h6v10H34V40a4 4 0 1 0-8 0v10H14V40h6a4 4 0 1 0 0-8h-6z' fill='%23f5e5c8'/%3E%3C/svg%3E">
 <title>拼图阁 · 驻车游园会</title>
 <script src="assets/theme.js"></script>
-<link rel="stylesheet" href="assets/base.css">
-<link rel="stylesheet" href="assets/puzzle.css">
+<link rel="stylesheet" href="assets/base.css?v=ui-1">
+<link rel="stylesheet" href="assets/puzzle.css?v=ui-1">
 </head>
 <body class="puzzle grain">
 <canvas id="puzzleCanvas" aria-hidden="true"></canvas>
@@ -77,20 +77,17 @@
   <section class="overlay menu-overlay" id="menuOverlay" aria-label="拼图阁图库">
     <div class="menu-shell">
       <div class="menu-intro">
-        <p class="eyebrow">NO. 07 · THE PUZZLE PAVILION</p>
         <h1>拼图阁</h1>
-        <p class="menu-lead">把世界名画，一片片拼回来。</p>
-        <p class="menu-text">十二幅公有领域的宽幅名画，从宋人的长卷到克里姆特的金色夜。两个人共用一张拼图桌，谁都能伸手拖一片；没有倒计时，拼错也不会被扣分。</p>
-        <div class="menu-features">
-          <span>48 / 72 / 96 片</span>
-          <span>双人同屏</span>
-          <span>自动存档</span>
-        </div>
+        <p class="menu-lead">选一幅画，再选片数。两个人可以一起拼。</p>
+        <figure class="menu-art" id="menuArt" hidden>
+          <img id="menuArtImage" alt="" width="480" height="120" draggable="false">
+          <figcaption><strong id="menuArtName"></strong><span id="menuArtCredit"></span></figcaption>
+        </figure>
 
         <div class="continue-card" id="continueCard" hidden>
           <img id="continueThumb" alt="" draggable="false">
           <div class="continue-copy">
-            <span class="eyebrow">CONTINUE · 继续拼图</span>
+            <span class="eyebrow">继续拼图</span>
             <b id="continueTitle">—</b>
             <small id="continueMeta">—</small>
           </div>
@@ -105,13 +102,13 @@
         </div>
         <div class="gallery" id="gallery" role="group" aria-label="选择名画"></div>
         <div class="menu-foot">
-          <p class="selected-info" id="selectedInfo">—</p>
+          <p class="selected-info" id="selectedInfo" aria-live="polite">—</p>
           <button class="btn-primary" id="startBtn" type="button">
             <span>开始拼图</span>
             <span aria-hidden="true">→</span>
           </button>
         </div>
-        <p class="menu-note">进度自动存在本机 · 不上传 · 不下载 · 不联网</p>
+        <p class="menu-note">进度自动保存在当前浏览器</p>
       </div>
     </div>
   </section>
@@ -168,8 +165,8 @@
   </div>
 </main>
 
-<script src="assets/common.js"></script>
+<script src="assets/common.js?v=ui-1"></script>
 <script src="assets/puzzle-data.js"></script>
-<script src="assets/puzzle.js"></script>
+<script src="assets/puzzle.js?v=ui-1"></script>
 </body>
 </html>

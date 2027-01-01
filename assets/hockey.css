@@ -486,3 +486,23 @@ html[data-theme="light"] body[data-layout="stacked"] .score-panel{
   background:rgba(255,252,246,.78);
   border-color:var(--line);
 }
+
+body.hockey .overlay { align-items:safe center; }
+body.hockey .menu-shell {
+  border-color:var(--surface-line);
+  border-radius:var(--card-radius);
+  box-shadow:var(--surface-shadow);
+  animation-duration:.3s;
+}
+body.hockey .menu-intro h1 { margin-top:0; font-weight:530; }
+body.hockey .mode-card { min-height:var(--touch-min); }
+body.hockey .mode-copy small { color:#d6e8edbe; }
+body.hockey .level-chip, body.hockey .dock-btn { min-height:var(--touch-min); }
+body.hockey .score-name { color:#dfeef4; }
+body.hockey .score-panel .score-rule { opacity:.72; }
+@media (max-height:610px) {
+  body.hockey .overlay { padding-top:4.3rem; padding-bottom:.85rem; }
+}
+@media (prefers-reduced-motion:reduce) {
+  body.hockey .menu-shell { animation:none; }
+}

@@ -1,23 +1,20 @@
 # 驻车游园会 · 理想 i6 大屏小世界
 
-一套给 **26 款理想 i6 的 29″ 6K 全景屏** 做的驻车娱乐网页：一个入口加十个可以直接玩的大屏小世界。前端按约 **2880 × 810 CSS px（32:9）** 的视口标定，同时适配 16:9、21:9、超宽窗口和竖屏。
+一套给 **26 款理想 i6 的 29″ 6K 全景屏** 做的驻车娱乐网页：一个入口加九个可以直接玩的大屏小世界。前端按约 **2880 × 810 CSS px（32:9）** 的视口标定，同时适配 16:9、21:9、超宽窗口和竖屏。
 
 **在线地址：** [https://66.keyu.party/play/](https://66.keyu.party/play/)  
 **GitHub 仓库：** [keyu-0915/i6-playground](https://github.com/keyu-0915/i6-playground)
 
 > 仅驻车时使用；行车时请交给导航和驾驶辅助。
 
-![驻车游园会首页](previews/01-hub.png)
-
-## 游园会与十个玩法
+## 游园会与九个玩法
 
 | 页面 | 入口 | 是什么 |
 | --- | --- | --- |
-| 驻车游园会 | [index.html](index.html) | 入口。十张会呼吸的卡片 + 实时时钟，一点即入，右上角可全屏 |
+| 驻车游园会 | [index.html](index.html) | 九个玩法入口、实时时钟和全屏按钮 |
 | 此刻的太阳系 | [cosmos.html](cosmos.html) | 可点按的太阳系图鉴：十颗天体、真实轨道要素推算的当前位置、1 天/秒到 1 年/秒的时间旅行 |
 | 雨夜收音机 | [rain.html](rain.html) | Canvas 天气 + Web Audio 声景：雨夜、潮汐、篝火、松风四种会回应的场景，带睡眠定时 |
 | 指尖星琴 | [synth.html](synth.html) | 二十键五声音阶星琴：宫商角徵羽 × 四个八度，支持多指和弦、滑过连音、三种音色和自动伴奏 |
-| 涂鸦星球 | [studio.html](studio.html) | 共享画布：八色、霓虹/星尘/粉笔/橡皮、线宽、对折镜像、撤销、三款画题 |
 | 星环冰球 | [hockey.html](hockey.html) | 双人 / 单人宽屏空气球桌：三档 AI、物理反弹、多指触控、WASD / 方向键、合成音效，先到 5 球 |
 | 月下签筒 | [oracle.html](oracle.html) | 五只答案转盘共 60 个选项 + 24 支手写签文：每日一签、再求一签、签册收藏、今晚借一句诗（可联网） |
 | 拼图阁 | [puzzle.html](puzzle.html) | 12 幅公版宽幅世界名画 × 48 / 72 / 96 片：双人同屏拖拽、吸附、自动存档、名画档案 |
@@ -30,7 +27,6 @@
 ![此刻的太阳系](previews/02-cosmos.png)
 ![雨夜收音机](previews/03-rain.png)
 ![指尖星琴](previews/04-synth.png)
-![涂鸦星球](previews/05-studio.png)
 ![星环冰球](previews/06-hockey.png)
 ![月下签筒](previews/07-oracle.png)
 ![拼图阁](previews/09-puzzle.png)
@@ -227,7 +223,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\deploy.ps1
 - 390 × 844、844 × 390（窄屏 / 横屏手机）
 - 无横向溢出；桌面和宽屏尺寸下无纵向溢出；小屏下首页、太阳系页面和月下签筒允许自然滚动（冰球保持整屏球桌）。
 - 用无头 Chromium 实际跑过：太阳系点选 / 导航 / 时间旅行 / 回到此刻；四场景切换与音频淡出；星琴和弦 / 伴奏 / 音色；画板多点笔画 / 撤销 / 清空 / 镜像；各页音频上下文都能进入 `running`，控制台无错误。
-- 在浏览器中切换系统配色时，首页、预览页和十个玩法都保持深色。
+- 在浏览器中切换系统配色时，首页、预览页和九个玩法都保持深色。
 - 持续音频：雨夜、冰球、星琴首次交互后均出现 `<audio class="pp-audio-host">`，其 `srcObject` 是 WebAudio 的 MediaStream 且 `paused=false`；模拟页面隐藏时 `paused=true`，恢复可见后回到 `false`；三个页面的音频上下文均为 `running`。短音效仍为 WebAudio 直出。
 - 下载 / 导出：签筒的签纸导出与涂鸦星球的「保存画作」都已移除；逐页确认没有 `[download]`、`saveBtn` / `saveSlipBtn`、`toBlob` / `toDataURL` / `createObjectURL` 等下载入口或调用，也没有面向用户的保存 / 下载文案；涂鸦的画 / 撤销仍正常。
 - 冰球：双人 / 单人模式、三档 AI 选择与迎球（守门员成功接球并回击）、键盘 / 鼠标 / 双指多点、暂停冻结计时 / 恢复、左侧与右侧进球、终场结算、再来一局、声音开关；16:9 的比分胶囊与目标边缘均在视口内。

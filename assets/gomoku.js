@@ -49,6 +49,7 @@
   let pointer = null;
   let computerTimer = 0;
   let paintFrame = 0;
+  let landing = null;
 
   function savedSeat() {
     try {
@@ -138,7 +139,7 @@
     ink.restore();
   }
 
-  function drawBoard() {
+  function drawBoard(now) {
     paintFrame = 0;
     const w = board.clientWidth;
     const h = board.clientHeight;
@@ -184,13 +185,21 @@
     }
 
     const { game, target } = round();
+    const latest = lastPoint(game);
+    const settling = landing && landing.game === game && landing.point === latest;
+    const remaining = settling ? 1 - PP.clamp((now - landing.start) / 180, 0, 1) : 0;
+    const drop = remaining * remaining;
     game.moves.forEach(point => {
       const [x, y] = position(point);
-      drawStone(ctx, x, y, 20, game.cells[point]);
+      const lift = point === latest ? drop : 0;
+      drawStone(ctx, x, y - 5 * lift, 20 + 3 * lift, game.cells[point]);
     });
     if (game.moves.length) {
-      circle(ctx, ...position(lastPoint(game)), 5.5, "#ffcf79", "#6c432a");
+      const [x, y] = position(latest);
+      circle(ctx, x, y - 5 * drop, 5.5, "#ffcf79", "#6c432a");
     }
+    if (remaining > 0) requestPaint();
+    else landing = null;
     if (game.line.length) {
       ctx.lineCap = "round";
       ctx.lineWidth = 6;
@@ -226,7 +235,10 @@
     if (ended) title = winner ? names[winner] + "连五获胜" : "棋盘下满 · 和棋";
     else if (undoFrom !== null) title = names[sideColor(undoFrom)] + "请求撤回 " + previous;
     else if (waitingToStart) title = "待开局 · 电脑执黑";
-    setText(turnLabel, title);
+    if (turnLabel.textContent !== title) {
+      setText(turnLabel, title);
+      PP.feedback(turnLabel);
+    }
     body.dataset.mode = mode;
     body.dataset.seat = seat;
     body.dataset.finished = String(ended);
@@ -290,6 +302,7 @@
 
   function playMove(current, point) {
     if (!E.play(current.game, point)) return false;
+    if (!PP.reduceMotion) landing = { game: current.game, point, start: performance.now() };
     if (current === rounds.solo) current.started = true;
     current.target = null;
     audio.playMove(current.game.line.length > 0);

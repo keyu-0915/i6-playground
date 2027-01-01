@@ -16,9 +16,9 @@ body.rain{background:#03070a}
 
 .veil{
   position:fixed; inset:0; z-index:25; pointer-events:none;
-  background:#020506; opacity:0; transition:opacity .38s ease;
+  background:#020506; opacity:0; transition:opacity .2s var(--ease);
 }
-.veil.on{opacity:1}
+.veil.on{opacity:.67}
 
 /* ---------- caption ---------- */
 .caption{
@@ -26,20 +26,17 @@ body.rain{background:#03070a}
   max-width:min(46rem, 62vw); pointer-events:none;
   text-shadow:0 2px 28px rgba(0,0,0,.55);
 }
-.caption .eyebrow{display:block; margin-bottom:.6rem; color:rgba(245,240,230,.56); letter-spacing:.24em}
 .caption h1{
-  margin:0; font-size:clamp(3.7rem, 6.6vw, 7.2rem); font-weight:300;
+  margin:0; font-size:clamp(3.4rem, 5.8vw, 6.35rem); font-weight:380;
   line-height:.95; letter-spacing:.12em; color:#f6f1e5;
 }
 .caption p{
   margin:.85rem 0 0; color:rgba(245,240,230,.78);
   font-size:clamp(.85rem, 1.05vw, 1.02rem); line-height:1.6; letter-spacing:.05em;
 }
-.caption.swap .eyebrow,
 .caption.swap h1,
-.caption.swap p{animation:capIn .75s var(--ease) both}
-.caption.swap h1{animation-delay:.06s}
-.caption.swap p{animation-delay:.12s}
+.caption.swap p{animation:capIn .36s var(--ease) both}
+.caption.swap p{animation-delay:.045s}
 @keyframes capIn{from{opacity:0; transform:translateY(.7rem)}to{opacity:1; transform:none}}
 
 /* ---------- sound invite ---------- */
@@ -69,13 +66,13 @@ body.rain{background:#03070a}
 /* ---------- dock ---------- */
 .dock{
   position:fixed; z-index:30; left:50%; bottom:calc(.95rem + env(safe-area-inset-bottom, 0px));
-  width:min(calc(100vw - 2.6rem), 82rem);
+  width:max-content; max-width:calc(100vw - 2.6rem);
   transform:translateX(-50%);
-  display:flex; align-items:center; justify-content:space-between; gap:1rem;
-  padding:.55rem .65rem;
+  display:flex; align-items:center; justify-content:space-between; gap:1.2rem;
+  padding:.45rem .65rem;
   border:1px solid var(--line); border-radius:1.7rem;
-  background:rgba(5,10,14,.58);
-  box-shadow:0 28px 70px -30px #000, inset 0 1px 0 rgba(255,255,255,.06);
+  background:linear-gradient(155deg,#15212def,#090f16ed);
+  box-shadow:var(--surface-shadow);
   -webkit-backdrop-filter:blur(24px) saturate(1.25); backdrop-filter:blur(24px) saturate(1.25);
 }
 .scenes{display:flex; align-items:center; gap:.15rem; min-width:0}
@@ -88,10 +85,10 @@ body.rain{background:#03070a}
 .scene-tab b{font-size:.9rem; font-weight:500; letter-spacing:.1em}
 .scene-tab span{font-size:.5rem; letter-spacing:.2em; color:var(--ink-3)}
 .scene-tab:hover{background:rgba(255,255,255,.06); color:#fff}
-.scene-tab.on{background:rgba(255,255,255,.13); color:#fff}
+.scene-tab.on{background:#9bd4e124; color:#ecfaff; box-shadow:inset 0 0 0 1px #9bd4e177}
 .scene-tab.on span{color:rgba(255,255,255,.58)}
 
-.dock-tools{display:flex; align-items:center; gap:.95rem; min-width:0}
+.dock-tools{display:flex; align-items:center; gap:.95rem; min-width:0; border-left:1px solid var(--surface-line); padding-left:1rem}
 .timer{display:flex; align-items:center; gap:.2rem}
 .tag-label{color:var(--ink-3); font-size:.6rem; letter-spacing:.16em; margin-right:.25rem}
 .tchip{
@@ -144,12 +141,15 @@ body.rain{background:#03070a}
 .sound-btn.is-on .waves{opacity:1}
 .sound-btn.is-on .slash{opacity:0}
 
+.scene-tab:active, .tchip:active{translate:0 1px}
+@media(pointer:coarse){.scene-tab,.tchip,.volume input[type="range"]{min-height:var(--touch-min)}}
+
 /* ---------- responsive ---------- */
 @media (max-width: 1060px){
-  .dock{flex-wrap:wrap; gap:.45rem; padding:.5rem}
+  .dock{flex-wrap:wrap; gap:.45rem; padding:.5rem; width:min(39rem, calc(100vw - 2.6rem))}
   .scenes{flex:1 1 100%; overflow-x:auto; scrollbar-width:none}
   .scenes::-webkit-scrollbar{display:none}
-  .dock-tools{width:100%; justify-content:space-between; padding:0 .35rem .1rem}
+  .dock-tools{width:100%; justify-content:space-between; gap:.35rem; padding:.12rem .35rem .1rem; border-left:0; border-top:1px solid var(--surface-line)}
   .volume input[type="range"]{width:5.5rem}
 }
 
@@ -162,7 +162,7 @@ body.rain{background:#03070a}
   .caption{left:.9rem; top:4.7rem; max-width:calc(100vw - 1.8rem)}
   .caption h1{font-size:3.6rem}
   .caption p{font-size:.82rem}
-  .dock{bottom:.55rem; width:calc(100vw - 1.1rem)}
+  .dock{bottom:.55rem; max-width:none; width:calc(100vw - 1.1rem)}
   .scene-tab{padding:.45rem .78rem}
   .scene-tab b{font-size:.82rem}
   .timer{gap:.1rem}

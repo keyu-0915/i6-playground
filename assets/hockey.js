@@ -383,18 +383,12 @@
   /* ---------------- score & UI sync ---------------- */
 
   function syncScore(animate) {
-    ui.scoreL.textContent = state.score[0];
-    ui.scoreR.textContent = state.score[1];
-    if (animate) {
-      [ui.scoreL, ui.scoreR].forEach(function (n) {
-        if (n.animate) {
-          n.animate(
-            [{ transform: "scale(1.22)", opacity: 0.72 }, { transform: "scale(1)", opacity: 1 }],
-            { duration: 420, easing: "cubic-bezier(.22,1,.36,1)" }
-          );
-        }
-      });
-    }
+    [ui.scoreL, ui.scoreR].forEach(function (label, side) {
+      var value = String(state.score[side]);
+      if (label.textContent === value) return;
+      label.textContent = value;
+      if (animate) PP.feedback(label);
+    });
   }
 
   function updateTeamNames() {
@@ -438,6 +432,7 @@
 
   function showCount(n) {
     ui.countText.textContent = n;
+    PP.feedback(ui.countText);
     ui.countText.style.animation = "none";
     void ui.countText.offsetWidth;
     ui.countText.style.animation = "";

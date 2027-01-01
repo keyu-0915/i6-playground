@@ -7,16 +7,15 @@
   var TAU = Math.PI * 2;
 
   var SCENE_META = {
-    rain: { no: "NO. 01 · RAIN", title: "雨夜", line: "把雨声调大，把今天调小。", en: "RAIN" },
-    waves: { no: "NO. 02 · TIDE", title: "潮汐", line: "潮水一来一回，把念头也带走。", en: "TIDE" },
-    fire: { no: "NO. 03 · EMBER", title: "篝火", line: "火很慢，夜很长，不用急着想什么。", en: "EMBER" },
-    forest: { no: "NO. 04 · PINES", title: "松风", line: "风穿过松林，虫鸣像远处的星。", en: "PINES" },
+    rain: { title: "雨夜", line: "把雨声调大，把今天调小。" },
+    waves: { title: "潮汐", line: "潮水一来一回，把念头也带走。" },
+    fire: { title: "篝火", line: "火很慢，夜很长，不用急着想什么。" },
+    forest: { title: "松风", line: "风穿过松林，虫鸣像远处的星。" },
   };
 
   var canvas = $("#scene");
   var veil = $("#veil");
   var caption = $("#caption");
-  var sceneNo = $("#sceneNo");
   var sceneTitle = $("#sceneTitle");
   var sceneLine = $("#sceneLine");
   var soundBtn = $("#soundBtn");
@@ -35,6 +34,7 @@
     dpr: 1,
     sceneObj: null,
     switching: false,
+    queuedScene: null,
   };
 
   /* ============================================================
@@ -1695,7 +1695,6 @@
 
   function updateCaption(id, animate) {
     var m = SCENE_META[id];
-    sceneNo.textContent = m.no;
     sceneTitle.textContent = m.title;
     sceneLine.textContent = m.line;
     if (animate && !PP.reduceMotion) {
@@ -1714,21 +1713,26 @@
   }
 
   function switchScene(id) {
-    if (state.switching || id === state.scene) return;
-    state.switching = true;
-    if (PP.reduceMotion) {
-      finishSwitch(id);
-      state.switching = false;
+    if (state.switching) {
+      state.queuedScene = id;
+      setTabs(id);
       return;
     }
+    if (id === state.scene) return;
+    if (PP.reduceMotion) {
+      finishSwitch(id);
+      return;
+    }
+    state.switching = true;
+    setTabs(id);
     veil.classList.add("on");
     setTimeout(function () {
-      finishSwitch(id);
-      setTimeout(function () {
-        veil.classList.remove("on");
-        state.switching = false;
-      }, 70);
-    }, 410);
+      var next = state.queuedScene || id;
+      state.queuedScene = null;
+      if (next !== state.scene) finishSwitch(next);
+      veil.classList.remove("on");
+      state.switching = false;
+    }, 205);
   }
 
   /* ---------- sleep timer ---------- */

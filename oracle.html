@@ -8,8 +8,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2306090e'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23f5f0e6'/%3E%3Cellipse cx='32' cy='32' rx='23' ry='9' fill='none' stroke='%23f5f0e6' stroke-width='2' transform='rotate(-28 32 32)'/%3E%3Ccircle cx='49' cy='20' r='2.6' fill='%238bf0c5'/%3E%3C/svg%3E">
 <title>月下签筒 · 驻车游园会</title>
 <script src="assets/theme.js"></script>
-<link rel="stylesheet" href="assets/base.css">
-<link rel="stylesheet" href="assets/oracle.css">
+<link rel="stylesheet" href="assets/base.css?v=ui-1">
+<link rel="stylesheet" href="assets/oracle.css?v=ui-1">
 </head>
 <body class="oracle grain">
   <canvas id="oracleSky" aria-hidden="true"></canvas>
@@ -43,7 +43,6 @@
   <main class="oracle-main">
     <section class="wheel-zone" aria-label="答案转盘">
       <div class="wheel-head">
-        <p class="eyebrow">NO. 01 · THE WHEEL OF SMALL THINGS</p>
         <h1>转一下，<em>今晚</em>就有着落。</h1>
         <p class="wheel-lead">吃什么、去哪儿吹风、听点什么、做点什么、聊点什么——选不出来，就交给转盘。</p>
       </div>
@@ -61,7 +60,7 @@
     <aside class="reading-zone" aria-label="结果与签文">
       <section class="result-card" id="resultCard" aria-live="polite" aria-atomic="true">
         <div class="result-head">
-          <span class="eyebrow">THE ANSWER · 今晚的答案</span>
+          <span class="eyebrow">今晚的答案</span>
           <span class="result-meta" id="resultMeta">等待转动</span>
         </div>
         <div class="result-empty" id="resultEmpty">
@@ -154,7 +153,6 @@
           </svg>
         </div>
         <div class="lot-copy">
-          <p class="eyebrow">NO. 02 · TONIGHT'S LOT</p>
           <h2>月下求一签</h2>
           <p id="lotTagline">诚心不必太重，摇一支今晚的注脚。</p>
           <div class="lot-actions">
@@ -193,7 +191,6 @@
         <div class="slip-foot"><span>月下签筒 · 游园一笑</span><span id="slipDate"></span></div>
       </article>
       <div class="slip-side">
-        <p class="eyebrow">A NOTE FOR TONIGHT</p>
         <h3>把今晚的签，<br>夹进记忆里。</h3>
         <p class="slip-side-text">同一晚再摇，会换一支；合眼缘的，可以慢慢收进签册。签文不是预言，只是给今晚的一点回声。</p>
         <p class="kept-note" id="keptNote">已收进签册</p>
@@ -203,7 +200,7 @@
         </div>
         <p class="slip-advice">真实的答案，从不在纸上。</p>
         <div class="quote-box" id="quoteBox" aria-live="polite">
-          <p class="eyebrow">BORROW A LINE · 今晚借一句</p>
+          <p class="eyebrow">今晚借一句</p>
           <blockquote class="quote-text" id="quoteText">松风吹解带，山月照弹琴。</blockquote>
           <div class="quote-foot">
             <cite class="quote-cite" id="quoteCite">王维《酬张少府》</cite>
@@ -220,7 +217,6 @@
       <button class="modal-close" id="bookClose" type="button" aria-label="关闭签册">×</button>
       <div class="book-head">
         <div>
-          <p class="eyebrow">MY LITTLE ORACLE BOOK</p>
           <h2 id="bookTitle">签册</h2>
         </div>
         <p class="book-summary" id="bookSummary">已收 0 / 24 支签</p>
@@ -231,8 +227,8 @@
     </div>
   </section>
 
-  <script src="assets/common.js"></script>
+  <script src="assets/common.js?v=ui-1"></script>
   <script src="assets/oracle-data.js"></script>
-  <script src="assets/oracle.js"></script>
+  <script src="assets/oracle.js?v=ui-1"></script>
 </body>
 </html>

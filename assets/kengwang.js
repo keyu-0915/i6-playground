@@ -171,7 +171,11 @@
     windLabel.textContent = "风 " + (wind > 0 ? "→ " : wind < 0 ? "← " : "· ") + Math.abs(wind).toFixed(1);
     const statuses = { jump: name + "跃起中", flight: name + "的星弹在飞行", settle: "星尘落定", over: "本局结束" };
     const status = statuses[round.phase] ?? (cpuTurn() ? "老坑王在" + (cpu?.stage === "walk" ? "走位" : "瞄准") : "轮到" + name);
-    if (turnLabel.textContent !== status) turnLabel.textContent = status;
+    root.dataset.turn = round.side ? match.mode === "solo" ? "king" : "warm" : "cold";
+    if (turnLabel.textContent !== status) {
+      turnLabel.textContent = status;
+      window.PP.feedback(turnLabel);
+    }
     const human = canControl(round.side);
     help.hidden = !human;
     if (human) {
@@ -306,6 +310,7 @@
         const actor = actors[hit.index];
         actor.flash = { ...hit, expires: round.age + .68 };
         actor.hit.textContent = (hit.direct ? "直击" : hit.index === round.side ? "自伤" : "溅射") + " −" + hit.loss;
+        window.PP.feedback(actor.hp);
       }
       refresh();
     }
@@ -552,7 +557,15 @@
       });
     });
     rail.jump.addEventListener("click", () => toggleJump(index));
-    rail.fire.addEventListener("click", () => execute(index));
+    // A recent touch drag can suppress the browser's synthesized click.
+    rail.fire.addEventListener("pointerup", event => {
+      if (event.pointerType !== "touch" || rail.fire.disabled) return;
+      const target = document.elementFromPoint(event.clientX, event.clientY);
+      if (rail.fire.contains(target)) execute(index);
+    });
+    rail.fire.addEventListener("click", event => {
+      if (event.pointerType !== "touch" || event.detail === 0) execute(index);
+    });
   });
 
   function settings() {

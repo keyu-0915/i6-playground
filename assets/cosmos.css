@@ -151,7 +151,7 @@ body.cosmos{
 /* ---------- info panel ---------- */
 .info-panel{
   --accent:#6fb5ff; --accent-soft:rgba(111,181,255,.22);
-  position:relative; z-index:2; min-height:0; min-width:0; overflow:hidden;
+  position:relative; z-index:2; min-height:0; min-width:0; overflow-y:auto; overflow-x:hidden;
   display:flex; flex-direction:column;
   padding:1.3rem 1.45rem 1.05rem;
   border:1px solid var(--line); border-radius:var(--card-radius);
@@ -165,7 +165,8 @@ body.cosmos{
   opacity:.75;
   transition:background .5s;
 }
-.info-panel > :not(.hero-orb):not(.panel-watermark){position:relative; z-index:1}
+.info-panel > :not(.hero-orb):not(.panel-watermark){position:relative; z-index:1; flex-shrink:0}
+.info-panel{scrollbar-width:thin; scrollbar-color:var(--surface-line) transparent; overscroll-behavior:contain}
 
 .hero-orb{
   position:absolute; z-index:0; top:.45rem; right:.35rem;
@@ -244,10 +245,10 @@ body.cosmos{
   color:var(--ink-3); font-size:.64rem; letter-spacing:.04em;
 }
 .live-dist strong{color:var(--accent); font-size:.74rem; font-weight:500; letter-spacing:.04em}
-.body-nav{display:flex; flex-wrap:wrap; gap:.28rem; margin-top:.5rem}
+.body-nav{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:.3rem; margin-top:.55rem}
 .nav-chip{
   appearance:none; display:inline-flex; align-items:center; gap:.38em;
-  min-height:2rem; padding:.3em .62em;
+  justify-content:center; min-height:2.3rem; padding:.25em .32em;
   border:1px solid var(--line); border-radius:999px;
   background:rgba(255,255,255,.028);
   color:rgba(245,240,230,.62); font-size:.64rem; letter-spacing:.02em; line-height:1.2;
@@ -264,7 +265,7 @@ body.cosmos{
   border-color:rgba(255,255,255,.4);
 }
 .panel-note{
-  margin:.58rem 0 0; color:rgba(245,240,230,.3);
+  margin:.55rem 0 0; color:var(--ink-3);
   font-size:.55rem; line-height:1.45; letter-spacing:.02em;
 }
 
@@ -272,14 +273,25 @@ body.cosmos{
 .info-panel.swap .body-heading,
 .info-panel.swap .body-desc,
 .info-panel.swap .stats,
-.info-panel.swap .fact,
-.info-panel.swap .info-foot{animation:infoIn .42s var(--ease) both}
+.info-panel.swap .fact{animation:infoIn .27s var(--ease) both}
 .info-panel.swap .stats{animation-delay:.035s}
 .info-panel.swap .fact{animation-delay:.06s}
-.info-panel.swap .info-foot{animation-delay:.085s}
-.info-panel.swap .hero-orb{animation:orbIn .55s var(--ease) both}
+.info-panel.swap .hero-orb{animation:orbIn .36s var(--ease) both}
 @keyframes infoIn{from{opacity:.15; transform:translateY(.4rem)}to{opacity:1; transform:none}}
 @keyframes orbIn{from{opacity:.3; transform:scale(.92) rotate(-8deg)}to{opacity:.9; transform:none}}
+
+@media (min-width:1161px) and (max-height:660px){
+  .info-panel{padding:.9rem 1.05rem}
+  .body-heading{margin-top:.4rem}
+  .body-desc{margin-top:.45rem; line-height:1.45}
+  .stats,.fact{margin-top:.55rem}
+  .stats,.info-foot{padding-top:.52rem}
+  .fact p{line-height:1.4}
+}
+@media (pointer:coarse){
+  .nav-chip,.rate{min-height:var(--touch-min)}
+}
+@media (max-width:480px){.body-nav{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
 /* ---------- responsive ---------- */
 @media (max-width: 1160px), (max-aspect-ratio: 1/1){

@@ -207,6 +207,19 @@
     return "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + alpha + ")";
   };
 
+  var feedbackAnimations = new WeakMap();
+
+  PP.feedback = function (element) {
+    if (PP.reduceMotion || !element || !element.animate) return;
+    var previous = feedbackAnimations.get(element);
+    if (previous) previous.cancel();
+    var animation = element.animate(
+      [{ opacity: 0.64, translate: "0 4px" }, { opacity: 1, translate: "0 0" }],
+      { duration: 210, easing: "cubic-bezier(.22, 1, .36, 1)" }
+    );
+    feedbackAnimations.set(element, animation);
+  };
+
   PP.toast = (function () {
     var timer = null;
     var node = null;

@@ -314,6 +314,8 @@
           const attack = sentIce ? " · 送冰" : "";
           this.feedback.textContent = prefix + "+" + formatScore.format(chain.points) + thaw + attack;
           this.score.value = formatScore.format(chain.score);
+          PP.feedback(this.feedback);
+          PP.feedback(this.score);
           this.paint(chain.tiles, chain.frozen);
 
           const rowHeight = this.cells[SIZE].offsetTop - this.cells[0].offsetTop;
@@ -377,7 +379,8 @@
 
   function showTime(ms) {
     const seconds = Math.ceil(Math.max(0, ms) / 1000);
-    clock.textContent = pad2(Math.floor(seconds / 60)) + ":" + pad2(seconds % 60);
+    const value = pad2(Math.floor(seconds / 60)) + ":" + pad2(seconds % 60);
+    if (clock.textContent !== value) clock.textContent = value;
     clock.dateTime = "PT" + seconds + "S";
     clock.toggleAttribute("data-urgent", seconds > 0 && seconds <= 10);
   }
