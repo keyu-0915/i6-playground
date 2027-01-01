@@ -44,7 +44,7 @@
 
   .portals{
     flex:1; min-height:0; display:grid; gap:1.05rem;
-    grid-template-columns:repeat(4, minmax(0,1fr));
+    grid-template-columns:repeat(5, minmax(0,1fr));
     grid-template-rows:repeat(2, minmax(0,1fr));
   }
   .portal{
@@ -82,6 +82,19 @@
   .p-hockey{--accent:#a8f2ff; --card-bg:radial-gradient(125% 95% at 24% 12%, #1c4659 0%, #0d2634 42%, #040e15 90%)}
   .p-oracle{--accent:#ffd08a; --card-bg:radial-gradient(125% 95% at 72% 12%, #573021 0%, #2a1818 44%, #10090b 90%)}
   .p-jigsaw{--accent:#f0c988; --card-bg:linear-gradient(120deg, #221b12 0%, #10141a 58%, #070a0e 100%)}
+  .p-match3{
+    --accent:#f7da99;
+    --card-bg:linear-gradient(90deg,#092921df,#08191b33), url("assets/match3-panorama.webp") center / cover;
+  }
+  .p-gomoku{
+    --accent:#d3e8a8;
+    --card-bg:radial-gradient(125% 105% at 75% 12%, #315644, #142b21 55%, #0a1915);
+  }
+  .art-gomoku img{
+    position:absolute; width:min(58%, 29rem); right:7%; top:13%; height:auto;
+    border-radius:.52rem; transform:rotate(-8deg);
+    box-shadow:0 .9rem 2rem #07130eb5;
+  }
   .p-kengwang{
     --accent:#b7ddff;
     --card-bg:linear-gradient(112deg,#0b1635a6,#0c163015 70%), url("assets/kengwang-sky.webp") center / cover;
@@ -256,6 +269,14 @@
   .art-oracle .oracle-star:nth-of-type(2n){animation-delay:-2s}
   @keyframes oracleTurn{to{transform:rotate(360deg)}}
 
+  .art-match3 img{position:absolute; height:auto; object-fit:contain}
+  .art-match3 .camp-host{
+    right:13%; top:4%; width:min(39%, 16rem); height:94%;
+    filter:drop-shadow(0 .55rem .9rem #041e19a8); animation:floatY 5s ease-in-out infinite alternate;
+  }
+  .art-match3 .camp-lantern{right:8%; bottom:23%; width:min(12%, 4.2rem); transform:rotate(7deg)}
+  .art-match3 .camp-plane{right:48%; top:15%; width:min(11%, 3.7rem); transform:rotate(-8deg)}
+
   .hub-foot{
     flex:none; display:flex; align-items:center; justify-content:space-between; gap:1rem;
     padding:.55rem .25rem 0; color:var(--ink-3); font-size:.68rem; letter-spacing:.04em;
@@ -271,7 +292,7 @@
     .art-synth .ring{width:18vw}
   }
 
-  @media (max-width: 820px), (max-height: 520px){
+  @media (max-width: 1120px), (max-height: 520px){
     body.hub{overflow-x:hidden; overflow-y:auto}
     .hub{height:auto; min-height:100dvh; overflow:visible; padding-top:4.65rem}
     .portals{grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:none; grid-auto-rows:15rem}
@@ -283,6 +304,9 @@
   @media (max-width: 560px){
     .hub{padding-left:.9rem; padding-right:.9rem; overflow:auto}
     .portals{grid-template-columns:1fr; grid-auto-rows:17rem}
+    .art-match3 .camp-host{right:10%; top:-4%; width:64%}
+    .art-match3 .camp-plane{right:59%; top:16%; width:15%}
+    .art-match3 .camp-lantern{bottom:35%; width:16%}
     .hub-tagline{display:none}
     .brand-text b{font-size:.95rem}
     .hub-clock span{display:none}
@@ -290,7 +314,7 @@
 
   @media (prefers-reduced-motion: reduce){
     .portal, .portal::before, .portal-go{transition:none}
-    .art-cosmos *, .art-rain *, .art-synth *, .art-studio *, .art-hockey *, .art-oracle *{animation:none !important}
+    .art-cosmos *, .art-rain *, .art-synth *, .art-studio *, .art-hockey *, .art-oracle *, .art-match3 *{animation:none !important}
     .art-studio .brush-line{stroke-dashoffset:0}
   }
 
@@ -360,7 +384,7 @@
         <small>PARK &amp; PLAY · 29″</small>
       </span>
     </div>
-    <p class="hub-tagline">车停稳以后，还有八个不赶时间的小世界。</p>
+    <p class="hub-tagline">车停稳以后，还有十个不赶时间的小世界。</p>
     <span class="spacer"></span>
     <div class="hub-clock">
       <time data-clock class="tnum">--:--</time>
@@ -372,7 +396,7 @@
     </button>
   </header>
 
-  <main class="portals" aria-label="八个大屏小世界">
+  <main class="portals" aria-label="十个大屏小世界">
     <!-- 01 太阳系 -->
     <a class="portal p-cosmos" href="cosmos.html" aria-label="进入观星台：此刻的太阳系">
       <div class="portal-art art-cosmos" aria-hidden="true">
@@ -695,6 +719,38 @@
         <div>
           <h2>坑王争霸</h2>
           <p>后拉星炮，跃过陨坑。先赢两局就是坑王。</p>
+        </div>
+        <span class="portal-go" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+      </div>
+    </a>
+    <a class="portal p-match3" href="match3.html" aria-label="进入同学补给站：单人和双人三消">
+      <div class="portal-art art-match3" aria-hidden="true">
+        <img class="camp-host" src="assets/match3-host.webp" alt="" width="640" height="640">
+        <img class="camp-lantern" src="assets/match3-tile-lantern.png" alt="" width="256" height="256">
+        <img class="camp-plane" src="assets/match3-tile-navigation.png" alt="" width="256" height="256">
+      </div>
+      <div class="portal-top"><span class="place">单人 / 双人</span></div>
+      <div class="portal-copy">
+        <div>
+          <h2>同学补给站</h2>
+          <p>90 秒三消，单人刷分，双人连消送冰。</p>
+        </div>
+        <span class="portal-go" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+      </div>
+    </a>
+    <a class="portal p-gomoku" href="gomoku.html" aria-label="进入松间棋局：横屏五子棋">
+      <div class="portal-art art-gomoku" aria-hidden="true">
+        <img src="assets/gomoku-card.jpg" alt="" width="1264" height="665">
+      </div>
+      <div class="portal-top"><span class="place">单人 / 双人</span></div>
+      <div class="portal-copy">
+        <div>
+          <h2>松间棋局</h2>
+          <p>一张横棋盘，两人对弈或挑战电脑。</p>
         </div>
         <span class="portal-go" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>

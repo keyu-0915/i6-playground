@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0a2019">
+  <title>松间棋局 · 驻车游园会</title>
+  <link rel="icon" type="image/jpeg" href="assets/gomoku-card.jpg">
+  <script src="assets/theme.js?v=2"></script>
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/gomoku.css?v=3">
+</head>
+<body class="gomoku" data-mode="duo" data-seat="driver">
+  <header class="topbar gomoku-top">
+    <a class="pill" href="index.html" aria-label="返回驻车游园会">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      <span>游园会</span>
+    </a>
+    <h1>松间棋局</h1>
+    <div class="gomoku-settings">
+      <div class="gomoku-toggle" role="group" aria-label="对弈模式">
+        <button type="button" data-mode-choice="duo" aria-pressed="true">双人对弈</button>
+        <button type="button" data-mode-choice="solo" aria-pressed="false">单人对弈</button>
+      </div>
+      <div class="gomoku-toggle" id="gomokuSeatChoice" role="group" aria-label="单人座位" hidden>
+        <button type="button" data-seat-choice="driver" aria-pressed="true">靠主驾</button>
+        <button type="button" data-seat-choice="passenger" aria-pressed="false">靠副驾</button>
+      </div>
+      <div class="gomoku-toggle gomoku-difficulty-toggle" id="gomokuDifficultyChoice" role="group" aria-label="电脑难度" hidden>
+        <button type="button" data-difficulty-choice="easy" aria-pressed="false">简单</button>
+        <button type="button" data-difficulty-choice="normal" aria-pressed="true">普通</button>
+        <button type="button" data-difficulty-choice="hard" aria-pressed="false">困难</button>
+      </div>
+      <span class="gomoku-level-label" id="gomokuDifficultyLabel" hidden></span>
+    </div>
+    <div class="gomoku-top-actions">
+      <span class="gomoku-size tnum">25 × 13</span>
+      <button type="button" class="pill" id="gomokuRestart" disabled>重开</button>
+      <button type="button" class="pill" id="gomokuAudio" aria-label="关闭音效" aria-pressed="true">
+        <span id="gomokuAudioLabel">音效 开</span>
+      </button>
+      <button class="pill" data-fs type="button" aria-label="进入全屏">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/></svg>
+        <span data-fs-label>全屏</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="gomoku-stage">
+    <p class="gomoku-turn tnum" id="gomokuTurn" role="status">黑方落子 · 第 1 手</p>
+    <button class="gomoku-board" id="gomokuBoard" type="button" aria-label="25 列 13 行的五子棋棋盘" aria-describedby="gomokuBoardHelp">
+      <canvas id="gomokuCanvas" aria-hidden="true"></canvas>
+    </button>
+    <p id="gomokuBoardHelp" class="sr-only">点按或滑动到交叉点预选。再点一次预选棋子，或按「确认落子」即可落子。键盘方向键选点，回车确认。</p>
+
+    <section class="gomoku-seat" data-side="left" aria-label="左侧操作区" data-active="true">
+      <div class="gomoku-player">
+        <canvas class="gomoku-stone" width="72" height="72" aria-hidden="true"></canvas>
+        <h2>黑方</h2>
+      </div>
+      <p class="gomoku-status tnum">轻触棋盘选点</p>
+      <div class="gomoku-choices">
+        <button type="button" class="pill gomoku-primary" data-action="confirm" disabled>确认落子</button>
+        <button type="button" class="gomoku-quiet" data-action="cancel" disabled>取消预选</button>
+      </div>
+      <div class="gomoku-choices" data-undo-reply hidden>
+        <button type="button" class="pill gomoku-primary" data-action="accept">同意悔棋</button>
+        <button type="button" class="gomoku-quiet" data-action="decline">继续对弈</button>
+      </div>
+      <button type="button" class="gomoku-quiet" data-action="undo" hidden>悔棋</button>
+      <button type="button" class="gomoku-quiet" data-action="withdraw" hidden>取消请求</button>
+      <button type="button" class="pill gomoku-primary" data-action="start" hidden>开始对弈</button>
+      <button type="button" class="pill gomoku-primary" data-action="again" hidden>再来一局</button>
+    </section>
+
+    <section class="gomoku-seat" data-side="right" aria-label="右侧操作区">
+      <div class="gomoku-player">
+        <canvas class="gomoku-stone" width="72" height="72" aria-hidden="true"></canvas>
+        <h2>白方</h2>
+      </div>
+      <p class="gomoku-status tnum">等待黑方落子</p>
+      <div class="gomoku-choices" hidden>
+        <button type="button" class="pill gomoku-primary" data-action="confirm" disabled>确认落子</button>
+        <button type="button" class="gomoku-quiet" data-action="cancel" disabled>取消预选</button>
+      </div>
+      <div class="gomoku-choices" data-undo-reply hidden>
+        <button type="button" class="pill gomoku-primary" data-action="accept">同意悔棋</button>
+        <button type="button" class="gomoku-quiet" data-action="decline">继续对弈</button>
+      </div>
+      <button type="button" class="gomoku-quiet" data-action="undo" hidden>悔棋</button>
+      <button type="button" class="gomoku-quiet" data-action="withdraw" hidden>取消请求</button>
+      <button type="button" class="pill gomoku-primary" data-action="start" hidden>开始对弈</button>
+      <button type="button" class="pill gomoku-primary" data-action="again" hidden>再来一局</button>
+    </section>
+  </main>
+
+  <dialog class="gomoku-dialog" id="gomokuRestartDialog" aria-labelledby="gomokuRestartTitle">
+    <h2 id="gomokuRestartTitle">重新开局？</h2>
+    <p>当前棋局将结束。</p>
+    <form method="dialog">
+      <button type="submit" class="pill" value="keep" autofocus>继续这局</button>
+      <button type="submit" class="pill gomoku-primary" value="restart">重新开局</button>
+    </form>
+  </dialog>
+  <noscript><p class="gomoku-noscript">启用 JavaScript 后即可开始对弈。</p></noscript>
+
+  <script src="assets/common.js?v=2"></script>
+  <script src="assets/gomoku-engine.js?v=2"></script>
+  <script src="assets/gomoku-audio.js"></script>
+  <script src="assets/gomoku.js?v=5"></script>
+</body>
+</html>

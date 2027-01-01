@@ -1,0 +1,334 @@
+/* 松间棋局 · 25 × 13 交叉点 */
+.gomoku {
+  --pine: #0a2019;
+  --ink: #f5ecd7;
+  --quiet: #b7c7b6;
+  --mint: #c4e5ac;
+  --gold: #ffcf79;
+  --board-width: min(59vw, 151vh);
+  --board-x: 50%;
+  --left-x: 10.5%;
+  --right-x: 89.5%;
+  --left-width: 17%;
+  --right-width: 17%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  background: radial-gradient(ellipse at var(--board-x) 54%, #284936, #102820 53%, #081b17);
+}
+
+.gomoku[data-mode="solo"] { --board-width: min(52vw, 151vh); }
+.gomoku[data-mode="solo"][data-seat="driver"] {
+  --board-x: 39.5%;
+  --left-x: 7.2%;
+  --right-x: 83%;
+  --left-width: 10.8%;
+}
+.gomoku[data-mode="solo"][data-seat="passenger"] {
+  --board-x: 60.5%;
+  --left-x: 17%;
+  --right-x: 92.8%;
+  --right-width: 10.8%;
+}
+
+.gomoku-top {
+  position: relative;
+  display: grid;
+  grid-template-columns: max-content max-content minmax(0, 1fr) max-content;
+  padding: .9rem 1.35rem .65rem;
+  border-bottom: 1px solid #dce5c026;
+}
+
+.gomoku-top h1 {
+  margin: 0 .65rem 0 0;
+  font-size: clamp(18px, 1.58vw, 46px);
+  line-height: 1.12;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.gomoku-settings, .gomoku-top-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem .65rem;
+  align-items: center;
+}
+
+.gomoku-top-actions { flex-wrap: nowrap; }
+.gomoku-size {
+  margin-inline-end: .3rem;
+  color: var(--quiet);
+  font-size: .85rem;
+  white-space: nowrap;
+}
+
+.gomoku-toggle {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--pill-radius);
+  border: 1px solid var(--line);
+  background: #0a1d18a1;
+}
+
+.gomoku-toggle button {
+  min-height: max(44px, 2.2rem);
+  padding: .4rem .8rem;
+  border: 0;
+  border-radius: var(--pill-radius);
+  color: var(--quiet);
+  background: transparent;
+  font-size: .9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.gomoku-toggle button[aria-pressed="true"] {
+  background: #345842;
+  color: #f1f7e8;
+}
+
+.gomoku-difficulty-toggle button {
+  min-width: 44px;
+  padding-inline: .5rem;
+}
+
+.gomoku-level-label {
+  color: var(--quiet);
+  font-size: .85rem;
+  white-space: nowrap;
+}
+
+.gomoku-stage { flex: 1; }
+
+.gomoku-turn {
+  position: absolute;
+  top: max(79px, 4.25rem);
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  max-width: 85vw;
+  text-align: center;
+  font-size: clamp(14px, 1.06vw, 30px);
+  font-weight: 600;
+  line-height: 1.23;
+  white-space: nowrap;
+}
+.gomoku[data-finished="true"] .gomoku-turn { color: var(--gold); }
+
+.gomoku-board {
+  position: absolute;
+  top: 54.5%;
+  left: var(--board-x);
+  transform: translate(-50%, -50%);
+  display: block;
+  width: var(--board-width);
+  aspect-ratio: 158 / 83;
+  padding: 0;
+  border: 0;
+  border-radius: clamp(9px, .72vw, 22px);
+  background: linear-gradient(135deg, #efd2a0 0%, #d9ad77 62%, #c2915a 100%);
+  box-shadow: 0 .7rem 1.9rem #04120e8c, inset 0 0 0 .18em #fff0bf64, inset 0 -.19em 0 #7f4c298a;
+  cursor: crosshair;
+  touch-action: none;
+  transition: left 260ms var(--ease), width 260ms var(--ease);
+}
+.gomoku-board[aria-disabled="true"] { cursor: default; }
+.gomoku-board canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.gomoku-seat {
+  position: absolute;
+  top: 54.5%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: clamp(5px, .66vw, 19px);
+  text-align: center;
+  transition: left 260ms var(--ease), width 260ms var(--ease);
+}
+.gomoku-seat[data-side="left"] { left: var(--left-x); width: var(--left-width); }
+.gomoku-seat[data-side="right"] { left: var(--right-x); width: var(--right-width); }
+
+.gomoku-player { display: flex; align-items: center; gap: clamp(6px, .56vw, 16px); }
+.gomoku-player h2 {
+  margin: 0;
+  font-size: clamp(17px, 1.75vw, 50px);
+  font-weight: 680;
+  line-height: 1.12;
+  white-space: nowrap;
+}
+.gomoku-stone { width: clamp(22px, 2.35vw, 68px); height: auto; }
+
+.gomoku-status {
+  margin: 0;
+  min-height: 1.25em;
+  color: var(--quiet);
+  font-size: clamp(12px, 1.13vw, 32px);
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.gomoku-seat[data-active="true"] .gomoku-status { color: var(--mint); }
+.gomoku-seat[data-winner="true"] .gomoku-status { color: var(--gold); }
+
+.gomoku-choices { display: grid; justify-items: center; gap: 2px; }
+.gomoku .pill { min-height: max(44px, 2.6rem); }
+.gomoku .gomoku-primary {
+  min-height: max(46px, 2.9rem);
+  padding-inline: 1.15em;
+  background: var(--mint);
+  color: #162a1d;
+  font-size: clamp(13px, 1.16vw, 32px);
+  font-weight: 700;
+  border-color: #d8efc8;
+  box-shadow: 0 5px 18px #071c1373;
+}
+.gomoku .gomoku-primary:hover:enabled { background: #d8efc7; }
+.gomoku .gomoku-primary:disabled {
+  background: #2b4738;
+  color: #c0cdbd;
+  border-color: #b7c7b622;
+  box-shadow: none;
+}
+.gomoku .pill:disabled { opacity: .65; cursor: default; transform: none; }
+
+.gomoku-quiet {
+  min-height: 44px;
+  min-width: 44px;
+  padding: .25em .75em;
+  border: 0;
+  border-radius: var(--pill-radius);
+  color: var(--quiet);
+  background: transparent;
+  font-size: clamp(12px, 1vw, 27px);
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.gomoku-quiet:hover:enabled { background: #dce5c013; color: var(--ink); }
+.gomoku-quiet:disabled { visibility: hidden; }
+
+.gomoku-dialog {
+  width: min(90vw, 25rem);
+  padding: 1.4rem;
+  border-radius: var(--card-radius);
+  border: 1px solid #dce5c044;
+  background: #173127;
+  color: var(--ink);
+  box-shadow: 0 2rem 5rem #02100caa;
+}
+.gomoku-dialog::backdrop { background: #04120bc2; }
+.gomoku-dialog h2 { margin: 0; font-size: 1.4rem; }
+.gomoku-dialog p { margin: .55rem 0 1.1rem; color: var(--quiet); font-size: .9rem; }
+.gomoku-dialog form { display: flex; justify-content: flex-end; gap: .45rem; }
+.gomoku-dialog .gomoku-primary { font-size: .9rem; }
+
+html[data-theme="light"] .gomoku {
+  --ink: #203b30;
+  --quiet: #415a4c;
+  --mint: #246047;
+  --gold: #8c4f13;
+  background: radial-gradient(ellipse at var(--board-x) 54%, #f4f3e1, #dce8d9 57%, #c8dbd1);
+}
+html[data-theme="light"] .gomoku-toggle { background: #e9f1e7; border-color: #7d9e886b; }
+html[data-theme="light"] .gomoku-toggle button[aria-pressed="true"] { background: #cee2d2; color: #1e4938; }
+html[data-theme="light"] .gomoku-board { background: linear-gradient(135deg, #fff0d0, #e9c594 67%, #d9ae77); }
+html[data-theme="light"] .gomoku .gomoku-primary { background: #d1e7c6; border-color: #699777; }
+html[data-theme="light"] .gomoku .gomoku-primary:hover:enabled { background: #e0eff0; }
+html[data-theme="light"] .gomoku .gomoku-primary:disabled { background: #e0e8df; color: #485c51; border-color: #a6bca9; }
+html[data-theme="light"] .gomoku-quiet:hover:enabled { background: #afcaba65; }
+html[data-theme="light"] .gomoku-dialog { background: #f6f9ef; border-color: #9ab5a1; }
+html[data-theme="light"] .gomoku-dialog::backdrop { background: #203b3066; }
+.gomoku-noscript { position: absolute; bottom: .5rem; inset-inline: 0; text-align: center; }
+
+@media (min-aspect-ratio: 14/5) and (min-height: 501px) and (min-width: 1081px) {
+  .gomoku, .gomoku[data-mode="solo"] {
+    --board-width: min(43.888889vw, 156.05vh);
+    --board-width: min(43.888889vw, 156.05dvh);
+    --left-x: 15%;
+    --right-x: 85%;
+    --left-width: 19%;
+    --right-width: 19%;
+  }
+  .gomoku[data-mode="solo"][data-seat="driver"] {
+    --board-x: 35.5%;
+    --left-x: 7.3%;
+    --right-x: 79%;
+    --left-width: 10.6%;
+  }
+  .gomoku[data-mode="solo"][data-seat="passenger"] {
+    --board-x: 64.5%;
+    --left-x: 21%;
+    --right-x: 92.7%;
+    --right-width: 10.6%;
+  }
+}
+
+@media (min-width: 1900px) and (min-height: 501px) and (min-aspect-ratio: 17/10) {
+  .gomoku-turn { top: 1.56rem; }
+}
+
+@media (max-width: 1080px), (max-height: 500px) {
+  body.gomoku {
+    height: auto;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+  .gomoku-top { display: flex; flex-wrap: wrap; gap: .4rem; padding: .65rem .8rem; }
+  .gomoku-top .pill { padding-inline: .7rem; }
+  .gomoku-top h1 { margin-inline-end: .1rem; }
+  .gomoku-settings { flex: 1 0 100%; order: 1; }
+  .gomoku-top-actions { margin-inline-start: auto; gap: .35rem; }
+  .gomoku-size { display: none; }
+  .gomoku-stage {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: min-content;
+    align-items: start;
+    padding: .6rem .75rem 1rem;
+    gap: .65rem;
+  }
+  .gomoku-turn {
+    position: static;
+    transform: none;
+    max-width: none;
+    grid-column: 1 / -1;
+  }
+  .gomoku-board {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: min(100%, 142vh);
+    width: min(100%, 142dvh);
+    transition: none;
+  }
+  .gomoku[data-mode="solo"] .gomoku-board { width: min(91%, 142dvh); }
+  .gomoku[data-mode="solo"][data-seat="driver"] .gomoku-board { justify-self: start; }
+  .gomoku[data-mode="solo"][data-seat="passenger"] .gomoku-board { justify-self: end; }
+  .gomoku-seat[data-side] {
+    position: static;
+    width: auto;
+    transform: none;
+    gap: 4px;
+    transition: none;
+  }
+  .gomoku-choices { display: flex; flex-wrap: wrap; justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gomoku-board, .gomoku-seat { transition: none; }
+}

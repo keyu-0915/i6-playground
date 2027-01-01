@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#091b19">
+  <link rel="icon" href="assets/match3-tile-battery.png">
+  <title>同学补给站 · 驻车游园会</title>
+  <script src="assets/theme.js?v=2"></script>
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/match3-mascot-motion.css">
+  <link rel="stylesheet" href="assets/match3.css?v=4">
+</head>
+<body class="match3" data-phase="loading" data-mode="duo">
+  <header class="topbar">
+    <a class="pill" href="index.html" aria-label="返回驻车游园会">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      <span>游园会</span>
+    </a>
+    <span class="spacer"></span>
+    <button class="pill" id="roundPause" type="button" hidden>暂停</button>
+    <button class="pill" id="match3Audio" type="button" aria-label="关闭音效" aria-pressed="true">
+      <span id="match3AudioLabel">音效 开</span>
+    </button>
+    <button class="pill" data-fs type="button" aria-label="进入全屏">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/></svg>
+      <span data-fs-label>全屏</span>
+    </button>
+  </header>
+
+  <main class="match3-stage">
+    <section class="match3-center" aria-labelledby="gameTitle">
+      <h1 id="gameTitle">同学补给站</h1>
+      <time class="match3-clock tnum" id="roundClock" role="timer" aria-label="剩余时间">01:30</time>
+      <button class="match3-host" id="hostButton" type="button" aria-label="让理想同学招手">
+        <span class="match3-mascot" data-motion="idle" aria-hidden="true">
+          <span class="match3-mascot__pose">
+            <span class="match3-mascot__idle">
+              <img class="match3-mascot__image" src="assets/match3-host.webp" alt="" width="640" height="640">
+              <span class="match3-mascot__paw"></span>
+              <span class="match3-mascot__blink"><span class="match3-mascot__lids"></span></span>
+            </span>
+          </span>
+          <img class="match3-mascot__spark match3-mascot__spark--left" src="assets/match3-fx-spark.png" alt="" width="256" height="256">
+          <img class="match3-mascot__spark match3-mascot__spark--right" src="assets/match3-fx-spark.png" alt="" width="256" height="256">
+        </span>
+      </button>
+      <div class="match3-controls">
+        <p id="roundResult" class="match3-result" role="status"></p>
+        <div class="match3-modes" id="match3Modes" role="group" aria-label="游玩模式">
+          <button type="button" data-game-mode="duo" aria-pressed="true">双人对战</button>
+          <button type="button" data-game-mode="solo" aria-pressed="false">单人挑战</button>
+        </div>
+        <button class="match3-start" id="roundButton" type="button" disabled>加载棋子…</button>
+        <p class="match3-instructions" id="match3Instructions">滑动或点两格交换。连消两波送冰，消除可破冰。</p>
+      </div>
+    </section>
+
+    <section class="match3-player match3-player--left" data-player="left" aria-labelledby="leftTitle">
+      <header class="match3-player-head">
+        <h2 id="leftTitle">玩家一</h2>
+        <span class="match3-best" id="match3Best" hidden>最高 <b id="match3BestScore">0</b></span>
+        <output class="match3-score tnum" aria-label="玩家一分数">0</output>
+      </header>
+      <div class="match3-board" role="group" aria-label="玩家一棋盘" aria-disabled="true"></div>
+      <p class="match3-feedback" role="status"></p>
+    </section>
+
+    <section class="match3-player match3-player--right" data-player="right" aria-labelledby="rightTitle">
+      <header class="match3-player-head">
+        <h2 id="rightTitle">玩家二</h2>
+        <output class="match3-score tnum" aria-label="玩家二分数">0</output>
+      </header>
+      <div class="match3-board" role="group" aria-label="玩家二棋盘" aria-disabled="true"></div>
+      <p class="match3-feedback" role="status"></p>
+    </section>
+    <noscript><p>启用 JavaScript 后即可开局。</p></noscript>
+  </main>
+
+  <script src="assets/common.js?v=2"></script>
+  <script src="assets/match3-engine.js?v=2"></script>
+  <script src="assets/match3-audio.js?v=2"></script>
+  <script src="assets/match3.js?v=3"></script>
+</body>
+</html>
