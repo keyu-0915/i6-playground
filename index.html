@@ -43,6 +43,7 @@
     grid-template-rows:repeat(2, minmax(0,1fr));
   }
   .portal-row{display:grid; min-height:0; grid-template-columns:repeat(5,minmax(0,1fr)); gap:inherit}
+  .portal-row--scenes{grid-template-columns:repeat(4,minmax(0,1fr))}
   .portal-row--games{--row-delay:45ms}
   .portal-row .portal:nth-child(2){--card-delay:34ms}
   .portal-row .portal:nth-child(3){--card-delay:68ms}
@@ -54,92 +55,34 @@
     display:grid; grid-template-rows:minmax(0,1fr) auto;
     min-width:0; min-height:0;
     border:1px solid var(--line); border-radius:var(--card-radius);
-    background:#0b0f15;
+    background:var(--card-bg,#0b0f15);
     box-shadow:0 22px 52px -32px #000;
     transition:transform .22s var(--ease), border-color .2s, box-shadow .22s;
     animation:portal-in .4s var(--ease) calc(var(--row-delay, 0ms) + var(--card-delay, 0ms)) backwards;
   }
   @keyframes portal-in{from{translate:0 .45rem}to{translate:0 0}}
-  .portal:hover{
-    transform:translateY(-.35rem);
-    border-color:rgba(255,255,255,.3);
-    box-shadow:0 50px 100px -50px #000;
-  }
   .portal:focus-visible{outline-offset:4px; border-color:var(--accent)}
-  @media(hover:none){
-    .portal:hover{transform:none}
-    .portal:hover::before{filter:none; transform:none}
-  }
   .portal:active{transform:translateY(1px) scale(.985)}
-  .portal::before{
-    content:""; position:absolute; inset:0; z-index:-2;
-    background:var(--card-bg);
-    transition:filter .5s, transform .8s var(--ease);
-  }
-  .portal:hover::before{filter:brightness(1.13); transform:scale(1.025)}
-
-  .p-cosmos{--accent:#ffb25b; --card-bg:radial-gradient(125% 95% at 22% 14%, #2b3c73 0%, #121d3d 38%, #070c19 86%)}
-  .p-rain{--accent:#a8d3ff; --card-bg:radial-gradient(125% 95% at 76% 6%, #1b4b55 0%, #0d262e 41%, #050f12 88%)}
-  .p-synth{--accent:#ff9bc9; --card-bg:radial-gradient(125% 95% at 72% 12%, #461c3e 0%, #1d0d22 44%, #0a0710 90%)}
-  .p-hockey{--accent:#a8f2ff; --card-bg:radial-gradient(125% 95% at 24% 12%, #1c4659 0%, #0d2634 42%, #040e15 90%)}
-  .p-oracle{--accent:#ffd08a; --card-bg:radial-gradient(125% 95% at 72% 12%, #573021 0%, #2a1818 44%, #10090b 90%)}
-  .p-jigsaw{--accent:#f0c988; --card-bg:linear-gradient(120deg, #221b12 0%, #10141a 58%, #070a0e 100%)}
-  .p-match3{
-    --accent:#f7da99;
-    --card-bg:linear-gradient(90deg,#092921df,#08191b33), url("assets/match3-panorama.webp") center / cover;
-  }
-  .p-gomoku{
-    --accent:#e5d0a5;
-    --card-bg:linear-gradient(145deg, #242a1e, #151810 65%, #0d100d);
-  }
-  :is(.gomoku-cover,.pool-cover){width:100%; height:100%; object-fit:cover; object-position:60% 45%}
-  .p-pool{
-    --accent:#d6e5bd;
-    --card-bg:linear-gradient(130deg, #233d32, #0c201b 66%, #090f0e);
-  }
-  .p-kengwang{
-    --accent:#b7ddff;
-    --card-bg:linear-gradient(112deg,#0b1635a6,#0c163015 70%), url("assets/kengwang-sky.webp") center / cover;
-  }
-  .art-kengwang i{
-    position:absolute; width:min(24%,9rem,65cqh); top:14%;
-    background-image:url("assets/kengwang-plush.webp"); background-repeat:no-repeat;
-    filter:url(#pilot-alpha) drop-shadow(0 .5rem .65rem #0a1026c0);
-  }
-  .art-kengwang .pilot-blue{
-    right:35%; aspect-ratio:383/434; transform:rotate(-9deg);
-    background-size:463.19% 204.38%; background-position:1.87% .22%;
-  }
-  .art-kengwang .pilot-orange{
-    top:23%; right:11%; aspect-ratio:374/398; transform:rotate(8deg);
-    background-size:474.33% 222.86%; background-position:33.64% 7.57%;
+  @media (hover:hover) {
+    .portal:hover{transform:translateY(-.25rem)}
+    .portal:hover .portal-cover{transform:scale(1.025)}
   }
 
+  .p-cosmos{--accent:#f2d0a0; --card-bg:#151a28; --cover-position:55% 44%}
+  .p-synth{--accent:#efbddf; --card-bg:#21182b}
+  .p-oracle{--accent:#ffd08a; --card-bg:#291e1a}
+  .p-jigsaw{--accent:#e6c994; --card-bg:#23291e; --cover-position:56% 45%}
+  .p-hockey{--accent:#a8e8ed; --card-bg:#101f27; --cover-position:50% 45%}
+  .p-match3{--accent:#f7da99; --card-bg:#182a22}
+  .p-gomoku{--accent:#e5d0a5; --card-bg:#1c2118; --cover-position:60% 45%}
+  .p-kengwang{--accent:#b7ddff; --card-bg:#161f31; --cover-position:50% 46%}
+  .p-pool{--accent:#d6e5bd; --card-bg:#15291f; --cover-position:60% 45%}
 
-  .portal-top{
-    position:absolute; inset:.68rem .78rem auto auto; z-index:2; line-height:1;
-  }
-  .portal-top .place{
-    display:block; padding:.43em .7em; border:1px solid #9bafc45c; border-radius:999px;
-    color:#f5f1e8; font-size:.7rem; font-weight:560; letter-spacing:.05em; white-space:nowrap;
-    background:#0b1420e8;
-  }
-
-  .portal-art{position:relative; grid-row:1; z-index:0; overflow:hidden; pointer-events:none; container-type:size}
-  .art-svg{width:min(100%,285cqh); height:100%; margin-inline:auto}
-  .art-oracle .art-svg{width:min(100%,245cqh)}
-  .art-jigsaw img{width:100%; height:100%; object-fit:cover; object-position:center; filter:saturate(.92)}
-  .art-jigsaw::after{
-    content:""; position:absolute; inset:0; pointer-events:none;
-    background-image:
-      linear-gradient(90deg, transparent 0 calc(100% - 1px), rgba(16,12,8,.42) 1px),
-      linear-gradient(0deg, transparent 0 calc(100% - 1px), rgba(16,12,8,.42) 1px);
-    background-size:8.3333% 33.3333%;
-    opacity:.6;
-  }
-  .art-jigsaw::before{
-    content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
-    background:linear-gradient(180deg, #08070600 67%, #0807065c 100%);
+  .portal-art{position:relative; grid-row:1; z-index:0; overflow:hidden; pointer-events:none}
+  .portal-cover{
+    display:block; width:100%; height:100%; object-fit:cover;
+    object-position:var(--cover-position,58% 44%);
+    transition:transform .45s var(--ease);
   }
 
   .portal-copy{
@@ -173,110 +116,6 @@
     .portal-copy{grid-template-areas:"title go" "description go"}
   }
 
-  /* ---------- 卡片里的四种小景 ---------- */
-  /* 01 太阳系 */
-  .art-cosmos .sun-halo{animation:sunBreath 5.5s ease-in-out infinite alternate}
-  .art-cosmos .sun-core{animation:sunCore 5.5s ease-in-out infinite alternate; transform-origin:280px 190px}
-  .art-cosmos .tw{animation:twinkle 3.8s ease-in-out infinite alternate}
-  .art-cosmos .tw:nth-child(3n){animation-delay:-1.2s}
-  .art-cosmos .tw:nth-child(3n+1){animation-delay:-2.4s}
-  .art-cosmos .planet-drift{animation:floatY 7s ease-in-out infinite alternate}
-  @keyframes sunBreath{from{opacity:.78}to{opacity:1}}
-  @keyframes sunCore{from{transform:scale(.97)}to{transform:scale(1.03)}}
-  @keyframes twinkle{from{opacity:.2}to{opacity:.95}}
-  @keyframes floatY{from{transform:translateY(-5px)}to{transform:translateY(6px)}}
-
-  /* 02 雨夜 */
-  .art-rain::before{
-    content:""; position:absolute; inset:-25% -15%;
-    background-image:repeating-linear-gradient(104deg, transparent 0 23px, rgba(183,218,255,.16) 24px, transparent 25px 48px);
-    animation:rainFall 1.9s linear infinite;
-  }
-  .art-rain::after{
-    content:""; position:absolute; left:64%; top:10%; width:26%; aspect-ratio:1; border-radius:50%;
-    background:radial-gradient(circle, rgba(255,196,130,.5) 0%, rgba(255,180,110,.2) 36%, rgba(255,180,110,0) 70%);
-    filter:blur(3px); animation:breath 6s ease-in-out infinite alternate;
-  }
-  .art-rain .bokeh{position:absolute; border-radius:50%; filter:blur(2px)}
-  .art-rain .b1{
-    width:22%; aspect-ratio:1; left:7%; top:20%;
-    background:radial-gradient(circle, rgba(133,194,255,.26), rgba(133,194,255,.06) 50%, transparent 71%);
-  }
-  .art-rain .b2{
-    width:15%; aspect-ratio:1; left:41%; top:36%;
-    background:radial-gradient(circle, rgba(255,170,130,.23), rgba(255,170,130,.05) 52%, transparent 72%);
-  }
-  .art-rain .b3{
-    width:9%; aspect-ratio:1; left:77%; top:45%;
-    background:radial-gradient(circle, rgba(255,224,170,.35), rgba(255,224,170,.05) 54%, transparent 74%);
-  }
-  .art-rain .line{position:absolute; top:-15%; width:1px; height:26%; background:linear-gradient(transparent, rgba(213,231,255,.5), transparent); animation:rainDrop 2.7s linear infinite}
-  .art-rain .l1{left:23%; animation-delay:-1.2s; height:20%}
-  .art-rain .l2{left:57%; animation-delay:-2.1s; height:30%; opacity:.7}
-  .art-rain .l3{left:84%; animation-delay:-.5s; height:18%; opacity:.55}
-  @keyframes rainFall{from{transform:translate3d(0,-5%,0)}to{transform:translate3d(-8%,17%,0)}}
-  @keyframes rainDrop{from{transform:translate3d(0,-10%,0)}to{transform:translate3d(-7%,420%,0)}}
-  @keyframes breath{from{opacity:.7}to{opacity:1}}
-
-  /* 03 星琴 */
-  .art-synth .rings{position:absolute; left:62%; top:51%; width:0; height:0}
-  .art-synth .ring{
-    position:absolute; left:0; top:0; width:22vw; max-width:30rem; aspect-ratio:1;
-    border:1px solid rgba(255,160,205,.3); border-radius:50%;
-    transform:translate(-50%,-50%); animation:ringPulse 5s ease-in-out infinite;
-  }
-  .art-synth .ring.r2{animation-delay:-1.65s; border-color:rgba(190,156,255,.28)}
-  .art-synth .ring.r3{animation-delay:-3.3s; border-color:rgba(255,208,160,.23)}
-  .art-synth .core{
-    position:absolute; left:0; top:0; width:min(7.4rem,76cqh); aspect-ratio:1; border-radius:50%;
-    transform:translate(-50%,-50%);
-    background:radial-gradient(circle at 38% 34%, #ffe4f1, #ff92c4 30%, #a74ca0 58%, rgba(93,31,100,0) 74%);
-    box-shadow:0 0 80px rgba(255,120,190,.35); animation:breath 4.5s ease-in-out infinite alternate;
-  }
-  .art-synth .bars{
-    position:absolute; right:12%; top:12%; display:flex; align-items:flex-end; gap:.35rem; height:28%;
-    opacity:.7;
-  }
-  .art-synth .bars i{
-    display:block; width:.32rem; min-width:3px; border-radius:99px;
-    background:linear-gradient(180deg, #ffd0e7, #ff7ab9 45%, rgba(255,122,185,.08));
-    transform-origin:bottom; animation:barDance 2.2s ease-in-out infinite alternate;
-  }
-  .art-synth .bars i:nth-child(1){height:34%; animation-delay:-.2s}
-  .art-synth .bars i:nth-child(2){height:72%; animation-delay:-1.1s}
-  .art-synth .bars i:nth-child(3){height:50%; animation-delay:-.65s}
-  .art-synth .bars i:nth-child(4){height:94%; animation-delay:-1.55s}
-  .art-synth .bars i:nth-child(5){height:42%; animation-delay:-.95s}
-  .art-synth .puff{position:absolute; border-radius:50%; filter:blur(50px); opacity:.35}
-  .art-synth .puff.a{width:38%; aspect-ratio:1; left:6%; top:20%; background:#8a3a7c}
-  .art-synth .puff.b{width:30%; aspect-ratio:1; left:56%; top:38%; background:#e7559e; opacity:.18}
-  @keyframes ringPulse{0%,100%{transform:translate(-50%,-50%) scale(.72); opacity:.18}50%{transform:translate(-50%,-50%) scale(1.06); opacity:.75}}
-  @keyframes barDance{from{transform:scaleY(.42)}to{transform:scaleY(1)}}
-
-
-  /* 05 星环冰球 */
-  .art-hockey .hockey-puck{animation:floatY 4.4s ease-in-out infinite alternate}
-  .art-hockey .hockey-paddle-l{animation:floatY 6.2s ease-in-out -1.3s infinite alternate}
-  .art-hockey .hockey-paddle-r{animation:floatY 5.6s ease-in-out -2.4s infinite alternate}
-  .art-hockey .hockey-star{animation:twinkle 3.5s ease-in-out infinite alternate}
-  .art-hockey .hockey-star:nth-of-type(2n){animation-delay:-1.6s}
-  .art-hockey .hockey-ring{animation:breath 5.6s ease-in-out infinite alternate}
-
-  /* 06 月下签筒 */
-  .art-oracle .hub-wheel{transform-box:fill-box; transform-origin:center; animation:oracleTurn 42s linear infinite}
-  .art-oracle .oracle-glow{animation:breath 5.4s ease-in-out infinite alternate}
-  .art-oracle .oracle-star{animation:twinkle 4.2s ease-in-out infinite alternate}
-  .art-oracle .oracle-star:nth-of-type(2n){animation-delay:-2s}
-  @keyframes oracleTurn{to{transform:rotate(360deg)}}
-
-  .art-match3 img{position:absolute; height:auto; object-fit:contain}
-  .art-match3 .camp-host{
-    right:13%; top:4%; width:min(48%, 16rem); height:94%;
-    filter:drop-shadow(0 .55rem .9rem #041e19a8); animation:floatY 5s ease-in-out infinite alternate;
-  }
-  .art-match3 .camp-lantern{right:8%; bottom:23%; width:min(12%, 4.2rem); transform:rotate(7deg)}
-  .art-match3 .camp-plane{right:48%; top:15%; width:min(11%, 3.7rem); transform:rotate(-8deg)}
-
   .hub-foot{
     flex:none; display:flex; align-items:center; justify-content:space-between; gap:1rem;
     padding:.55rem .25rem 0; color:var(--ink-3); font-size:.68rem; letter-spacing:.04em;
@@ -287,8 +126,6 @@
 
   @media (max-aspect-ratio: 2.15/1){
     .portal-copy h2{font-size:clamp(1.55rem, 2.05vw, 2.4rem)}
-    .art-rain::before{background-image:repeating-linear-gradient(104deg, transparent 0 18px, rgba(183,218,255,.16) 19px, transparent 20px 38px)}
-    .art-synth .ring{width:18vw}
   }
   @media (min-width:1121px) and (max-width:1550px) {
     .portal-copy p{min-height:2.8em}
@@ -306,16 +143,13 @@
   @media (max-width: 560px){
     .hub{padding-left:.9rem; padding-right:.9rem; overflow:auto}
     .portals{grid-template-columns:1fr; grid-auto-rows:17rem}
-    .art-match3 .camp-host{right:10%; top:-4%; width:64%}
-    .art-match3 .camp-plane{right:59%; top:16%; width:15%}
-    .art-match3 .camp-lantern{bottom:35%; width:16%}
     .brand-text h1{margin:0; font-size:.95rem}
     .hub-clock span{display:none}
   }
 
   @media (prefers-reduced-motion: reduce){
-    .portal, .portal::before, .portal-go{transition:none; animation:none}
-    .portal-art *, .portal-art::before, .portal-art::after{animation:none !important}
+    .portal, .portal-cover, .portal-go{transition:none; animation:none}
+    .portal:hover .portal-cover{transform:none}
   }
 </style>
 <link rel="stylesheet" href="assets/play-ui.css">
@@ -350,66 +184,11 @@
     </div>
   </header>
 
-  <main class="portals" aria-label="九个玩法">
+  <main class="portals" aria-label="游园会玩法">
     <div class="portal-row portal-row--scenes">
       <a class="portal p-cosmos" href="cosmos.html" aria-label="进入观星台：此刻的太阳系">
-        <div class="portal-art art-cosmos" aria-hidden="true">
-          <svg class="art-svg" viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice">
-            <defs>
-              <radialGradient id="hubSunHalo" cx="50%" cy="50%" r="50%">
-                <stop offset="0" stop-color="#ffd590" stop-opacity=".85"/>
-                <stop offset=".28" stop-color="#ffad57" stop-opacity=".42"/>
-                <stop offset=".62" stop-color="#ff8d3c" stop-opacity=".12"/>
-                <stop offset="1" stop-color="#ff8d3c" stop-opacity="0"/>
-              </radialGradient>
-              <radialGradient id="hubSun" cx="36%" cy="32%" r="72%">
-                <stop offset="0" stop-color="#fff7d9"/>
-                <stop offset=".42" stop-color="#ffc56d"/>
-                <stop offset="1" stop-color="#ef6b2c"/>
-              </radialGradient>
-              <radialGradient id="hubEarth" cx="34%" cy="30%" r="74%">
-                <stop offset="0" stop-color="#d8f2ff"/>
-                <stop offset=".38" stop-color="#6ab7ff"/>
-                <stop offset=".82" stop-color="#2456a8"/>
-                <stop offset="1" stop-color="#0b1f44"/>
-              </radialGradient>
-              <radialGradient id="hubMars" cx="34%" cy="30%" r="74%">
-                <stop offset="0" stop-color="#ffdcc2"/>
-                <stop offset=".4" stop-color="#f28a62"/>
-                <stop offset=".9" stop-color="#8b3d31"/>
-                <stop offset="1" stop-color="#4e211d"/>
-              </radialGradient>
-              <radialGradient id="hubJupiter" cx="34%" cy="30%" r="74%">
-                <stop offset="0" stop-color="#fff1d2"/>
-                <stop offset=".42" stop-color="#ffb873"/>
-                <stop offset=".85" stop-color="#a9573c"/>
-                <stop offset="1" stop-color="#53291f"/>
-              </radialGradient>
-            </defs>
-            <g fill="#fff">
-              <circle class="tw" cx="58" cy="58" r="1.4" opacity=".7"/>
-              <circle class="tw" cx="118" cy="110" r="1" opacity=".45"/>
-              <circle class="tw" cx="180" cy="48" r="1.8" opacity=".6"/>
-              <circle class="tw" cx="420" cy="54" r="1.3" opacity=".7"/>
-              <circle class="tw" cx="538" cy="96" r="1.6" opacity=".5"/>
-              <circle class="tw" cx="492" cy="260" r="1.2" opacity=".55"/>
-              <circle class="tw" cx="88" cy="278" r="1.5" opacity=".5"/>
-              <circle class="tw" cx="382" cy="122" r="1" opacity=".5"/>
-              <circle class="tw" cx="330" cy="34" r=".9" opacity=".45"/>
-            </g>
-            <g fill="none" stroke="rgba(255,255,255,.14)" stroke-width="1">
-              <g transform="rotate(-22 280 190)"><ellipse cx="280" cy="190" rx="244" ry="82"/></g>
-              <g transform="rotate(17 280 190)"><ellipse cx="280" cy="190" rx="192" ry="112"/></g>
-              <g transform="rotate(-43 280 190)"><ellipse cx="280" cy="190" rx="146" ry="46"/></g>
-              <g transform="rotate(36 280 190)"><ellipse cx="280" cy="190" rx="284" ry="54" opacity=".6"/></g>
-            </g>
-            <circle class="sun-halo" cx="280" cy="190" r="104" fill="url(#hubSunHalo)"/>
-            <circle class="sun-core" cx="280" cy="190" r="25" fill="url(#hubSun)"/>
-            <g transform="rotate(-22 280 190)"><circle class="planet-drift" cx="520" cy="190" r="10" fill="url(#hubEarth)"/></g>
-            <g transform="rotate(17 280 190)"><circle class="planet-drift" cx="110" cy="190" r="12.5" fill="url(#hubJupiter)"/></g>
-            <g transform="rotate(-43 280 190)"><circle class="planet-drift" cx="404" cy="190" r="6.6" fill="url(#hubMars)"/></g>
-            <g transform="rotate(36 280 190)"><circle cx="280" cy="136" r="5" fill="#d9c0ff"/></g>
-          </svg>
+        <div class="portal-art" aria-hidden="true">
+          <img class="portal-cover" src="assets/cosmos-cover.webp" alt="" width="1280" height="640" draggable="false">
         </div>
         <div class="portal-copy">
           <h2>此刻的太阳系</h2>
@@ -419,24 +198,9 @@
           </span>
         </div>
       </a>
-      <a class="portal p-rain" href="rain.html" aria-label="进入听雨亭：雨夜收音机">
-        <div class="portal-art art-rain" aria-hidden="true">
-          <span class="bokeh b1"></span><span class="bokeh b2"></span><span class="bokeh b3"></span>
-          <span class="line l1"></span><span class="line l2"></span><span class="line l3"></span>
-        </div>
-        <div class="portal-copy">
-          <h2>雨夜收音机</h2>
-          <p>四种天气，四段会呼吸的声音。</p>
-          <span class="portal-go" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </span>
-        </div>
-      </a>
       <a class="portal p-synth" href="synth.html" aria-label="进入合奏厅：指尖星琴">
-        <div class="portal-art art-synth" aria-hidden="true">
-          <span class="puff a"></span><span class="puff b"></span>
-          <span class="bars"><i></i><i></i><i></i><i></i><i></i></span>
-          <span class="rings"><span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span><span class="core"></span></span>
+        <div class="portal-art" aria-hidden="true">
+          <img class="portal-cover" src="assets/synth-cover.webp" alt="" width="1280" height="640" draggable="false">
         </div>
         <div class="portal-copy">
           <h2>指尖星琴</h2>
@@ -447,65 +211,8 @@
         </div>
       </a>
       <a class="portal p-oracle" href="oracle.html" aria-label="进入解忧亭：月下签筒">
-        <div class="portal-art art-oracle" aria-hidden="true">
-          <svg class="art-svg" viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice">
-            <defs>
-              <radialGradient id="hubOracleHalo" cx="50%" cy="50%" r="50%">
-                <stop offset="0" stop-color="#ffbd72" stop-opacity=".3"/>
-                <stop offset=".55" stop-color="#ffbd72" stop-opacity=".08"/>
-                <stop offset="1" stop-color="#ffbd72" stop-opacity="0"/>
-              </radialGradient>
-              <linearGradient id="hubOracleStick" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stop-color="#9e6a3d"/>
-                <stop offset=".5" stop-color="#ffda9e"/>
-                <stop offset="1" stop-color="#a46e3e"/>
-              </linearGradient>
-              <radialGradient id="hubOracleHub" cx="35%" cy="30%" r="76%">
-                <stop offset="0" stop-color="#5b4032"/>
-                <stop offset=".56" stop-color="#2a1918"/>
-                <stop offset="1" stop-color="#0e090c"/>
-              </radialGradient>
-              <filter id="hubOracleWheelGlow" x="-30%" y="-30%" width="160%" height="160%">
-                <feGaussianBlur stdDeviation="11"/>
-              </filter>
-            </defs>
-            <g fill="#ffe5bc">
-              <circle class="oracle-star" cx="104" cy="126" r="1.6" opacity=".55"/>
-              <circle class="oracle-star" cx="532" cy="112" r="2" opacity=".55"/>
-              <circle class="oracle-star" cx="496" cy="272" r="1.6" opacity=".45"/>
-              <circle class="oracle-star" cx="112" cy="292" r="1.3" opacity=".4"/>
-              <circle class="oracle-star" cx="289" cy="112" r="1.2" opacity=".5"/>
-              <circle class="oracle-star" cx="505" cy="128" r="1.5" opacity=".5"/>
-            </g>
-            <g class="oracle-glow">
-              <circle cx="386" cy="208" r="145" fill="url(#hubOracleHalo)"/>
-            </g>
-            <g opacity=".86">
-              <g transform="rotate(-14 194 216)"><rect x="190" y="146" width="8" height="172" rx="4" fill="url(#hubOracleStick)"/></g>
-              <g transform="rotate(-3 220 216)"><rect x="216" y="130" width="8" height="188" rx="4" fill="url(#hubOracleStick)"/></g>
-              <g transform="rotate(10 246 216)"><rect x="242" y="151" width="8" height="167" rx="4" fill="url(#hubOracleStick)"/><path d="M246 183v22" stroke="#9f3d27" stroke-width="3" stroke-linecap="round" opacity=".7"/></g>
-            </g>
-            <g transform="translate(0 8)">
-              <g class="hub-wheel">
-                <path d="M386 200 L386.0 106.0 A94 94 0 0 1 433.0 118.6 Z" fill="#a64d38"/>
-                <path d="M386 200 L433.0 118.6 A94 94 0 0 1 467.4 153.0 Z" fill="#b27432"/>
-                <path d="M386 200 L467.4 153.0 A94 94 0 0 1 480.0 200.0 Z" fill="#847d3a"/>
-                <path d="M386 200 L480.0 200.0 A94 94 0 0 1 467.4 247.0 Z" fill="#4d8063"/>
-                <path d="M386 200 L467.4 247.0 A94 94 0 0 1 433.0 281.4 Z" fill="#3b7a86"/>
-                <path d="M386 200 L433.0 281.4 A94 94 0 0 1 386.0 294.0 Z" fill="#42649e"/>
-                <path d="M386 200 L386.0 294.0 A94 94 0 0 1 339.0 281.4 Z" fill="#6555a3"/>
-                <path d="M386 200 L339.0 281.4 A94 94 0 0 1 304.6 247.0 Z" fill="#8a4c8e"/>
-                <path d="M386 200 L304.6 247.0 A94 94 0 0 1 292.0 200.0 Z" fill="#a24d6b"/>
-                <path d="M386 200 L292.0 200.0 A94 94 0 0 1 304.6 153.0 Z" fill="#b55d43"/>
-                <path d="M386 200 L304.6 153.0 A94 94 0 0 1 339.0 118.6 Z" fill="#8c6c4b"/>
-                <path d="M386 200 L339.0 118.6 A94 94 0 0 1 386.0 106.0 Z" fill="#58735a"/>
-                <circle cx="386" cy="200" r="94" fill="none" stroke="rgba(255,226,176,.55)" stroke-width="2.2"/>
-                <circle cx="386" cy="200" r="27" fill="url(#hubOracleHub)" stroke="rgba(255,219,162,.52)" stroke-width="1.4"/>
-              </g>
-              <circle cx="386" cy="200" r="101" fill="none" stroke="rgba(255,215,158,.42)" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="1 11"/>
-              <path d="M386 94 L376 112 H396 Z" fill="#ffe1a7"/>
-            </g>
-          </svg>
+        <div class="portal-art" aria-hidden="true">
+          <img class="portal-cover" src="assets/oracle-cover.webp" alt="" width="1280" height="640" draggable="false">
         </div>
         <div class="portal-copy">
           <h2>月下签筒</h2>
@@ -516,10 +223,9 @@
         </div>
       </a>
       <a class="portal p-jigsaw" href="puzzle.html" aria-label="进入名画廊：拼图阁">
-        <div class="portal-art art-jigsaw" aria-hidden="true">
-          <img src="assets/paintings/qingming.jpg" alt="" loading="lazy" draggable="false">
+        <div class="portal-art" aria-hidden="true">
+          <img class="portal-cover" src="assets/puzzle-cover.webp" alt="" width="1280" height="640" draggable="false">
         </div>
-        <div class="portal-top"><span class="place">可双人合作</span></div>
         <div class="portal-copy">
           <h2>拼图阁</h2>
           <p>把世界名画，一片片拼回来。</p>
@@ -531,72 +237,9 @@
     </div>
     <div class="portal-row portal-row--games">
       <a class="portal p-hockey" href="hockey.html" aria-label="进入竞技场：星环冰球">
-        <div class="portal-art art-hockey" aria-hidden="true">
-          <svg class="art-svg" viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice">
-            <defs>
-              <radialGradient id="hubHockeyHalo" cx="50%" cy="50%" r="50%">
-                <stop offset="0" stop-color="#ffd276" stop-opacity=".28"/>
-                <stop offset="1" stop-color="#ffd276" stop-opacity="0"/>
-              </radialGradient>
-              <radialGradient id="hubHockeyPadL" cx="34%" cy="30%" r="76%">
-                <stop offset="0" stop-color="#f0fffb"/>
-                <stop offset=".34" stop-color="#8ff4e4"/>
-                <stop offset=".74" stop-color="#2b9ca4"/>
-                <stop offset="1" stop-color="#0b4350"/>
-              </radialGradient>
-              <radialGradient id="hubHockeyPadR" cx="34%" cy="30%" r="76%">
-                <stop offset="0" stop-color="#fff0e6"/>
-                <stop offset=".34" stop-color="#ffad91"/>
-                <stop offset=".74" stop-color="#d66e50"/>
-                <stop offset="1" stop-color="#682c24"/>
-              </radialGradient>
-              <radialGradient id="hubHockeyPuck" cx="34%" cy="30%" r="76%">
-                <stop offset="0" stop-color="#fff9e8"/>
-                <stop offset=".45" stop-color="#ffd780"/>
-                <stop offset="1" stop-color="#df8837"/>
-              </radialGradient>
-              <filter id="hubHockeyGlow" x="-80%" y="-80%" width="260%" height="260%">
-                <feGaussianBlur stdDeviation="12"/>
-              </filter>
-            </defs>
-            <g fill="#e8f7ff">
-              <circle class="hockey-star" cx="72" cy="122" r="1.6" opacity=".5"/>
-              <circle class="hockey-star" cx="145" cy="86" r="2.2" opacity=".55"/>
-              <circle class="hockey-star" cx="500" cy="98" r="1.8" opacity=".55"/>
-              <circle class="hockey-star" cx="543" cy="168" r="1.4" opacity=".45"/>
-              <circle class="hockey-star" cx="79" cy="273" r="1.7" opacity=".4"/>
-              <circle class="hockey-star" cx="527" cy="280" r="1.6" opacity=".45"/>
-              <circle class="hockey-star" cx="235" cy="142" r="1.2" opacity=".45"/>
-            </g>
-            <ellipse cx="300" cy="208" rx="260" ry="126" fill="none" stroke="rgba(183,239,250,.11)" stroke-width="1.2"/>
-            <ellipse cx="300" cy="208" rx="195" ry="92" fill="rgba(77,158,182,.07)" stroke="rgba(156,232,243,.16)" stroke-width="1.4"/>
-            <path d="M300 114V310" fill="none" stroke="rgba(198,236,247,.17)" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="2 12"/>
-            <ellipse class="hockey-ring" cx="300" cy="208" rx="84" ry="56" fill="none" stroke="rgba(184,236,247,.24)" stroke-width="1.4"/>
-            <path d="M300 132 A76 76 0 0 1 370 161" fill="none" stroke="rgba(122,242,221,.38)" stroke-width="2.2" stroke-linecap="round"/>
-            <path d="M230 255 A76 76 0 0 1 170 211" fill="none" stroke="rgba(255,155,123,.33)" stroke-width="2.2" stroke-linecap="round"/>
-            <ellipse cx="298" cy="224" rx="118" ry="48" fill="url(#hubHockeyHalo)"/>
-            <path d="M368 242 C 345 220 323 222 298 228" fill="none" stroke="rgba(255,203,116,.28)" stroke-width="20" stroke-linecap="round" filter="url(#hubHockeyGlow)"/>
-            <path d="M363 237 C 342 220 323 222 300 227" fill="none" stroke="rgba(255,227,170,.36)" stroke-width="4" stroke-linecap="round"/>
-            <g class="hockey-paddle-l">
-              <circle cx="188" cy="192" r="43" fill="rgba(113,238,220,.45)" filter="url(#hubHockeyGlow)"/>
-              <circle cx="188" cy="192" r="39" fill="url(#hubHockeyPadL)"/>
-              <circle cx="188" cy="192" r="25" fill="none" stroke="rgba(220,255,250,.28)" stroke-width="1.6"/>
-              <ellipse cx="177" cy="180" rx="7" ry="5" fill="rgba(255,255,255,.65)" transform="rotate(-30 177 180)"/>
-            </g>
-            <g class="hockey-paddle-r">
-              <circle cx="411" cy="177" r="43" fill="rgba(255,153,122,.4)" filter="url(#hubHockeyGlow)"/>
-              <circle cx="411" cy="177" r="39" fill="url(#hubHockeyPadR)"/>
-              <circle cx="411" cy="177" r="25" fill="none" stroke="rgba(255,235,223,.26)" stroke-width="1.6"/>
-              <ellipse cx="400" cy="165" rx="7" ry="5" fill="rgba(255,255,255,.6)" transform="rotate(-30 400 165)"/>
-            </g>
-            <g class="hockey-puck">
-              <circle cx="298" cy="228" r="28" fill="rgba(255,190,99,.42)" filter="url(#hubHockeyGlow)"/>
-              <circle cx="298" cy="228" r="17" fill="url(#hubHockeyPuck)"/>
-              <ellipse cx="292" cy="221" rx="5" ry="3.8" fill="rgba(255,255,255,.62)" transform="rotate(-30 292 221)"/>
-            </g>
-          </svg>
+        <div class="portal-art" aria-hidden="true">
+          <img class="portal-cover" src="assets/hockey-cover.webp" alt="" width="1280" height="640" draggable="false">
         </div>
-        <div class="portal-top"><span class="place">单人 / 双人</span></div>
         <div class="portal-copy">
           <h2>星环冰球</h2>
           <p>两只手指，一张会发光的球桌。</p>
@@ -606,12 +249,9 @@
         </div>
       </a>
       <a class="portal p-match3" href="match3.html" aria-label="进入同学补给站：单人和双人三消">
-        <div class="portal-art art-match3" aria-hidden="true">
-          <img class="camp-host" src="assets/match3-host.webp" alt="" width="640" height="640">
-          <img class="camp-lantern" src="assets/match3-tile-lantern.png" alt="" width="256" height="256">
-          <img class="camp-plane" src="assets/match3-tile-navigation.png" alt="" width="256" height="256">
+        <div class="portal-art" aria-hidden="true">
+          <img class="portal-cover" src="assets/match3-cover.webp" alt="" width="1280" height="640" draggable="false">
         </div>
-        <div class="portal-top"><span class="place">单人 / 双人</span></div>
         <div class="portal-copy">
           <h2>同学补给站</h2>
           <p>90 秒三消，单人刷分，双人连消送冰。</p>
@@ -622,9 +262,8 @@
       </a>
       <a class="portal p-gomoku" href="gomoku.html" aria-label="进入松间棋局：横屏五子棋">
         <div class="portal-art" aria-hidden="true">
-          <img class="gomoku-cover" src="assets/gomoku-cover.webp" alt="" width="1280" height="640">
+          <img class="portal-cover" src="assets/gomoku-cover.webp" alt="" width="1280" height="640" draggable="false">
         </div>
-        <div class="portal-top"><span class="place">单人 / 双人</span></div>
         <div class="portal-copy">
           <h2>松间棋局</h2>
           <p>一张横棋盘，两人对弈或挑战电脑。</p>
@@ -634,18 +273,9 @@
         </div>
       </a>
       <a class="portal p-kengwang" href="kengwang.html" aria-label="进入坑王争霸：月面星炮对决">
-        <div class="portal-art art-kengwang" aria-hidden="true">
-          <svg width="0" height="0" focusable="false">
-            <defs>
-              <!-- Clear the atlas matte using the same alpha curve as the game. -->
-              <filter id="pilot-alpha">
-                <feComponentTransfer><feFuncA type="linear" slope="2.277" intercept="-1.071"/></feComponentTransfer>
-              </filter>
-            </defs>
-          </svg>
-          <i class="pilot-blue"></i><i class="pilot-orange"></i>
+        <div class="portal-art" aria-hidden="true">
+          <img class="portal-cover" src="assets/kengwang-cover.webp" alt="" width="1280" height="640" draggable="false">
         </div>
-        <div class="portal-top"><span class="place">单人 / 双人</span></div>
         <div class="portal-copy">
           <h2>坑王争霸</h2>
           <p>后拉星炮，跃过陨坑。先赢两局就是坑王。</p>
@@ -656,7 +286,7 @@
       </a>
       <a class="portal p-pool" href="pool.html" data-touch-nav aria-label="进入台球室：黑八和随机残局">
         <div class="portal-art" aria-hidden="true">
-          <img class="pool-cover" src="assets/pool-cover.webp" alt="" width="1280" height="640">
+          <img class="portal-cover" src="assets/pool-cover.webp" alt="" width="1280" height="640" draggable="false">
         </div>
         <div class="portal-copy">
           <h2>台球室</h2>

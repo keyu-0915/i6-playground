@@ -132,11 +132,7 @@ body:not(.hub) :is(.topbar-tools, .gomoku-top-actions, .pk-tools) > .pill:enable
   pointer-events: none;
 }
 .hub .portal:active::after { box-shadow: inset 0 1px 1px #edfbff80; }
-.hub .portal-top { display: none; }
 .hub .portal-art { grid-area: 1 / 1 / -1 / 2; }
-.hub :is(.art-oracle, .art-hockey) .art-svg { translate: 0 -8%; }
-.hub .art-synth .rings { top: 43%; }
-.hub .art-match3 .camp-host { top: -3%; height: 85%; }
 .hub .portal-copy {
   position: relative;
   grid-column: 1;
