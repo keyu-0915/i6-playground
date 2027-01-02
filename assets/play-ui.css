@@ -137,7 +137,6 @@ body:not(.hub) :is(.topbar-tools, .gomoku-top-actions, .pk-tools) > .pill:enable
 .hub :is(.art-oracle, .art-hockey) .art-svg { translate: 0 -8%; }
 .hub .art-synth .rings { top: 43%; }
 .hub .art-match3 .camp-host { top: -3%; height: 85%; }
-.hub .art-gomoku img { top: 12%; }
 .hub .portal-copy {
   position: relative;
   grid-column: 1;

@@ -42,8 +42,8 @@
     flex:1; min-height:0; display:grid; gap:clamp(12px, 1vw, 24px);
     grid-template-rows:repeat(2, minmax(0,1fr));
   }
-  .portal-row{display:grid; min-height:0; grid-template-columns:repeat(4,minmax(0,1fr)); gap:inherit}
-  .portal-row--games{grid-template-columns:repeat(5,minmax(0,1fr)); --row-delay:45ms}
+  .portal-row{display:grid; min-height:0; grid-template-columns:repeat(5,minmax(0,1fr)); gap:inherit}
+  .portal-row--games{--row-delay:45ms}
   .portal-row .portal:nth-child(2){--card-delay:34ms}
   .portal-row .portal:nth-child(3){--card-delay:68ms}
   .portal-row .portal:nth-child(4){--card-delay:102ms}
@@ -89,13 +89,13 @@
     --card-bg:linear-gradient(90deg,#092921df,#08191b33), url("assets/match3-panorama.webp") center / cover;
   }
   .p-gomoku{
-    --accent:#d3e8a8;
-    --card-bg:radial-gradient(125% 105% at 75% 12%, #315644, #142b21 55%, #0a1915);
+    --accent:#e5d0a5;
+    --card-bg:linear-gradient(145deg, #242a1e, #151810 65%, #0d100d);
   }
-  .art-gomoku img{
-    position:absolute; width:min(58%, 29rem, 134cqh); right:12%; top:16%; height:auto;
-    border-radius:.52rem; transform:rotate(-8deg);
-    box-shadow:0 .9rem 2rem #07130eb5;
+  :is(.gomoku-cover,.pool-cover){width:100%; height:100%; object-fit:cover; object-position:60% 45%}
+  .p-pool{
+    --accent:#d6e5bd;
+    --card-bg:linear-gradient(130deg, #233d32, #0c201b 66%, #090f0e);
   }
   .p-kengwang{
     --accent:#b7ddff;
@@ -515,6 +515,19 @@
           </span>
         </div>
       </a>
+      <a class="portal p-jigsaw" href="puzzle.html" aria-label="进入名画廊：拼图阁">
+        <div class="portal-art art-jigsaw" aria-hidden="true">
+          <img src="assets/paintings/qingming.jpg" alt="" loading="lazy" draggable="false">
+        </div>
+        <div class="portal-top"><span class="place">可双人合作</span></div>
+        <div class="portal-copy">
+          <h2>拼图阁</h2>
+          <p>把世界名画，一片片拼回来。</p>
+          <span class="portal-go" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
     </div>
     <div class="portal-row portal-row--games">
       <a class="portal p-hockey" href="hockey.html" aria-label="进入竞技场：星环冰球">
@@ -608,26 +621,13 @@
         </div>
       </a>
       <a class="portal p-gomoku" href="gomoku.html" aria-label="进入松间棋局：横屏五子棋">
-        <div class="portal-art art-gomoku" aria-hidden="true">
-          <img src="assets/gomoku-card.jpg" alt="" width="1264" height="665">
+        <div class="portal-art" aria-hidden="true">
+          <img class="gomoku-cover" src="assets/gomoku-cover.webp" alt="" width="1280" height="640">
         </div>
         <div class="portal-top"><span class="place">单人 / 双人</span></div>
         <div class="portal-copy">
           <h2>松间棋局</h2>
           <p>一张横棋盘，两人对弈或挑战电脑。</p>
-          <span class="portal-go" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </span>
-        </div>
-      </a>
-      <a class="portal p-jigsaw" href="puzzle.html" aria-label="进入名画廊：拼图阁">
-        <div class="portal-art art-jigsaw" aria-hidden="true">
-          <img src="assets/paintings/qingming.jpg" alt="" loading="lazy" draggable="false">
-        </div>
-        <div class="portal-top"><span class="place">可双人合作</span></div>
-        <div class="portal-copy">
-          <h2>拼图阁</h2>
-          <p>把世界名画，一片片拼回来。</p>
           <span class="portal-go" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </span>
@@ -649,6 +649,18 @@
         <div class="portal-copy">
           <h2>坑王争霸</h2>
           <p>后拉星炮，跃过陨坑。先赢两局就是坑王。</p>
+          <span class="portal-go" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+      <a class="portal p-pool" href="pool.html" data-touch-nav aria-label="进入台球室：黑八和随机残局">
+        <div class="portal-art" aria-hidden="true">
+          <img class="pool-cover" src="assets/pool-cover.webp" alt="" width="1280" height="640">
+        </div>
+        <div class="portal-copy">
+          <h2>台球室</h2>
+          <p>双人黑八、挑战电脑和随机残局。</p>
           <span class="portal-go" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </span>

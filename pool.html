@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#141e19">
+  <title>台球室 · 驻车游园会</title>
+  <link rel="icon" type="image/webp" href="assets/pool-cover.webp">
+  <script src="assets/theme.js?v=2"></script>
+  <link rel="stylesheet" href="assets/base.css?v=ui-2">
+  <link rel="stylesheet" href="assets/play-ui.css?v=motion-1">
+  <link rel="stylesheet" href="assets/pool.css?v=1">
+  <script defer src="assets/common.js?v=ui-2"></script>
+  <script defer src="assets/play-motion.js?v=1"></script>
+  <script defer src="assets/pool-engine.js?v=1"></script>
+  <script defer src="assets/pool.js?v=1"></script>
+</head>
+<body class="pool" data-phase="aim">
+  <main class="pool-room">
+    <header class="pool-left-head">
+      <div class="topbar pool-brand">
+        <a class="pill" href="./" data-touch-nav aria-label="返回驻车游园会">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          <span>游园会</span>
+        </a>
+        <h1>台球室</h1>
+      </div>
+      <div class="pool-modes" data-play-segment role="group" aria-label="游戏模式">
+        <button type="button" data-pool-mode="solo" aria-pressed="false">单人</button>
+        <button type="button" data-pool-mode="duo" aria-pressed="true">双人</button>
+        <button type="button" data-pool-mode="practice" aria-pressed="false">随机残局</button>
+      </div>
+    </header>
+
+    <div class="topbar pool-right-head">
+      <div class="topbar-tools">
+        <button class="pill" id="poolHelp" type="button" aria-haspopup="dialog">玩法</button>
+        <button class="pill" id="poolRack" type="button">重新摆球</button>
+        <button class="pill" data-fs type="button" aria-label="进入全屏">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/></svg>
+          <span data-fs-label>全屏</span>
+        </button>
+      </div>
+    </div>
+
+    <section class="pool-seat pool-left-seat" data-pool-seat="0" data-active aria-label="主驾操作">
+      <p class="pool-seat-name" data-seat-name>主驾</p>
+      <p class="pool-score">
+        <span class="pool-group" data-ball-group>待分组</span>
+        <span class="tnum"><strong data-seat-count>0</strong><span data-seat-total> / 7</span></span>
+      </p>
+      <div class="pool-fine" role="group" aria-label="主驾微调瞄准">
+        <button type="button" data-angle-step="-1" aria-label="逆时针微调，按住持续旋转">↶</button>
+        <span>微调</span>
+        <button type="button" data-angle-step="1" aria-label="顺时针微调，按住持续旋转">↷</button>
+      </div>
+      <button class="pool-stroke" type="button" data-stroke="0" aria-label="向左拉杆">
+        <span class="pool-pull-arrow" aria-hidden="true">←</span><span data-stroke-label>向左拉杆</span>
+      </button>
+    </section>
+
+    <figure class="pool-table" aria-label="共用球桌">
+      <div class="pool-slot">
+        <canvas id="poolCanvas" class="pool-canvas" width="1584" height="834" role="img"
+          aria-label="六袋球桌。点桌面调整方向，从白球后拉并松手即可出杆。"></canvas>
+      </div>
+      <figcaption class="pool-status" id="poolStatus" role="status" aria-live="polite">主驾开球 · 点桌面瞄准</figcaption>
+    </figure>
+
+    <section class="pool-seat pool-right-seat" data-pool-seat="1" aria-label="副驾操作">
+      <p class="pool-seat-name" data-seat-name>副驾</p>
+      <p class="pool-score">
+        <span class="pool-group" data-ball-group>待分组</span>
+        <span class="tnum"><strong data-seat-count>0</strong><span data-seat-total> / 7</span></span>
+      </p>
+      <div class="pool-fine" role="group" aria-label="副驾微调瞄准">
+        <button type="button" data-angle-step="-1" aria-label="逆时针微调，按住持续旋转" disabled>↶</button>
+        <span>微调</span>
+        <button type="button" data-angle-step="1" aria-label="顺时针微调，按住持续旋转" disabled>↷</button>
+      </div>
+      <button class="pool-stroke" type="button" data-stroke="1" aria-label="向右拉杆" disabled>
+        <span class="pool-pull-arrow" aria-hidden="true">→</span><span data-stroke-label>向右拉杆</span>
+      </button>
+    </section>
+  </main>
+
+  <dialog class="pool-help" id="poolRules" aria-labelledby="poolRulesTitle">
+    <h2 id="poolRulesTitle">台球室玩法</h2>
+    <dl>
+      <dt>瞄准和出杆</dt>
+      <dd>点桌面选方向。按住白球往后拉，或者向座位一侧拉动拉杆区。拉得越远，出杆越重。回拉到起点可取消。</dd>
+      <dt>黑八</dt>
+      <dd>开球后第一次合法进袋确定全色和花色。打进己方球可继续，白球进袋、打空或先碰错球时，对方可摆放白球。清完己方球再打进黑八获胜。提前进黑八或进黑八时犯规判负，开球进黑八会重新摆回桌面。</dd>
+      <dt>随机残局</dt>
+      <dd>两杆内把目标球打进任一球袋。每次换残局都会重新摆球。</dd>
+    </dl>
+    <button class="pill" id="poolRulesClose" type="button">返回球桌</button>
+  </dialog>
+</body>
+</html>

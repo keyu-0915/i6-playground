@@ -1,0 +1,316 @@
+body.pool {
+  --pool-ink: #f5f3e8;
+  --pool-muted: #b8c6be;
+  --pool-gold: #eddaa9;
+  --pool-line: #e1eee429;
+  --pool-gutter: clamp(14px, 2.2vw, 54px);
+  --play-selection-fill: #435b4e;
+  --play-selection-ink: #f6f8ee;
+  color: var(--pool-ink);
+  background: radial-gradient(68% 105% at 49% 63%, #24382f, #17251f 58%, #131c19);
+  min-height: 0;
+  height: 100vh;
+  height: 100dvh;
+}
+
+.pool-room {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 51%) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: .55rem clamp(12px, 1.12vw, 34px);
+  height: 100%;
+  padding: max(.45rem, env(safe-area-inset-top)) max(var(--pool-gutter), env(safe-area-inset-right))
+    max(.62rem, env(safe-area-inset-bottom)) max(var(--pool-gutter), env(safe-area-inset-left));
+}
+
+.pool-left-head {
+  display: grid;
+  grid-column: 1;
+  grid-row: 1;
+  row-gap: .42rem;
+}
+
+.pool .topbar:is(.pool-brand, .pool-right-head) {
+  position: static;
+  inset: auto;
+  z-index: auto;
+  min-width: 0;
+  gap: .65rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.pool-brand { flex-wrap: nowrap; }
+.pool-brand h1 {
+  margin: 0;
+  white-space: nowrap;
+  font-size: clamp(1.15rem, 1.5vw, 2.1rem);
+  font-weight: 680;
+  letter-spacing: .045em;
+  line-height: 1.18;
+}
+
+.pool .topbar .pill {
+  min-height: max(44px, 2.1rem);
+  font-size: clamp(.78rem, .93vw, 1.05rem);
+  white-space: nowrap;
+}
+
+.pool-right-head {
+  grid-column: 3;
+  grid-row: 1;
+  align-self: start;
+  justify-content: flex-end;
+}
+.pool-right-head .topbar-tools { min-width: 0; }
+.pool-right-head .pill { padding-inline: clamp(.48rem, 1vw, .95rem); }
+
+.pool-modes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 24rem;
+  padding: .13rem;
+  border: 1px solid var(--pool-line);
+  border-radius: 100px;
+  background: #0a151099;
+}
+
+.pool-modes button {
+  min-width: 0;
+  min-height: max(44px, 2.15rem);
+  padding: 0 .18rem;
+  color: var(--pool-muted);
+  border: 0;
+  border-radius: 100px;
+  background: transparent;
+  font-size: clamp(.83rem, 1.05vw, 1.12rem);
+  white-space: nowrap;
+}
+.pool-modes button[aria-pressed="true"] {
+  background: var(--play-selection-fill);
+  color: var(--play-selection-ink);
+}
+
+.pool-table {
+  display: grid;
+  grid-column: 2;
+  grid-row: 1 / -1;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: .33rem;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+}
+
+.pool-slot {
+  display: grid;
+  container-type: size;
+  grid-template-rows: minmax(0, 1fr);
+  place-items: center;
+  min-height: 0;
+}
+
+.pool-canvas {
+  display: block;
+  inline-size: min(100cqw, 189.92cqh);
+  max-inline-size: 100%;
+  aspect-ratio: 1056 / 556;
+  border-radius: 4.1% / 7.8%;
+  box-shadow: 0 .7rem 1.8rem #07110cca;
+  touch-action: none;
+}
+.pool[data-phase="placing"] .pool-canvas { cursor: crosshair; }
+
+.pool-status {
+  min-height: 1.4em;
+  color: #e8eee5;
+  font-size: clamp(.79rem, 1.05vw, 1.1rem);
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: center;
+}
+.pool[data-phase="over"] .pool-status { color: var(--pool-gold); }
+
+.pool-seat {
+  display: grid;
+  grid-row: 2;
+  align-content: center;
+  gap: clamp(6px, .68vw, 15px);
+  min-width: 0;
+  min-height: 0;
+}
+.pool-left-seat { grid-column: 1; }
+.pool-right-seat { grid-column: 3; text-align: right; }
+
+.pool-seat-name {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  margin: 0;
+  color: var(--pool-muted);
+  font-size: clamp(1.14rem, 1.6vw, 1.65rem);
+  font-weight: 640;
+  white-space: nowrap;
+}
+.pool-seat-name::before {
+  content: "";
+  flex: none;
+  width: .41em;
+  height: .41em;
+  border-radius: 50%;
+  background: #a4b9ac6a;
+}
+.pool-seat[data-active] .pool-seat-name { color: var(--pool-ink); }
+.pool-seat[data-active] .pool-seat-name::before {
+  background: var(--pool-gold);
+  box-shadow: 0 0 .62rem #efdc9d55;
+}
+
+.pool-score {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .1rem .45rem;
+  margin: 0;
+  color: var(--pool-muted);
+  font-size: clamp(.86rem, 1.04vw, 1.12rem);
+}
+.pool-right-seat :is(.pool-seat-name, .pool-score) { justify-content: flex-end; }
+.pool-score strong {
+  color: var(--pool-ink);
+  font-size: 1.14em;
+  font-weight: 670;
+}
+.pool-group { white-space: nowrap; }
+.pool-group:is([data-group="solid"], [data-group="stripe"])::before {
+  content: "";
+  display: inline-block;
+  width: .69em;
+  height: .69em;
+  margin-inline-end: .34em;
+  border: 1px solid #eee2bc80;
+  border-radius: 50%;
+  background: #d8b76d;
+}
+.pool-group[data-group="stripe"]::before {
+  background: linear-gradient(#f0e6cb 30%, #ad7949 30% 69%, #f0e6cb 69%);
+}
+
+.pool-fine {
+  display: flex;
+  align-items: center;
+  gap: .16rem;
+  color: #cddbd2;
+  font-size: clamp(.76rem, .93vw, .98rem);
+}
+.pool-fine button {
+  flex: 1;
+  min-width: 44px;
+  min-height: max(44px, 2.15rem);
+  padding: 0;
+  color: var(--pool-ink);
+  border: 0;
+  border-radius: .55rem;
+  background: transparent;
+  font-size: clamp(1.13rem, 1.55vw, 1.58rem);
+  line-height: 1;
+  touch-action: manipulation;
+}
+.pool-fine button:disabled { color: #b3c4ba68; }
+.pool-fine button:enabled:active { background: #e6f5ec24; }
+
+.pool-stroke {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .36rem;
+  overflow: hidden;
+  min-height: max(44px, 2.8rem);
+  padding: .4rem .53rem;
+  border: 1px solid var(--pool-line);
+  border-radius: .65rem;
+  background: linear-gradient(165deg, #283a32, #202e28);
+  color: var(--pool-muted);
+  text-align: center;
+  font-size: clamp(.9rem, 1.19vw, 1.23rem);
+  line-height: 1.25;
+  white-space: nowrap;
+  touch-action: none;
+}
+.pool-stroke:enabled {
+  border-color: #c3dfc76a;
+  background: linear-gradient(165deg, #4b5e51, #33463d);
+  box-shadow: inset 0 1px #f0ffed29;
+  color: var(--pool-ink);
+  cursor: grab;
+}
+.pool-stroke:enabled[data-action] { cursor: pointer; }
+.pool-stroke[data-pulling] { cursor: grabbing; }
+.pool-stroke::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, #abd2ad7a, #f5dda095);
+  transform: scaleX(var(--pool-power, 0));
+  transform-origin: left;
+  pointer-events: none;
+}
+.pool-left-seat .pool-stroke::before { transform-origin: right; }
+.pool-right-seat .pool-stroke { flex-direction: row-reverse; }
+.pool-pull-arrow { color: var(--pool-gold); }
+.pool-stroke[data-action] .pool-pull-arrow { display: none; }
+
+.pool-help {
+  width: min(32rem, calc(100% - 2rem));
+  max-height: calc(100% - 1.3rem);
+  padding: clamp(.9rem, 2vw, 1.5rem);
+  border: 1px solid #e0eddf38;
+  border-radius: 1.15rem;
+  color: var(--pool-ink);
+  background: #202e27;
+  box-shadow: 0 .9rem 2.6rem #080d0aca;
+}
+.pool-help::backdrop { background: #080f0bbd; }
+.pool-help h2 { margin: 0 0 .55rem; font-size: 1.22rem; }
+.pool-help dl { margin: 0 0 .72rem; font-size: .82rem; }
+.pool-help dt { color: var(--pool-gold); font-weight: 640; margin-block: .5rem .11rem; }
+.pool-help dd { margin: 0; color: #e1eae1; line-height: 1.55; }
+.pool-help .pill { min-height: 44px; }
+
+@media (max-width: 920px), (max-aspect-ratio: 12/5) {
+  body.pool {
+    min-height: 100vh;
+    min-height: 100dvh;
+    height: auto;
+    overflow-y: auto;
+    overscroll-behavior-y: auto;
+  }
+  .pool-room {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto auto auto;
+    align-content: start;
+    height: auto;
+  }
+  .pool-left-head { display: contents; }
+  .pool-brand { grid-column: 1; grid-row: 1; }
+  .pool-right-head { grid-column: 2; grid-row: 1; }
+  .pool-modes { grid-column: 1 / -1; grid-row: 2; }
+  .pool-table { grid-column: 1 / -1; grid-row: 3; }
+  .pool-slot { container-type: normal; }
+  .pool-canvas { inline-size: min(100%, 800px); }
+  .pool-seat { grid-row: 4; }
+  .pool-right-seat { grid-column: 2; }
+}
+
+@media (max-width: 510px) {
+  .pool-room { row-gap: .56rem; }
+  .pool-brand { grid-column: 1 / -1; }
+  .pool-right-head { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; }
+  .pool-modes { grid-row: 3; }
+  .pool-table { grid-row: 4; }
+  .pool-seat { grid-row: 5; }
+}
