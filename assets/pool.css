@@ -1,13 +1,16 @@
 body.pool {
-  --pool-ink: #f5f3e8;
-  --pool-muted: #b8c6be;
-  --pool-gold: #eddaa9;
-  --pool-line: #e1eee429;
+  --pool-ink: #f7f1e5;
+  --pool-muted: #c4c6ba;
+  --pool-gold: #eed3a1;
+  --pool-line: #e9dbc933;
   --pool-gutter: clamp(14px, 2.2vw, 54px);
-  --play-selection-fill: #435b4e;
-  --play-selection-ink: #f6f8ee;
+  --play-selection-fill: #d9c298;
+  --play-selection-ink: #28241c;
   color: var(--pool-ink);
-  background: radial-gradient(68% 105% at 49% 63%, #24382f, #17251f 58%, #131c19);
+  background:
+    radial-gradient(32% 92% at 51% 38%, #56614a5e, transparent 94%),
+    radial-gradient(49% 70% at 55% 0%, #5c453131, transparent 100%),
+    linear-gradient(160deg, #1c2423, #151c19 48%, #101715);
   min-height: 0;
   height: 100vh;
   height: 100dvh;
@@ -15,11 +18,11 @@ body.pool {
 
 .pool-room {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 51%) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 51.5%) minmax(0, 1fr);
   grid-template-rows: auto minmax(0, 1fr);
   gap: .55rem clamp(12px, 1.12vw, 34px);
   height: 100%;
-  padding: max(.45rem, env(safe-area-inset-top)) max(var(--pool-gutter), env(safe-area-inset-right))
+  padding: max(.62rem, env(safe-area-inset-top)) max(var(--pool-gutter), env(safe-area-inset-right))
     max(.62rem, env(safe-area-inset-bottom)) max(var(--pool-gutter), env(safe-area-inset-left));
 }
 
@@ -66,17 +69,17 @@ body.pool {
 .pool-right-head .topbar-tools { min-width: 0; }
 .pool-right-head .pill { padding-inline: clamp(.48rem, 1vw, .95rem); }
 
-.pool-modes {
+.pool :is(.pool-modes, .pool-level, .pool-spin) {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   max-width: 24rem;
   padding: .13rem;
   border: 1px solid var(--pool-line);
   border-radius: 100px;
-  background: #0a151099;
+  background: #13161590;
 }
 
-.pool-modes button {
+.pool :is(.pool-modes, .pool-level, .pool-spin) button {
   min-width: 0;
   min-height: max(44px, 2.15rem);
   padding: 0 .18rem;
@@ -87,9 +90,28 @@ body.pool {
   font-size: clamp(.83rem, 1.05vw, 1.12rem);
   white-space: nowrap;
 }
-.pool-modes button[aria-pressed="true"] {
+.pool :is(.pool-modes, .pool-level, .pool-spin) button[aria-pressed="true"] {
   background: var(--play-selection-fill);
   color: var(--play-selection-ink);
+}
+.pool :is(.pool-level, .pool-spin) {
+  --play-selection-fill: #414c43;
+  --play-selection-ink: #f3ecd9;
+}
+.pool .pool-level {
+  max-width: 20rem;
+  border-color: #e9dbc924;
+}
+.pool .pool-level button { font-size: clamp(.78rem, .92vw, 1rem); }
+.pool .pool-spin {
+  width: 100%;
+  min-width: 0;
+  border-color: #e9dbc927;
+}
+.pool .pool-spin button { font-size: clamp(.77rem, .95vw, 1rem); }
+.pool .pool-spin button:disabled:not([aria-pressed="true"]) { color: #c4c6ba88; }
+.pool [data-play-segment][data-play-selection] > button:is([aria-pressed="true"], [aria-selected="true"]) {
+  background: transparent;
 }
 
 .pool-table {
@@ -113,11 +135,11 @@ body.pool {
 
 .pool-canvas {
   display: block;
-  inline-size: min(100cqw, 189.92cqh);
+  inline-size: min(100cqw, 187.719cqh);
   max-inline-size: 100%;
-  aspect-ratio: 1056 / 556;
+  aspect-ratio: 1070 / 570;
   border-radius: 4.1% / 7.8%;
-  box-shadow: 0 .7rem 1.8rem #07110cca;
+  box-shadow: 0 .9rem 2.15rem #070c09d8, 0 .22rem .55rem #080b0a91;
   touch-action: none;
 }
 .pool[data-phase="placing"] .pool-canvas { cursor: crosshair; }
@@ -136,7 +158,7 @@ body.pool {
   display: grid;
   grid-row: 2;
   align-content: center;
-  gap: clamp(6px, .68vw, 15px);
+  gap: clamp(5px, .58vw, 13px);
   min-width: 0;
   min-height: 0;
 }
@@ -197,28 +219,54 @@ body.pool {
   background: linear-gradient(#f0e6cb 30%, #ad7949 30% 69%, #f0e6cb 69%);
 }
 
-.pool-fine {
+.pool-ball-strip {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: .16rem;
-  color: #cddbd2;
-  font-size: clamp(.76rem, .93vw, .98rem);
+  gap: clamp(4px, .5vw, 10px);
+  min-height: 1.04rem;
+  padding-block: .12rem;
 }
-.pool-fine button {
-  flex: 1;
+.pool-right-seat .pool-ball-strip { justify-content: flex-end; }
+.pool-ball-chip {
+  display: inline-block;
+  flex: none;
+  width: clamp(.55rem, .73vw, .91rem);
+  aspect-ratio: 1;
+  border: 1px solid #f4e8ca47;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 27%, #fff7d98a, #fff0d017 35%, #070f1094 100%),
+    var(--ball-color, #58615b);
+  transition: opacity .2s ease, transform .2s ease;
+}
+.pool-ball-chip[data-stripe] {
+  background:
+    radial-gradient(circle at 32% 27%, #fff7d98a, #fff0d017 35%, #070f1094 100%),
+    linear-gradient(#efe4cb 29%, var(--ball-color) 30% 69%, #efe4cb 70%);
+}
+.pool-ball-chip[data-potted] { opacity: .24; transform: scale(.72); }
+
+.pool-controls {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(3px, .39vw, 9px);
+}
+.pool-nudge {
   min-width: 44px;
   min-height: max(44px, 2.15rem);
   padding: 0;
   color: var(--pool-ink);
-  border: 0;
+  border: 1px solid #ded2bd1f;
   border-radius: .55rem;
-  background: transparent;
+  background: #13161573;
   font-size: clamp(1.13rem, 1.55vw, 1.58rem);
   line-height: 1;
   touch-action: manipulation;
 }
-.pool-fine button:disabled { color: #b3c4ba68; }
-.pool-fine button:enabled:active { background: #e6f5ec24; }
+.pool-nudge:disabled { color: #b3c4ba68; }
+.pool-nudge:enabled:active { background: #efe4cd28; }
 
 .pool-stroke {
   position: relative;
@@ -228,11 +276,11 @@ body.pool {
   justify-content: center;
   gap: .36rem;
   overflow: hidden;
-  min-height: max(44px, 2.8rem);
+  min-height: max(48px, 2.85rem);
   padding: .4rem .53rem;
   border: 1px solid var(--pool-line);
   border-radius: .65rem;
-  background: linear-gradient(165deg, #283a32, #202e28);
+  background: linear-gradient(165deg, #303832, #242a26);
   color: var(--pool-muted);
   text-align: center;
   font-size: clamp(.9rem, 1.19vw, 1.23rem);
@@ -241,9 +289,9 @@ body.pool {
   touch-action: none;
 }
 .pool-stroke:enabled {
-  border-color: #c3dfc76a;
-  background: linear-gradient(165deg, #4b5e51, #33463d);
-  box-shadow: inset 0 1px #f0ffed29;
+  border-color: #dfc5936f;
+  background: linear-gradient(165deg, #534a38, #3e3a2e);
+  box-shadow: inset 0 1px #ffecd039, 0 .3rem .8rem #0d0b0755;
   color: var(--pool-ink);
   cursor: grab;
 }
@@ -254,7 +302,7 @@ body.pool {
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: linear-gradient(90deg, #abd2ad7a, #f5dda095);
+  background: linear-gradient(90deg, #b79b6d85, #f0cc858f);
   transform: scaleX(var(--pool-power, 0));
   transform-origin: left;
   pointer-events: none;
@@ -263,6 +311,22 @@ body.pool {
 .pool-right-seat .pool-stroke { flex-direction: row-reverse; }
 .pool-pull-arrow { color: var(--pool-gold); }
 .pool-stroke[data-action] .pool-pull-arrow { display: none; }
+.pool-stroke[data-hinted]::after {
+  content: "";
+  position: absolute;
+  right: var(--pool-hint-power);
+  bottom: .28rem;
+  width: 2px;
+  height: .42rem;
+  border-radius: 2px;
+  background: #efd5a1;
+  pointer-events: none;
+}
+.pool-hint {
+  justify-self: end;
+  min-height: 44px;
+  font-size: clamp(.82rem, 1vw, 1.05rem);
+}
 
 .pool-help {
   width: min(32rem, calc(100% - 2rem));
@@ -271,7 +335,7 @@ body.pool {
   border: 1px solid #e0eddf38;
   border-radius: 1.15rem;
   color: var(--pool-ink);
-  background: #202e27;
+  background: #252b25;
   box-shadow: 0 .9rem 2.6rem #080d0aca;
 }
 .pool-help::backdrop { background: #080f0bbd; }
@@ -281,7 +345,7 @@ body.pool {
 .pool-help dd { margin: 0; color: #e1eae1; line-height: 1.55; }
 .pool-help .pill { min-height: 44px; }
 
-@media (max-width: 920px), (max-aspect-ratio: 12/5) {
+@media (max-width: 1120px), (max-aspect-ratio: 12/5) {
   body.pool {
     min-height: 100vh;
     min-height: 100dvh;
@@ -298,7 +362,8 @@ body.pool {
   .pool-left-head { display: contents; }
   .pool-brand { grid-column: 1; grid-row: 1; }
   .pool-right-head { grid-column: 2; grid-row: 1; }
-  .pool-modes { grid-column: 1 / -1; grid-row: 2; }
+  .pool-modes { grid-column: 1; grid-row: 2; }
+  .pool-level { grid-column: 2; grid-row: 2; }
   .pool-table { grid-column: 1 / -1; grid-row: 3; }
   .pool-slot { container-type: normal; }
   .pool-canvas { inline-size: min(100%, 800px); }
@@ -310,7 +375,15 @@ body.pool {
   .pool-room { row-gap: .56rem; }
   .pool-brand { grid-column: 1 / -1; }
   .pool-right-head { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; }
-  .pool-modes { grid-row: 3; }
-  .pool-table { grid-row: 4; }
-  .pool-seat { grid-row: 5; }
+  .pool-modes { grid-column: 1 / -1; grid-row: 3; }
+  .pool-level { grid-column: 1 / -1; grid-row: 4; }
+  .pool-table { grid-row: 5; }
+  .pool-seat { grid-row: 6; }
+  .pool-controls { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .pool-spin { grid-column: 1 / -1; grid-row: 1; }
+  .pool-nudge { grid-row: 2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pool-ball-chip { transition: none; }
 }

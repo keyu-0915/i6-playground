@@ -84,6 +84,8 @@ $checks = @(
   "assets/gomoku.js",
   "assets/pool.css",
   "assets/pool-engine.js",
+  "assets/pool-render.js",
+  "assets/pool-audio.js",
   "assets/pool.js",
   "assets/pool-cover.webp",
   "assets/cosmos-cover.webp",
