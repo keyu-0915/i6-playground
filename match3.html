@@ -11,7 +11,8 @@
   <link rel="stylesheet" href="assets/base.css?v=ui-2">
   <link rel="stylesheet" href="assets/match3-mascot-motion.css">
   <link rel="stylesheet" href="assets/match3.css?v=ui-2">
-<link rel="stylesheet" href="assets/play-ui.css">
+<link rel="stylesheet" href="assets/play-ui.css?v=motion-1">
+<script src="assets/play-motion.js?v=1" defer></script>
 </head>
 <body class="match3" data-phase="loading" data-mode="duo">
   <header class="topbar">
@@ -51,7 +52,7 @@
       </button>
       <div class="match3-controls">
         <p id="roundResult" class="match3-result" role="status"></p>
-        <div class="match3-modes" id="match3Modes" role="group" aria-label="游玩模式">
+        <div class="match3-modes" id="match3Modes" data-play-segment role="group" aria-label="游玩模式">
           <button type="button" data-game-mode="duo" aria-pressed="true">双人对战</button>
           <button type="button" data-game-mode="solo" aria-pressed="false">单人挑战</button>
         </div>
@@ -62,7 +63,7 @@
 
     <section class="match3-player match3-player--left" data-player="left" aria-labelledby="leftTitle">
       <header class="match3-player-head">
-        <h2 id="leftTitle">玩家一</h2>
+        <h2 id="leftTitle" data-play-value>玩家一</h2>
         <span class="match3-best" id="match3Best" hidden>最高 <b id="match3BestScore">0</b></span>
         <output class="match3-score tnum" aria-label="玩家一分数">0</output>
       </header>
@@ -70,7 +71,7 @@
       <p class="match3-feedback" role="status"></p>
     </section>
 
-    <section class="match3-player match3-player--right" data-player="right" aria-labelledby="rightTitle">
+    <section class="match3-player match3-player--right" data-player="right" data-play-reveal aria-labelledby="rightTitle">
       <header class="match3-player-head">
         <h2 id="rightTitle">玩家二</h2>
         <output class="match3-score tnum" aria-label="玩家二分数">0</output>

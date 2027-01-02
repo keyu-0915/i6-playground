@@ -71,201 +71,149 @@ html[data-theme="light"] body.puzzle {
 /* ---------- 拼图桌 ---------- */
 
 .game-view {
-  --pz-tray-height: 7rem;
   position: absolute;
   inset: 0;
   display: grid;
-  grid-template-columns: 16rem minmax(0, 1fr) 16rem;
-  grid-template-rows: minmax(0, 1fr) var(--pz-tray-height);
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, 1fr) clamp(3.5rem, 16dvh, 7rem);
   grid-template-areas:
-    "archive board tools"
-    "tray tray tray";
+    "context tools"
+    "board board"
+    "tray tray";
   align-items: center;
-  gap: 0.55rem 1rem;
-  padding: 4.55rem 1.2rem 0.55rem;
+  gap: .55rem 1rem;
+  padding: max(4.55rem, calc(3.75rem + env(safe-area-inset-top))) 1.2rem .55rem;
   pointer-events: none;
 }
 
-.archive-panel {
-  grid-area: archive;
-  align-self: center;
+.puzzle-context {
+  grid-area: context;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem 1.05rem;
   min-width: 0;
-  pointer-events: none;
 }
 
-.archive-panel .eyebrow {
-  margin: 0 0 0.75rem;
-  color: var(--pz-gold);
-}
+.archive-panel { min-width: 0; }
 
 .archive-panel h1 {
   margin: 0;
-  font-size: 1.85rem;
-  font-weight: 500;
+  font-size: clamp(1.12rem, 1.57vw, 2rem);
+  font-weight: 620;
   line-height: 1.14;
-  letter-spacing: 0.04em;
   color: var(--pz-ink);
-  text-wrap: balance;
 }
 
-.art-part {
-  margin: 0.45rem 0 0;
+.art-byline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .12rem .55rem;
+  margin: .24rem 0 0;
   color: var(--pz-gold);
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
+  font-size: .68rem;
+  line-height: 1.3;
 }
 
-.art-artist {
-  margin: 0.8rem 0 0;
+.puzzle-stats {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
   color: var(--pz-muted);
-  font-size: 0.82rem;
-  letter-spacing: 0.04em;
+  font-size: .82rem;
+  white-space: nowrap;
 }
 
-.art-artist .dot {
-  margin: 0 0.4em;
-  opacity: 0.5;
-}
-
-.art-caption {
-  margin: 1.15rem 0 0;
+.puzzle-stats strong {
   color: var(--pz-ink);
-  font-size: 0.92rem;
-  line-height: 1.75;
-  opacity: 0.88;
+  font-size: 1rem;
+  font-weight: 600;
 }
 
-.art-credit {
-  margin: 1.25rem 0 0;
-  padding-top: 0.8rem;
-  border-top: 1px solid var(--pz-line);
-  color: var(--pz-faint);
-  font-size: 0.63rem;
-  line-height: 1.65;
-  letter-spacing: 0.02em;
-}
-
-.tool-panel {
+.puzzle-toolbar {
   grid-area: tools;
-  align-self: center;
+  justify-self: end;
   display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  min-width: 0;
-  pointer-events: auto;
-}
-
-.progress-box,
-.time-box {
-  padding: 0.85rem 1rem;
+  align-items: center;
+  gap: .1rem;
+  padding: .12rem .18rem;
   border: 1px solid var(--pz-line);
-  border-radius: 0.95rem;
+  border-radius: 1.02rem;
   background: var(--pz-panel);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
-}
-
-.progress-box .eyebrow,
-.time-box .eyebrow {
-  display: block;
-  margin-bottom: 0.35rem;
-  color: var(--pz-faint);
-  font-size: 0.57rem;
-}
-
-.progress-num {
-  display: flex;
-  align-items: baseline;
-  gap: 0.35rem;
-  color: var(--pz-muted);
-  font-size: 0.8rem;
-}
-
-.progress-num strong {
-  color: var(--pz-ink);
-  font-size: 1.85rem;
-  font-weight: 300;
-  line-height: 1;
-}
-
-.progress-bar {
-  height: 0.18rem;
-  margin-top: 0.65rem;
-  overflow: hidden;
-  border-radius: 99px;
-  background: var(--pz-line);
-}
-
-.progress-bar i {
-  display: block;
-  width: 0%;
-  height: 100%;
-  border-radius: inherit;
-  background: linear-gradient(90deg, #c8944e, #f3d79c);
-  transition: width 0.35s var(--ease);
-}
-
-html[data-theme="light"] .progress-bar i {
-  background: linear-gradient(90deg, #a06b2c, #d7ab6a);
-}
-
-.time-box strong {
-  display: block;
-  font-size: 1.55rem;
-  font-weight: 300;
-  line-height: 1.1;
-  letter-spacing: 0.04em;
-  color: var(--pz-ink);
-}
-
-.tool-actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.45rem;
+  pointer-events: auto;
+  position: relative;
+  z-index: 2;
 }
 
 .tool-btn {
   appearance: none;
-  min-height: 2.55rem;
-  padding: 0.45rem 0.5rem;
-  border: 1px solid var(--pz-line);
-  border-radius: 0.75rem;
-  background: var(--pz-btn);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--touch-min);
+  min-height: max(var(--touch-min), 2.24rem);
+  padding: 0 .66rem;
+  border: 0;
+  border-radius: .72rem;
+  background: transparent;
   color: var(--pz-ink);
   font: inherit;
-  font-size: 0.78rem;
+  font-size: .79rem;
   line-height: 1.2;
   cursor: pointer;
-  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+  white-space: nowrap;
+  touch-action: manipulation;
+  transition: background-color .16s, transform .14s;
 }
 
-.tool-btn:hover {
-  background: var(--pz-btn-hover);
-  border-color: var(--pz-gold);
+.tool-btn:hover, .tool-btn[aria-expanded="true"] { background: var(--pz-btn-hover); }
+.tool-btn:active { transform: scale(.975); }
+
+.puzzle-more {
+  position: relative;
+  margin-inline-start: .2rem;
+  padding-inline-start: .16rem;
+  border-inline-start: 1px solid var(--pz-line);
 }
 
-.tool-btn:active {
-  transform: scale(0.97);
+.puzzle-more summary { list-style: none; }
+.puzzle-more summary::-webkit-details-marker { display: none; }
+
+.puzzle-more-menu {
+  position: absolute;
+  inset: calc(100% + .28rem) 0 auto auto;
+  display: grid;
+  gap: .06rem;
+  padding: .2rem;
+  min-width: 6.1rem;
+  border: 1px solid var(--pz-line);
+  border-radius: .8rem;
+  background: #282b2e;
+  box-shadow: 0 .36rem 1rem #0006;
 }
 
-.tool-btn.quiet {
-  grid-column: 1 / -1;
-  background: transparent;
-  color: var(--pz-muted);
+.puzzle-more:not([open]) .puzzle-more-menu { display: none; }
+.puzzle-more[open] .puzzle-more-menu { animation: pz-tools-enter .16s ease-out both; }
+.puzzle-more-menu .tool-btn { justify-content: flex-start; }
+
+@keyframes pz-tools-enter {
+  from { opacity: 0; transform: translateY(-.18rem); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-.tool-tip {
-  margin: 0.1rem 0 0;
-  color: var(--pz-faint);
-  font-size: 0.62rem;
-  line-height: 1.65;
+.board-space {
+  grid-area: board;
+  align-self: stretch;
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  container-type: size;
 }
 
 .board-slot {
-  grid-area: board;
-  align-self: center;
-  justify-self: center;
   width: 100%;
+  width: min(100cqw, 400cqh);
   aspect-ratio: 4 / 1;
   pointer-events: none;
 }
@@ -891,116 +839,11 @@ html[data-theme="light"] .complete-overlay {
   font-size: 0.78rem;
 }
 
-/* ---------- 16:9 / 窄屏：把信息栏收成上下两条 ---------- */
+/* ---------- 16:9 / 窄屏 ---------- */
 
 @media (max-aspect-ratio: 2.15/1), (max-width: 1000px) {
   .puzzle-hint {
     display: none;
-  }
-
-  .game-view {
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-rows: auto minmax(0, 1fr) var(--pz-tray-height);
-    grid-template-areas:
-      "archive tools"
-      "board board"
-      "tray tray";
-    align-items: stretch;
-    gap: 0.45rem 0.8rem;
-    padding: 4.15rem 1rem 0.5rem;
-  }
-
-  .archive-panel {
-    align-self: end;
-    display: flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 0.15rem 0.7rem;
-    overflow: hidden;
-  }
-
-  .archive-panel .eyebrow,
-  .archive-panel .art-caption,
-  .archive-panel .art-credit {
-    display: none;
-  }
-
-  .archive-panel h1 {
-    font-size: 1.05rem;
-    white-space: nowrap;
-  }
-
-  .art-part {
-    margin: 0;
-    font-size: 0.62rem;
-    white-space: nowrap;
-  }
-
-  .art-artist {
-    margin: 0;
-    font-size: 0.62rem;
-    white-space: nowrap;
-  }
-
-  .tool-panel {
-    align-self: end;
-    flex-direction: row;
-    align-items: center;
-    gap: 0.35rem;
-  }
-
-  .progress-box,
-  .time-box {
-    padding: 0.38rem 0.65rem;
-    border-radius: 0.7rem;
-  }
-
-  .progress-box .eyebrow,
-  .time-box .eyebrow {
-    display: none;
-  }
-
-  .progress-num {
-    font-size: 0.65rem;
-  }
-
-  .progress-num strong {
-    font-size: 1.1rem;
-  }
-
-  .progress-bar {
-    margin-top: 0.28rem;
-    width: 4rem;
-  }
-
-  .time-box strong {
-    font-size: 0.95rem;
-  }
-
-  .tool-actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: 0.3rem;
-  }
-
-  .tool-btn {
-    min-height: 2.1rem;
-    padding: 0.3rem 0.6rem;
-    font-size: 0.64rem;
-    border-radius: 0.6rem;
-  }
-
-  .tool-btn.quiet {
-    grid-column: auto;
-  }
-
-  .tool-tip {
-    display: none;
-  }
-
-  .board-slot {
-    align-self: center;
   }
 
   .tray-label {
@@ -1027,10 +870,6 @@ html[data-theme="light"] .complete-overlay {
 }
 
 @media (max-height: 560px) {
-  .game-view {
-    --pz-tray-height: 5.4rem;
-  }
-
   .puzzle .topbar {
     padding-top: 0.65rem;
     padding-bottom: 0.55rem;
@@ -1087,36 +926,6 @@ html[data-theme="light"] .complete-overlay {
   }
 }
 
-@media (max-height: 560px) and (min-aspect-ratio: 3/1) and (min-width: 1001px) {
-  .tool-panel {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: .42rem;
-  }
-
-  .progress-box,
-  .time-box {
-    padding: .45rem .55rem;
-  }
-
-  .progress-num strong,
-  .time-box strong {
-    font-size: 1.24rem;
-  }
-
-  .progress-bar { margin-top: .38rem; }
-
-  .tool-actions {
-    grid-column: 1 / -1;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: .34rem;
-  }
-
-  .tool-btn { min-height: max(44px, 2.55rem); }
-  .tool-btn.quiet { grid-column: auto; }
-  .tool-tip { display: none; }
-}
-
 @media (max-width: 720px) {
   .menu-overlay {
     align-items: flex-start;
@@ -1143,30 +952,17 @@ html[data-theme="light"] .complete-overlay {
   .game-view {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
-      "archive"
+      "context"
+      "tools"
       "board"
       "tray";
-    grid-template-rows: auto minmax(0, 1fr) 5.4rem;
+    grid-template-rows: auto auto minmax(0, 1fr) clamp(3.5rem, 16dvh, 5.4rem);
+    gap: .36rem;
+    padding-inline: .8rem;
   }
 
-  .tool-panel {
-    position: fixed;
-    top: 3.9rem;
-    right: 0.7rem;
-    z-index: 42;
-    flex-direction: column;
-    align-items: flex-end;
-    pointer-events: auto;
-  }
-
-  .tool-panel .progress-box,
-  .tool-panel .time-box {
-    display: none;
-  }
-
-  .tool-actions {
-    max-width: 12rem;
-  }
+  .puzzle-toolbar { justify-self: start; }
+  .puzzle-toolbar .tool-btn { padding-inline: .48rem; }
 }
 
 /* 竖屏手机：直接请用户横过来，避免把宽幅拼图挤成一条线 */
@@ -1185,6 +981,7 @@ html[data-theme="light"] .complete-overlay {
   .btn-line {
     transition: none;
   }
+  .puzzle-more[open] .puzzle-more-menu { animation: none; }
 }
 
 .menu-art {
@@ -1213,7 +1010,6 @@ html[data-theme="light"] .complete-overlay {
   box-shadow:inset 0 0 0 1px #e9ad6742;
 }
 .puzzle .diff-btn,.puzzle .tool-btn { min-height:var(--touch-min); }
-.progress-bar i { transition:width .28s var(--ease); }
 .puzzle .overlay:not([hidden]) :is(.menu-shell,.peek-figure,.complete-shell) {
   animation:pp-enter .26s var(--ease) both;
 }

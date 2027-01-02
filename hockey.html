@@ -10,7 +10,8 @@
 <script src="assets/theme.js"></script>
 <link rel="stylesheet" href="assets/base.css?v=ui-2">
 <link rel="stylesheet" href="assets/hockey.css?v=ui-2">
-<link rel="stylesheet" href="assets/play-ui.css">
+<link rel="stylesheet" href="assets/play-ui.css?v=motion-1">
+<script src="assets/play-motion.js?v=1" defer></script>
 </head>
 <body class="hockey grain" data-phase="menu" data-layout="wide">
   <canvas id="rinkCanvas" role="img" aria-label="星环冰球：一张发光的宽屏空气球桌"></canvas>
@@ -67,7 +68,7 @@
           </div>
         </div>
         <div class="menu-play">
-          <div class="mode-row" role="group" aria-label="选择对战模式">
+          <div class="mode-row" data-play-cards role="group" aria-label="选择对战模式">
             <button class="mode-card is-selected" type="button" data-mode="duo" aria-pressed="true">
               <span class="mode-icon duo" aria-hidden="true"><i></i><i></i></span>
               <span class="mode-copy"><b>双人对战</b><small>左右各一只手，轮番开球</small></span>
@@ -77,7 +78,7 @@
               <span class="mode-copy"><b>单人挑战</b><small>对阵星环守门员</small></span>
             </button>
           </div>
-          <div class="level-row" id="levelRow" hidden>
+          <div class="level-row" id="levelRow" data-play-segment data-play-reveal hidden>
             <span class="level-label">守门员</span>
             <button class="level-chip" type="button" data-level="easy" aria-pressed="false">休闲</button>
             <button class="level-chip is-on" type="button" data-level="normal" aria-pressed="true">标准</button>

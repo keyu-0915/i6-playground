@@ -10,7 +10,8 @@
 <script src="assets/theme.js"></script>
 <link rel="stylesheet" href="assets/base.css?v=ui-2">
 <link rel="stylesheet" href="assets/cosmos.css?v=ui-2">
-<link rel="stylesheet" href="assets/play-ui.css">
+<link rel="stylesheet" href="assets/play-ui.css?v=motion-1">
+<script src="assets/play-motion.js?v=1" defer></script>
 </head>
 <body class="cosmos grain">
   <canvas id="starfield" aria-hidden="true"></canvas>
@@ -118,7 +119,7 @@
           <strong id="simDate" class="tnum">—</strong>
           <span id="simWeek" class="tnum">—</span>
         </div>
-        <div class="speed-group" role="group" aria-label="时间流速">
+        <div class="speed-group" data-play-segment role="group" aria-label="时间流速">
           <button class="rate" type="button" data-rate="0">暂停</button>
           <button class="rate" type="button" data-rate="1">1天/秒</button>
           <button class="rate" type="button" data-rate="30">30天/秒</button>
@@ -136,7 +137,7 @@
         <span class="tnum" id="bodyIndex">03 / 10</span>
       </div>
       <div class="body-heading">
-        <h1 id="bodyName">地球</h1>
+        <h1 id="bodyName" data-play-value>地球</h1>
         <div class="body-en">
           <span id="bodyEn">EARTH</span>
           <span class="tag" id="bodyTag">行星</span>
@@ -153,7 +154,7 @@
           <span>模拟时刻日心距</span>
           <strong class="tnum" id="liveDistValue">—</strong>
         </div>
-        <nav class="body-nav" id="bodyNav" aria-label="选择天体"></nav>
+        <nav class="body-nav" id="bodyNav" data-play-segment aria-label="选择天体"></nav>
         <p class="panel-note">轨道按简化要素推算 · 大小与距离经艺术化压缩</p>
       </div>
     </aside>

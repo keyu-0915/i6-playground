@@ -9,8 +9,9 @@
 <title>拼图阁 · 驻车游园会</title>
 <script src="assets/theme.js"></script>
 <link rel="stylesheet" href="assets/base.css?v=ui-2">
-<link rel="stylesheet" href="assets/puzzle.css?v=ui-3">
-<link rel="stylesheet" href="assets/play-ui.css">
+<link rel="stylesheet" href="assets/puzzle.css?v=ui-4">
+<link rel="stylesheet" href="assets/play-ui.css?v=motion-1">
+<script src="assets/play-motion.js?v=1" defer></script>
 </head>
 <body class="puzzle grain">
 <canvas id="puzzleCanvas" aria-hidden="true"></canvas>
@@ -40,40 +41,42 @@
 
 <main class="puzzle-main">
   <!-- ================= 拼图中 ================= -->
-  <section class="game-view" id="gameView" hidden aria-label="拼图桌">
-    <aside class="archive-panel" id="archivePanel">
-      <p class="eyebrow">THE PAINTING · 名画档案</p>
-      <h1 id="artTitle">清明上河图</h1>
-      <p class="art-part" id="artPart">虹桥段 · 宽幅局部</p>
-      <p class="art-artist"><span id="artArtist">张择端</span><span class="dot">·</span><span id="artEra">北宋</span></p>
-      <p class="art-caption" id="artCaption">汴河上的桥与船，一整个宋代的下午。</p>
-      <p class="art-credit" id="artCredit"></p>
-    </aside>
-
-    <div class="board-slot" id="boardSlot" aria-hidden="true"></div>
-
-    <aside class="tool-panel" id="toolPanel">
-      <div class="progress-box">
-        <span class="eyebrow">已归位</span>
-        <div class="progress-num"><strong id="progressValue" class="tnum">0</strong><span>/ <span id="progressTotal" class="tnum">72</span></span></div>
-        <div class="progress-bar"><i id="progressBar"></i></div>
+  <section class="game-view" id="gameView" hidden aria-label="拼图桌" aria-describedby="puzzlePlayHelp">
+    <div class="puzzle-context">
+      <div class="archive-panel" id="archivePanel">
+        <h1 id="artTitle">清明上河图</h1>
+        <p class="art-byline">
+          <span id="artPart">虹桥段 · 宽幅局部</span>
+          <span><span id="artArtist">张择端</span> · <span id="artEra">北宋</span></span>
+        </p>
+        <p class="sr-only" id="artCaption">汴河上的桥与船，一整个宋代的下午。</p>
+        <p class="sr-only" id="artCredit"></p>
       </div>
-      <div class="time-box">
-        <span class="eyebrow">用时</span>
-        <strong id="timeValue" class="tnum">00:00</strong>
+      <div class="puzzle-stats tnum" role="group" aria-label="拼图进度与用时">
+        <span><span class="sr-only">已归位</span><strong id="progressValue">0</strong> / <span id="progressTotal">72</span></span>
+        <span><span class="sr-only">用时</span><strong id="timeValue">00:00</strong></span>
       </div>
-      <div class="tool-actions">
-        <button class="tool-btn" id="peekBtn" type="button">看原图</button>
-        <button class="tool-btn" id="hintBtn" type="button">提示</button>
-        <button class="tool-btn" id="tidyBtn" type="button">整理散片</button>
-        <button class="tool-btn" id="restartBtn" type="button">重新开始</button>
-        <button class="tool-btn quiet" id="toMenuBtn" type="button">回拼图阁</button>
-      </div>
-      <p class="tool-tip">拖到正确位置附近会自动吸附；放错会弹回散片区，不扣分。</p>
-    </aside>
+    </div>
 
+    <div class="puzzle-toolbar" role="group" aria-label="拼图操作">
+      <button class="tool-btn" id="peekBtn" type="button" aria-controls="peekOverlay" aria-expanded="false">看原图</button>
+      <button class="tool-btn" id="hintBtn" type="button">提示</button>
+      <button class="tool-btn" id="tidyBtn" type="button">整理散片</button>
+      <details class="puzzle-more" id="toolMore">
+        <summary class="tool-btn" id="toolSummary">更多</summary>
+        <div class="puzzle-more-menu">
+          <button class="tool-btn" id="restartBtn" type="button">重新开始</button>
+          <button class="tool-btn" id="toMenuBtn" type="button">回拼图阁</button>
+        </div>
+      </details>
+    </div>
+
+    <div class="board-space" aria-hidden="true">
+      <div class="board-slot" id="boardSlot"></div>
+    </div>
     <div class="tray-slot" id="traySlot" aria-hidden="true"></div>
     <p class="tray-label" id="trayLabel" aria-hidden="true">散片区 · 等待归位</p>
+    <p class="sr-only" id="puzzlePlayHelp">拖到正确位置附近会自动吸附。放错会弹回散片区。</p>
   </section>
 
   <!-- ================= 图库菜单 ================= -->
@@ -101,9 +104,9 @@
       <div class="menu-play">
         <div class="menu-row">
           <span class="menu-label">片数</span>
-          <div class="diff-row" id="diffRow" role="group" aria-label="选择片数"></div>
+          <div class="diff-row" id="diffRow" role="group" aria-label="选择片数" data-play-segment></div>
         </div>
-        <div class="gallery" id="gallery" role="group" aria-label="选择名画"></div>
+        <div class="gallery" id="gallery" role="group" aria-label="选择名画" data-play-cards></div>
         <div class="menu-foot">
           <p class="selected-info" id="selectedInfo" aria-live="polite">—</p>
           <button class="btn-primary" id="startBtn" type="button">
@@ -170,6 +173,6 @@
 
 <script src="assets/common.js?v=ui-2"></script>
 <script src="assets/puzzle-data.js"></script>
-<script src="assets/puzzle.js?v=ui-1"></script>
+<script src="assets/puzzle.js?v=ui-2"></script>
 </body>
 </html>

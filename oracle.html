@@ -10,7 +10,8 @@
 <script src="assets/theme.js"></script>
 <link rel="stylesheet" href="assets/base.css?v=ui-2">
 <link rel="stylesheet" href="assets/oracle.css?v=ui-2">
-<link rel="stylesheet" href="assets/play-ui.css">
+<link rel="stylesheet" href="assets/play-ui.css?v=motion-1">
+<script src="assets/play-motion.js?v=1" defer></script>
 </head>
 <body class="oracle grain">
   <canvas id="oracleSky" aria-hidden="true"></canvas>
@@ -49,7 +50,7 @@
         <h1>转盘</h1>
         <p class="wheel-lead">吃什么、去哪儿吹风、听点什么、做点什么、聊点什么——选不出来，就交给转盘。</p>
       </div>
-      <div class="cat-tabs" id="catTabs" role="tablist" aria-label="选择今晚的小问题"></div>
+      <div class="cat-tabs" id="catTabs" data-play-segment role="tablist" aria-label="选择今晚的小问题"></div>
       <div class="wheel-stage" id="wheelStage">
         <canvas id="wheelCanvas" role="img" aria-label="今晚的答案转盘"></canvas>
         <button class="wheel-hub" id="spinBtn" type="button" aria-label="转动转盘">

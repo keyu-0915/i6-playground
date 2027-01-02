@@ -47,7 +47,6 @@
     artCredit: $("#artCredit"),
     progressValue: $("#progressValue"),
     progressTotal: $("#progressTotal"),
-    progressBar: $("#progressBar"),
     timeValue: $("#timeValue"),
     trayLabel: $("#trayLabel"),
     peekImg: $("#peekImg"),
@@ -69,6 +68,8 @@
     peekBtn: $("#peekBtn"),
     hintBtn: $("#hintBtn"),
     tidyBtn: $("#tidyBtn"),
+    toolMore: $("#toolMore"),
+    toolSummary: $("#toolSummary"),
     restartBtn: $("#restartBtn"),
     toMenuBtn: $("#toMenuBtn")
   };
@@ -830,7 +831,6 @@
       if (done) PP.feedback(els.progressValue);
     }
     els.progressTotal.textContent = String(total);
-    els.progressBar.style.width = total ? Math.round((done / total) * 100) + "%" : "0%";
     if (els.trayLabel) {
       els.trayLabel.textContent = "散片区 · " + state.trayOrder.length + " 片等待归位";
     }
@@ -841,6 +841,7 @@
     els.menuOverlay.hidden = true;
     els.completeOverlay.hidden = true;
     els.peekOverlay.hidden = true;
+    els.peekBtn.setAttribute("aria-expanded", "false");
     els.artviewOverlay.hidden = true;
   }
 
@@ -854,8 +855,10 @@
       state.hintTimer = 0;
     }
     els.gameView.hidden = true;
+    els.toolMore.open = false;
     els.completeOverlay.hidden = true;
     els.peekOverlay.hidden = true;
+    els.peekBtn.setAttribute("aria-expanded", "false");
     els.artviewOverlay.hidden = true;
     els.menuOverlay.hidden = false;
     updateContinueCard();
@@ -1318,6 +1321,17 @@
 
   /* ---------------- 事件绑定 ---------------- */
 
+  function closePeek() {
+    els.peekOverlay.hidden = true;
+    els.peekBtn.setAttribute("aria-expanded", "false");
+    els.peekBtn.focus({ preventScroll: true });
+  }
+
+  function closeTools() {
+    els.toolMore.open = false;
+    els.toolSummary.focus({ preventScroll: true });
+  }
+
   function bind() {
     if (els.startBtn) {
       els.startBtn.addEventListener("click", function () {
@@ -1340,53 +1354,61 @@
         if (state.sound) playSound("pick");
       });
     }
-    if (els.peekBtn) {
-      els.peekBtn.addEventListener("click", function () {
-        ensureAudio();
-        if (!state.art) return;
-        els.peekImg.src = state.art.file;
-        els.peekImg.alt = state.art.title;
-        els.peekTitle.textContent = "《" + state.art.title + "》" + (state.art.part ? " · " + state.art.part : "");
-        els.peekMeta.textContent = state.art.artist + " · " + state.art.era + " · " + state.art.museum;
-        els.peekOverlay.hidden = false;
-        playSound("pick");
-      });
-    }
-    if (els.peekOverlay) {
-      els.peekOverlay.addEventListener("click", function () {
-        els.peekOverlay.hidden = true;
-      });
-    }
-    if (els.peekClose) {
-      els.peekClose.addEventListener("click", function (e) {
-        e.stopPropagation();
-        els.peekOverlay.hidden = true;
-      });
-    }
-    if (els.hintBtn) {
-      els.hintBtn.addEventListener("click", function () {
-        ensureAudio();
-        showHint();
-      });
-    }
-    if (els.tidyBtn) {
-      els.tidyBtn.addEventListener("click", function () {
-        ensureAudio();
-        tidyTray();
-      });
-    }
-    if (els.restartBtn) {
-      els.restartBtn.addEventListener("click", function () {
-        ensureAudio();
-        restartCurrent();
-      });
-    }
-    if (els.toMenuBtn) {
-      els.toMenuBtn.addEventListener("click", function () {
-        ensureAudio();
-        backToMenu();
-      });
-    }
+    var peekPressStarted = false;
+    PP.bindTap(els.peekBtn, function () {
+      ensureAudio();
+      if (!state.art) return;
+      els.peekImg.src = state.art.file;
+      els.peekImg.alt = state.art.title;
+      els.peekTitle.textContent = "《" + state.art.title + "》" + (state.art.part ? " · " + state.art.part : "");
+      els.peekMeta.textContent = state.art.artist + " · " + state.art.era + " · " + state.art.museum;
+      peekPressStarted = false;
+      els.peekOverlay.hidden = false;
+      els.peekBtn.setAttribute("aria-expanded", "true");
+      els.peekClose.focus({ preventScroll: true });
+      playSound("pick");
+    });
+    els.peekOverlay.addEventListener("pointerdown", function () { peekPressStarted = true; });
+    els.peekOverlay.addEventListener("pointercancel", function () { peekPressStarted = false; });
+    els.peekOverlay.addEventListener("click", function (event) {
+      // The tap that opens the preview can still dispatch a click.
+      if (event.detail !== 0 && !peekPressStarted) return;
+      peekPressStarted = false;
+      closePeek();
+    });
+    PP.bindTap(els.peekClose, function (event) {
+      event.stopPropagation();
+      closePeek();
+    });
+    PP.bindTap(els.hintBtn, function () {
+      ensureAudio();
+      showHint();
+    });
+    PP.bindTap(els.tidyBtn, function () {
+      ensureAudio();
+      tidyTray();
+    });
+    PP.bindTap(els.toolSummary, function (event) {
+      if (event.type === "pointerup") els.toolSummary.click();
+    });
+    PP.bindTap(els.restartBtn, function () {
+      closeTools();
+      ensureAudio();
+      restartCurrent();
+    });
+    PP.bindTap(els.toMenuBtn, function () {
+      closeTools();
+      ensureAudio();
+      backToMenu();
+    });
+    document.addEventListener("pointerdown", function (event) {
+      if (els.toolMore.open && !els.toolMore.contains(event.target)) els.toolMore.open = false;
+    }, { passive: true });
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape") return;
+      if (!els.peekOverlay.hidden) closePeek();
+      else if (els.toolMore.open) closeTools();
+    });
     if (els.lingerBtn) {
       els.lingerBtn.addEventListener("click", function () {
         if (!state.art) return;

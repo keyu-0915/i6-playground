@@ -10,7 +10,8 @@
   <script src="assets/theme.js?v=2"></script>
   <link rel="stylesheet" href="assets/base.css?v=ui-2">
   <link rel="stylesheet" href="assets/gomoku.css?v=ui-2">
-<link rel="stylesheet" href="assets/play-ui.css">
+<link rel="stylesheet" href="assets/play-ui.css?v=motion-1">
+<script src="assets/play-motion.js?v=1" defer></script>
 </head>
 <body class="gomoku" data-mode="duo" data-seat="driver">
   <header class="topbar gomoku-top">
@@ -20,15 +21,15 @@
     </a>
     <h1>松间棋局</h1>
     <div class="gomoku-settings">
-      <div class="gomoku-toggle" role="group" aria-label="对弈模式">
+      <div class="gomoku-toggle" data-play-segment role="group" aria-label="对弈模式">
         <button type="button" data-mode-choice="duo" aria-pressed="true">双人对弈</button>
         <button type="button" data-mode-choice="solo" aria-pressed="false">单人对弈</button>
       </div>
-      <div class="gomoku-toggle" id="gomokuSeatChoice" role="group" aria-label="单人座位" hidden>
+      <div class="gomoku-toggle" id="gomokuSeatChoice" data-play-segment data-play-reveal role="group" aria-label="单人座位" hidden>
         <button type="button" data-seat-choice="driver" aria-pressed="true">靠主驾</button>
         <button type="button" data-seat-choice="passenger" aria-pressed="false">靠副驾</button>
       </div>
-      <div class="gomoku-toggle gomoku-difficulty-toggle" id="gomokuDifficultyChoice" role="group" aria-label="电脑难度" hidden>
+      <div class="gomoku-toggle gomoku-difficulty-toggle" id="gomokuDifficultyChoice" data-play-segment data-play-reveal role="group" aria-label="电脑难度" hidden>
         <button type="button" data-difficulty-choice="easy" aria-pressed="false">简单</button>
         <button type="button" data-difficulty-choice="normal" aria-pressed="true">普通</button>
         <button type="button" data-difficulty-choice="hard" aria-pressed="false">困难</button>

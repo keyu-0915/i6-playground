@@ -9,7 +9,8 @@
   <script src="assets/theme.js?v=2"></script>
   <link rel="stylesheet" href="assets/base.css?v=ui-2">
   <link rel="stylesheet" href="assets/kengwang.css?v=ui-2">
-<link rel="stylesheet" href="assets/play-ui.css">
+<link rel="stylesheet" href="assets/play-ui.css?v=motion-1">
+<script src="assets/play-motion.js?v=1" defer></script>
 </head>
 <body class="kengwang">
   <main id="kengwang" class="pk-shell" aria-label="坑王争霸" data-mode="duo" data-action="shot" data-phase="setup">
@@ -56,11 +57,11 @@
           <h2 id="kw-setup-title">选择对局</h2>
           <p>三局两胜。按住炮口后拉瞄准，跃起可以跨过陨坑。</p>
         </div>
-        <div class="pk-choices" role="group" aria-label="对局模式">
+        <div class="pk-choices" data-play-cards role="group" aria-label="对局模式">
           <button type="button" data-mode-choice="duo" aria-pressed="true"><strong>双人同屏</strong><span>冰蓝对暖橙</span></button>
           <button type="button" data-mode-choice="solo" aria-pressed="false"><strong>单人挑战</strong><span>冰蓝对老坑王</span></button>
         </div>
-        <div class="pk-difficulty" id="kw-difficulty" role="group" aria-label="老坑王难度" hidden>
+        <div class="pk-difficulty" id="kw-difficulty" data-play-segment data-play-reveal role="group" aria-label="老坑王难度" hidden>
           <button type="button" class="pill" data-level="relaxed" aria-pressed="false">休闲</button>
           <button type="button" class="pill" data-level="standard" aria-pressed="true">标准</button>
           <button type="button" class="pill" data-level="expert" aria-pressed="false">硬核</button>

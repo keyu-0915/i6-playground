@@ -10,7 +10,8 @@
 <script src="assets/theme.js"></script>
 <link rel="stylesheet" href="assets/base.css?v=ui-2">
 <link rel="stylesheet" href="assets/rain.css?v=ui-2">
-<link rel="stylesheet" href="assets/play-ui.css">
+<link rel="stylesheet" href="assets/play-ui.css?v=motion-1">
+<script src="assets/play-motion.js?v=1" defer></script>
 </head>
 <body class="rain grain" data-quiet="7500">
   <canvas id="scene" aria-label="可轻触互动的天气画面"></canvas>
@@ -54,14 +55,14 @@
   </div>
 
   <div class="dock" id="dock">
-    <div class="scenes" role="group" aria-label="声音场景">
+    <div class="scenes" data-play-segment role="group" aria-label="声音场景">
       <button class="scene-tab on" type="button" data-scene="rain" aria-pressed="true"><b>雨夜</b><span>RAIN</span></button>
       <button class="scene-tab" type="button" data-scene="waves" aria-pressed="false"><b>潮汐</b><span>TIDE</span></button>
       <button class="scene-tab" type="button" data-scene="fire" aria-pressed="false"><b>篝火</b><span>EMBER</span></button>
       <button class="scene-tab" type="button" data-scene="forest" aria-pressed="false"><b>松风</b><span>PINES</span></button>
     </div>
     <div class="dock-tools">
-      <div class="timer" role="group" aria-label="睡眠定时">
+      <div class="timer" data-play-segment role="group" aria-label="睡眠定时">
         <span class="tag-label">定时</span>
         <button class="tchip" type="button" data-timer="15" aria-pressed="false">15分</button>
         <button class="tchip" type="button" data-timer="30" aria-pressed="false">30分</button>
