@@ -71,11 +71,12 @@ html[data-theme="light"] body.puzzle {
 /* ---------- 拼图桌 ---------- */
 
 .game-view {
+  --pz-tray-height: 7rem;
   position: absolute;
   inset: 0;
   display: grid;
   grid-template-columns: 16rem minmax(0, 1fr) 16rem;
-  grid-template-rows: minmax(0, 1fr) 7rem;
+  grid-template-rows: minmax(0, 1fr) var(--pz-tray-height);
   grid-template-areas:
     "archive board tools"
     "tray tray tray";
@@ -899,7 +900,7 @@ html[data-theme="light"] .complete-overlay {
 
   .game-view {
     grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-rows: auto minmax(0, 1fr) 7rem;
+    grid-template-rows: auto minmax(0, 1fr) var(--pz-tray-height);
     grid-template-areas:
       "archive tools"
       "board board"
@@ -1027,8 +1028,7 @@ html[data-theme="light"] .complete-overlay {
 
 @media (max-height: 560px) {
   .game-view {
-    grid-template-rows: auto minmax(0, 1fr) 5.4rem;
-    padding-top: 3.8rem;
+    --pz-tray-height: 5.4rem;
   }
 
   .puzzle .topbar {
@@ -1085,6 +1085,36 @@ html[data-theme="light"] .complete-overlay {
   .peek-overlay {
     padding-top: 3.8rem;
   }
+}
+
+@media (max-height: 560px) and (min-aspect-ratio: 3/1) and (min-width: 1001px) {
+  .tool-panel {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .42rem;
+  }
+
+  .progress-box,
+  .time-box {
+    padding: .45rem .55rem;
+  }
+
+  .progress-num strong,
+  .time-box strong {
+    font-size: 1.24rem;
+  }
+
+  .progress-bar { margin-top: .38rem; }
+
+  .tool-actions {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .34rem;
+  }
+
+  .tool-btn { min-height: max(44px, 2.55rem); }
+  .tool-btn.quiet { grid-column: auto; }
+  .tool-tip { display: none; }
 }
 
 @media (max-width: 720px) {

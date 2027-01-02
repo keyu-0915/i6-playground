@@ -10,6 +10,7 @@
 <script src="assets/theme.js"></script>
 <link rel="stylesheet" href="assets/base.css?v=ui-2">
 <link rel="stylesheet" href="assets/rain.css?v=ui-2">
+<link rel="stylesheet" href="assets/play-ui.css">
 </head>
 <body class="rain grain" data-quiet="7500">
   <canvas id="scene" aria-label="可轻触互动的天气画面"></canvas>
@@ -26,18 +27,20 @@
       <small>NIGHT RADIO · LIVE SYNTHESIS</small>
     </div>
     <span class="spacer"></span>
-    <button class="pill sound-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="开启声音">
-      <svg class="spk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M4 9.5v5h3.4l4.6 3.7V5.8L7.4 9.5H4z"/>
-        <g class="waves"><path d="M15.6 9.2a4 4 0 0 1 0 5.6"/><path d="M18.3 6.6a7.7 7.7 0 0 1 0 10.8"/></g>
-        <path class="slash" d="M4 4l16 16"/>
-      </svg>
-      <span id="soundLabel">声音 关</span>
-    </button>
-    <button class="pill" data-fs type="button" aria-label="进入全屏">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/></svg>
-      <span data-fs-label>全屏</span>
-    </button>
+    <div class="topbar-tools">
+      <button class="pill sound-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="开启声音">
+        <svg class="spk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 9.5v5h3.4l4.6 3.7V5.8L7.4 9.5H4z"/>
+          <g class="waves"><path d="M15.6 9.2a4 4 0 0 1 0 5.6"/><path d="M18.3 6.6a7.7 7.7 0 0 1 0 10.8"/></g>
+          <path class="slash" d="M4 4l16 16"/>
+        </svg>
+        <span id="soundLabel">声音 关</span>
+      </button>
+      <button class="pill" data-fs type="button" aria-label="进入全屏">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/></svg>
+        <span data-fs-label>全屏</span>
+      </button>
+    </div>
   </header>
 
   <section class="caption" id="caption" data-quiet aria-live="polite">

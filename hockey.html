@@ -10,6 +10,7 @@
 <script src="assets/theme.js"></script>
 <link rel="stylesheet" href="assets/base.css?v=ui-2">
 <link rel="stylesheet" href="assets/hockey.css?v=ui-2">
+<link rel="stylesheet" href="assets/play-ui.css">
 </head>
 <body class="hockey grain" data-phase="menu" data-layout="wide">
   <canvas id="rinkCanvas" role="img" aria-label="星环冰球：一张发光的宽屏空气球桌"></canvas>
@@ -25,14 +26,16 @@
     </div>
     <span class="spacer"></span>
     <span class="hockey-hint">左右各守半边 · 滑动球板 · 先到 5 球</span>
-    <button class="pill sound-pill" id="soundBtn" type="button" aria-pressed="true" aria-label="关闭声音">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="sound-on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="sound-off" d="M17 9l5 6M22 9l-5 6"/></svg>
-      <span id="soundLabel">声音 开</span>
-    </button>
-    <button class="pill" data-fs type="button" aria-label="进入全屏">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/></svg>
-      <span data-fs-label>全屏</span>
-    </button>
+    <div class="topbar-tools">
+      <button class="pill sound-pill" id="soundBtn" type="button" aria-pressed="true" aria-label="关闭声音">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="sound-on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="sound-off" d="M17 9l5 6M22 9l-5 6"/></svg>
+        <span id="soundLabel">声音 开</span>
+      </button>
+      <button class="pill" data-fs type="button" aria-label="进入全屏">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/></svg>
+        <span data-fs-label>全屏</span>
+      </button>
+    </div>
   </header>
 
   <main class="rink-ui">

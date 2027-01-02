@@ -489,11 +489,11 @@
     }
   }
 
-  roundButton.addEventListener("click", () => {
+  PP.bindTap(roundButton, () => {
     if (page.dataset.phase === "loading") loadPieces();
     else startRound();
   });
-  pauseButton?.addEventListener("click", () => {
+  PP.bindTap(pauseButton, () => {
     if (page.dataset.phase === "paused") startRound();
     else pauseRound();
   });

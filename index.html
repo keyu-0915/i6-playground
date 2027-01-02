@@ -294,7 +294,7 @@
     .portal-copy p{min-height:2.8em}
   }
 
-  @media (max-width: 1120px), (max-height: 520px){
+  @media (max-width: 1120px), (max-height: 520px) and (max-aspect-ratio: 2.6/1){
     body.hub{overflow-x:hidden; overflow-y:auto}
     .hub{height:auto; min-height:100dvh; overflow:visible; padding-top:4.65rem}
     .portals{grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:none; grid-auto-rows:15rem}
@@ -318,6 +318,7 @@
     .portal-art *, .portal-art::before, .portal-art::after{animation:none !important}
   }
 </style>
+<link rel="stylesheet" href="assets/play-ui.css">
 </head>
 <body class="hub grain">
   <div class="hub-ambient" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i></div>
@@ -337,14 +338,16 @@
       </span>
     </div>
     <span class="spacer"></span>
-    <div class="hub-clock">
-      <time data-clock class="tnum">--:--</time>
-      <span data-date>—</span>
+    <div class="topbar-tools">
+      <div class="hub-clock">
+        <time data-clock class="tnum">--:--</time>
+        <span data-date>—</span>
+      </div>
+      <button class="pill" data-fs type="button" aria-label="进入全屏">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/></svg>
+        <span data-fs-label>全屏</span>
+      </button>
     </div>
-    <button class="pill" data-fs type="button" aria-label="进入全屏">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/></svg>
-      <span data-fs-label>全屏</span>
-    </button>
   </header>
 
   <main class="portals" aria-label="九个玩法">

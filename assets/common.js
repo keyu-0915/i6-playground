@@ -122,6 +122,23 @@
   PP.$$ = function (sel, root) {
     return Array.prototype.slice.call((root || document).querySelectorAll(sel));
   };
+  PP.bindTap = function (control, activate) {
+    if (!control) return;
+    var handledTouch = false;
+    control.addEventListener("pointerdown", function () { handledTouch = false; });
+    // A touch drag can suppress the next synthetic click in Chromium.
+    control.addEventListener("pointerup", function (event) {
+      if (event.pointerType !== "touch" || control.disabled) return;
+      var releaseTarget = document.elementFromPoint(event.clientX, event.clientY);
+      if (!control.contains(releaseTarget)) return;
+      handledTouch = true;
+      activate(event);
+    });
+    control.addEventListener("click", function (event) {
+      if (!handledTouch || event.detail === 0) activate(event);
+      else event.preventDefault();
+    });
+  };
   PP.clamp = function (v, a, b) {
     return Math.min(b, Math.max(a, v));
   };
@@ -668,6 +685,11 @@
     initWakeLock();
     initQuietUI();
     initClocks();
+    PP.$$("a[data-touch-nav]").forEach(function (link) {
+      PP.bindTap(link, function (event) {
+        if (event.type === "pointerup") link.click();
+      });
+    });
     PP.$$("[data-year]").forEach(function (el) {
       el.textContent = new Date().getFullYear();
     });

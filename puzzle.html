@@ -9,13 +9,14 @@
 <title>拼图阁 · 驻车游园会</title>
 <script src="assets/theme.js"></script>
 <link rel="stylesheet" href="assets/base.css?v=ui-2">
-<link rel="stylesheet" href="assets/puzzle.css?v=ui-2">
+<link rel="stylesheet" href="assets/puzzle.css?v=ui-3">
+<link rel="stylesheet" href="assets/play-ui.css">
 </head>
 <body class="puzzle grain">
 <canvas id="puzzleCanvas" aria-hidden="true"></canvas>
 
 <header class="topbar">
-  <a class="pill" href="./" aria-label="返回驻车游园会">
+  <a class="pill" href="./" aria-label="返回驻车游园会" data-touch-nav>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
     <span>游园会</span>
   </a>
@@ -25,14 +26,16 @@
   </div>
   <span class="spacer"></span>
   <span class="puzzle-hint">拖一片，拼回一幅世界名画</span>
-  <button class="pill sound-pill" id="soundBtn" type="button" aria-pressed="true" aria-label="关闭声音">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="sound-wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>
-    <span id="soundLabel">声音</span>
-  </button>
-  <button class="pill" data-fs type="button" aria-label="进入全屏">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/></svg>
-    <span data-fs-label>全屏</span>
-  </button>
+  <div class="topbar-tools">
+    <button class="pill sound-pill" id="soundBtn" type="button" aria-pressed="true" aria-label="关闭声音">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="sound-wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>
+      <span id="soundLabel">声音</span>
+    </button>
+    <button class="pill" data-fs type="button" aria-label="进入全屏">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/></svg>
+      <span data-fs-label>全屏</span>
+    </button>
+  </div>
 </header>
 
 <main class="puzzle-main">
@@ -51,12 +54,12 @@
 
     <aside class="tool-panel" id="toolPanel">
       <div class="progress-box">
-        <span class="eyebrow">PIECES IN PLACE</span>
+        <span class="eyebrow">已归位</span>
         <div class="progress-num"><strong id="progressValue" class="tnum">0</strong><span>/ <span id="progressTotal" class="tnum">72</span></span></div>
         <div class="progress-bar"><i id="progressBar"></i></div>
       </div>
       <div class="time-box">
-        <span class="eyebrow">TIME</span>
+        <span class="eyebrow">用时</span>
         <strong id="timeValue" class="tnum">00:00</strong>
       </div>
       <div class="tool-actions">
@@ -165,7 +168,7 @@
   </div>
 </main>
 
-<script src="assets/common.js?v=ui-1"></script>
+<script src="assets/common.js?v=ui-2"></script>
 <script src="assets/puzzle-data.js"></script>
 <script src="assets/puzzle.js?v=ui-1"></script>
 </body>

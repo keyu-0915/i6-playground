@@ -10,6 +10,7 @@
 <script src="assets/theme.js"></script>
 <link rel="stylesheet" href="assets/base.css?v=ui-2">
 <link rel="stylesheet" href="assets/oracle.css?v=ui-2">
+<link rel="stylesheet" href="assets/play-ui.css">
 </head>
 <body class="oracle grain">
   <canvas id="oracleSky" aria-hidden="true"></canvas>
@@ -25,25 +26,27 @@
     </div>
     <span class="spacer"></span>
     <span class="oracle-hint">转一下 · 抽支签 · 把今晚的小决定交给天意</span>
-    <button class="pill sound-pill" id="soundBtn" type="button" aria-pressed="true" aria-label="关闭声音">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="sound-on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="sound-off" d="M17 9l5 6M22 9l-5 6"/></svg>
-      <span id="soundLabel">声音 开</span>
-    </button>
-    <button class="pill book-pill" id="lotBookBtn" type="button" aria-haspopup="dialog" aria-controls="bookModal">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h10.5a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3V4.5z"/><path d="M5 17a3 3 0 0 1 3-3h10.5M9 8h6"/></svg>
-      <span>签册</span>
-      <span class="book-count tnum" id="bookCount">0</span>
-    </button>
-    <button class="pill" data-fs type="button" aria-label="进入全屏">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/></svg>
-      <span data-fs-label>全屏</span>
-    </button>
+    <div class="topbar-tools">
+      <button class="pill sound-pill" id="soundBtn" type="button" aria-pressed="true" aria-label="关闭声音">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="sound-on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="sound-off" d="M17 9l5 6M22 9l-5 6"/></svg>
+        <span id="soundLabel">声音 开</span>
+      </button>
+      <button class="pill book-pill" id="lotBookBtn" type="button" aria-haspopup="dialog" aria-controls="bookModal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h10.5a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3V4.5z"/><path d="M5 17a3 3 0 0 1 3-3h10.5M9 8h6"/></svg>
+        <span>签册</span>
+        <span class="book-count tnum" id="bookCount">0</span>
+      </button>
+      <button class="pill" data-fs type="button" aria-label="进入全屏">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/></svg>
+        <span data-fs-label>全屏</span>
+      </button>
+    </div>
   </header>
 
   <main class="oracle-main">
     <section class="wheel-zone" aria-label="答案转盘">
       <div class="wheel-head">
-        <h1>转一下，<em>今晚</em>就有着落。</h1>
+        <h1>转盘</h1>
         <p class="wheel-lead">吃什么、去哪儿吹风、听点什么、做点什么、聊点什么——选不出来，就交给转盘。</p>
       </div>
       <div class="cat-tabs" id="catTabs" role="tablist" aria-label="选择今晚的小问题"></div>
@@ -64,9 +67,7 @@
           <span class="result-meta" id="resultMeta">等待转动</span>
         </div>
         <div class="result-empty" id="resultEmpty">
-          <span class="empty-star" aria-hidden="true">✦</span>
-          <h2>答案还在路上。</h2>
-          <p>在左边挑一个今晚的小问题，点一下转盘中间，<br>让星尘替你落到某一格。</p>
+          <h2>选一个问题，转一下。</h2>
         </div>
         <div class="result-body" id="resultBody" hidden>
           <p class="result-cat" id="resultCat">今晚吃什么</p>

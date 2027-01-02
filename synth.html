@@ -10,6 +10,7 @@
 <script src="assets/theme.js"></script>
 <link rel="stylesheet" href="assets/base.css?v=ui-2">
 <link rel="stylesheet" href="assets/synth.css?v=ui-2">
+<link rel="stylesheet" href="assets/play-ui.css">
 </head>
 <body class="synth grain">
   <canvas id="aurora" aria-hidden="true"></canvas>
@@ -25,12 +26,14 @@
     </div>
     <span class="spacer"></span>
     <output class="stage-hint" id="heldNotes" aria-live="off">滑过连音 · 多指和弦</output>
-    <button class="pill" id="backingBtn" type="button" aria-pressed="false">伴奏 关</button>
-    <button class="pill" id="timbreBtn" type="button">音色 · 星尘</button>
-    <button class="pill" data-fs type="button" aria-label="进入全屏">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/></svg>
-      <span data-fs-label>全屏</span>
-    </button>
+    <div class="topbar-tools">
+      <button class="pill" id="backingBtn" type="button" aria-pressed="false">伴奏 关</button>
+      <button class="pill" id="timbreBtn" type="button">音色 · 星尘</button>
+      <button class="pill" data-fs type="button" aria-label="进入全屏">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/></svg>
+        <span data-fs-label>全屏</span>
+      </button>
+    </div>
   </header>
 
   <main class="keys-main">
